@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    
+    <title>JSON trong lập trình mạng | Thành Đạt blog </title>
+    <meta name="viewport" content="width=device-width,minimum-scale=1">
+    <meta name="description" content="Giới thiệu về JSON
+JSON (JavaScript Object Notation) là một định dạng trao đổi dữ liệu nhẹ, dễ đọc và dễ viết. JSON đã trở thành chuẩn de facto cho việc trao đổi dữ liệu giữa client và server trong các ứng dụng web hiện đại.
+Cú pháp JSON
+Kiểu dữ liệu cơ bản
+{
+  &#34;string&#34;: &#34;Hello World&#34;,
+  &#34;number&#34;: 42,
+  &#34;float&#34;: 3.14,
+  &#34;boolean&#34;: true,
+  &#34;null&#34;: null,
+  &#34;array&#34;: [1, 2, 3, 4, 5],
+  &#34;object&#34;: {
+    &#34;key&#34;: &#34;value&#34;
+  }
+}
+Ví dụ phức tạp hơn
+{
+  &#34;user&#34;: {
+    &#34;id&#34;: 1,
+    &#34;name&#34;: &#34;John Doe&#34;,
+    &#34;email&#34;: &#34;john@example.com&#34;,
+    &#34;age&#34;: 30,
+    &#34;isActive&#34;: true,
+    &#34;roles&#34;: [&#34;admin&#34;, &#34;user&#34;],
+    &#34;address&#34;: {
+      &#34;street&#34;: &#34;123 Main St&#34;,
+      &#34;city&#34;: &#34;New York&#34;,
+      &#34;country&#34;: &#34;USA&#34;,
+      &#34;zipCode&#34;: &#34;10001&#34;
+    },
+    &#34;metadata&#34;: null
+  }
+}
+JSON trong JavaScript
+Parse JSON (String → Object)
+// JSON string
+const jsonString = &#39;{&#34;name&#34;:&#34;John&#34;,&#34;age&#34;:30,&#34;city&#34;:&#34;New York&#34;}&#39;;
+
+// Parse thành object
+const obj = JSON.parse(jsonString);
+console.log(obj.name); // &#34;John&#34;
+console.log(obj.age);  // 30
+
+// Parse array
+const jsonArray = &#39;[1, 2, 3, 4, 5]&#39;;
+const arr = JSON.parse(jsonArray);
+console.log(arr[0]); // 1
+Stringify (Object → JSON String)
+// Object to JSON
+const user = {
+    name: &#34;John&#34;,
+    age: 30,
+    city: &#34;New York&#34;
+};
+
+const jsonString = JSON.stringify(user);
+console.log(jsonString);
+// &#39;{&#34;name&#34;:&#34;John&#34;,&#34;age&#34;:30,&#34;city&#34;:&#34;New York&#34;}&#39;
+
+// Pretty print với indent
+const prettyJson = JSON.stringify(user, null, 2);
+console.log(prettyJson);
+/*
+{
+  &#34;name&#34;: &#34;John&#34;,
+  &#34;age&#34;: 30,
+  &#34;city&#34;: &#34;New York&#34;
+}
+*/
+Xử lý JSON phức tạp
+const data = {
+    users: [
+        {
+            id: 1,
+            name: &#34;John&#34;,
+            email: &#34;john@example.com&#34;,
+            posts: [
+                { id: 101, title: &#34;First Post&#34;, likes: 10 },
+                { id: 102, title: &#34;Second Post&#34;, likes: 25 }
+            ]
+        },
+        {
+            id: 2,
+            name: &#34;Jane&#34;,
+            email: &#34;jane@example.com&#34;,
+            posts: [
+                { id: 201, title: &#34;Jane&#39;s Post&#34;, likes: 15 }
+            ]
+        }
+    ]
+};
+
+// Convert to JSON
+const json = JSON.stringify(data, null, 2);
+
+// Parse back
+const parsed = JSON.parse(json);
+
+// Truy cập dữ liệu
+parsed.users.forEach(user =&gt; {
+    console.log(`User: ${user.name}`);
+    user.posts.forEach(post =&gt; {
+        console.log(`  - ${post.title} (${post.likes} likes)`);
+    });
+});
+Replacer và Reviver functions
+// Replacer - filter/modify khi stringify
+const user = {
+    name: &#34;John&#34;,
+    password: &#34;secret123&#34;,
+    age: 30
+};
+
+// Loại bỏ password
+const json = JSON.stringify(user, (key, value) =&gt; {
+    if (key === &#34;password&#34;) return undefined;
+    return value;
+});
+console.log(json); // {&#34;name&#34;:&#34;John&#34;,&#34;age&#34;:30}
+
+// Reviver - modify khi parse
+const jsonString = &#39;{&#34;name&#34;:&#34;John&#34;,&#34;birthDate&#34;:&#34;2000-01-01&#34;}&#39;;
+const obj = JSON.parse(jsonString, (key, value) =&gt; {
+    if (key === &#34;birthDate&#34;) {
+        return new Date(value);
+    }
+    return value;
+});
+console.log(obj.birthDate instanceof Date); // true
+JSON trong Java
+Sử dụng Jackson Library
+Thêm dependency (Maven):">
+    <meta name="generator" content="Hugo 0.151.2">
+    
+    
+    
+      <meta name="robots" content="index, follow">
+    
+    
+
+    
+<link rel="stylesheet" href="/ananke/css/main.min.35b2896b31743d661fd733de1ee2155d455ab40db1eab0652f3e9f3140728b69.css" >
+
+
+
+
+    
+
+
+    
+      
+
+    
+
+    
+
+    
+      <link rel="canonical" href="http://example.org/posts/json-programming/">
+    
+
+    <meta property="og:url" content="http://example.org/posts/json-programming/">
+  <meta property="og:site_name" content="Thành Đạt blog ">
+  <meta property="og:title" content="JSON trong lập trình mạng">
+  <meta property="og:description" content="Giới thiệu về JSON JSON (JavaScript Object Notation) là một định dạng trao đổi dữ liệu nhẹ, dễ đọc và dễ viết. JSON đã trở thành chuẩn de facto cho việc trao đổi dữ liệu giữa client và server trong các ứng dụng web hiện đại.
+Cú pháp JSON Kiểu dữ liệu cơ bản { &#34;string&#34;: &#34;Hello World&#34;, &#34;number&#34;: 42, &#34;float&#34;: 3.14, &#34;boolean&#34;: true, &#34;null&#34;: null, &#34;array&#34;: [1, 2, 3, 4, 5], &#34;object&#34;: { &#34;key&#34;: &#34;value&#34; } } Ví dụ phức tạp hơn { &#34;user&#34;: { &#34;id&#34;: 1, &#34;name&#34;: &#34;John Doe&#34;, &#34;email&#34;: &#34;john@example.com&#34;, &#34;age&#34;: 30, &#34;isActive&#34;: true, &#34;roles&#34;: [&#34;admin&#34;, &#34;user&#34;], &#34;address&#34;: { &#34;street&#34;: &#34;123 Main St&#34;, &#34;city&#34;: &#34;New York&#34;, &#34;country&#34;: &#34;USA&#34;, &#34;zipCode&#34;: &#34;10001&#34; }, &#34;metadata&#34;: null } } JSON trong JavaScript Parse JSON (String → Object) // JSON string const jsonString = &#39;{&#34;name&#34;:&#34;John&#34;,&#34;age&#34;:30,&#34;city&#34;:&#34;New York&#34;}&#39;; // Parse thành object const obj = JSON.parse(jsonString); console.log(obj.name); // &#34;John&#34; console.log(obj.age); // 30 // Parse array const jsonArray = &#39;[1, 2, 3, 4, 5]&#39;; const arr = JSON.parse(jsonArray); console.log(arr[0]); // 1 Stringify (Object → JSON String) // Object to JSON const user = { name: &#34;John&#34;, age: 30, city: &#34;New York&#34; }; const jsonString = JSON.stringify(user); console.log(jsonString); // &#39;{&#34;name&#34;:&#34;John&#34;,&#34;age&#34;:30,&#34;city&#34;:&#34;New York&#34;}&#39; // Pretty print với indent const prettyJson = JSON.stringify(user, null, 2); console.log(prettyJson); /* { &#34;name&#34;: &#34;John&#34;, &#34;age&#34;: 30, &#34;city&#34;: &#34;New York&#34; } */ Xử lý JSON phức tạp const data = { users: [ { id: 1, name: &#34;John&#34;, email: &#34;john@example.com&#34;, posts: [ { id: 101, title: &#34;First Post&#34;, likes: 10 }, { id: 102, title: &#34;Second Post&#34;, likes: 25 } ] }, { id: 2, name: &#34;Jane&#34;, email: &#34;jane@example.com&#34;, posts: [ { id: 201, title: &#34;Jane&#39;s Post&#34;, likes: 15 } ] } ] }; // Convert to JSON const json = JSON.stringify(data, null, 2); // Parse back const parsed = JSON.parse(json); // Truy cập dữ liệu parsed.users.forEach(user =&gt; { console.log(`User: ${user.name}`); user.posts.forEach(post =&gt; { console.log(` - ${post.title} (${post.likes} likes)`); }); }); Replacer và Reviver functions // Replacer - filter/modify khi stringify const user = { name: &#34;John&#34;, password: &#34;secret123&#34;, age: 30 }; // Loại bỏ password const json = JSON.stringify(user, (key, value) =&gt; { if (key === &#34;password&#34;) return undefined; return value; }); console.log(json); // {&#34;name&#34;:&#34;John&#34;,&#34;age&#34;:30} // Reviver - modify khi parse const jsonString = &#39;{&#34;name&#34;:&#34;John&#34;,&#34;birthDate&#34;:&#34;2000-01-01&#34;}&#39;; const obj = JSON.parse(jsonString, (key, value) =&gt; { if (key === &#34;birthDate&#34;) { return new Date(value); } return value; }); console.log(obj.birthDate instanceof Date); // true JSON trong Java Sử dụng Jackson Library Thêm dependency (Maven):">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2025-10-18T14:00:00+07:00">
+    <meta property="article:modified_time" content="2025-10-18T14:00:00+07:00">
+    <meta property="article:tag" content="Json">
+    <meta property="article:tag" content="Java">
+    <meta property="article:tag" content="Javascript">
+    <meta property="article:tag" content="Api">
+    <meta property="article:tag" content="Data">
+
+  <meta itemprop="name" content="JSON trong lập trình mạng">
+  <meta itemprop="description" content="Giới thiệu về JSON JSON (JavaScript Object Notation) là một định dạng trao đổi dữ liệu nhẹ, dễ đọc và dễ viết. JSON đã trở thành chuẩn de facto cho việc trao đổi dữ liệu giữa client và server trong các ứng dụng web hiện đại.
+Cú pháp JSON Kiểu dữ liệu cơ bản { &#34;string&#34;: &#34;Hello World&#34;, &#34;number&#34;: 42, &#34;float&#34;: 3.14, &#34;boolean&#34;: true, &#34;null&#34;: null, &#34;array&#34;: [1, 2, 3, 4, 5], &#34;object&#34;: { &#34;key&#34;: &#34;value&#34; } } Ví dụ phức tạp hơn { &#34;user&#34;: { &#34;id&#34;: 1, &#34;name&#34;: &#34;John Doe&#34;, &#34;email&#34;: &#34;john@example.com&#34;, &#34;age&#34;: 30, &#34;isActive&#34;: true, &#34;roles&#34;: [&#34;admin&#34;, &#34;user&#34;], &#34;address&#34;: { &#34;street&#34;: &#34;123 Main St&#34;, &#34;city&#34;: &#34;New York&#34;, &#34;country&#34;: &#34;USA&#34;, &#34;zipCode&#34;: &#34;10001&#34; }, &#34;metadata&#34;: null } } JSON trong JavaScript Parse JSON (String → Object) // JSON string const jsonString = &#39;{&#34;name&#34;:&#34;John&#34;,&#34;age&#34;:30,&#34;city&#34;:&#34;New York&#34;}&#39;; // Parse thành object const obj = JSON.parse(jsonString); console.log(obj.name); // &#34;John&#34; console.log(obj.age); // 30 // Parse array const jsonArray = &#39;[1, 2, 3, 4, 5]&#39;; const arr = JSON.parse(jsonArray); console.log(arr[0]); // 1 Stringify (Object → JSON String) // Object to JSON const user = { name: &#34;John&#34;, age: 30, city: &#34;New York&#34; }; const jsonString = JSON.stringify(user); console.log(jsonString); // &#39;{&#34;name&#34;:&#34;John&#34;,&#34;age&#34;:30,&#34;city&#34;:&#34;New York&#34;}&#39; // Pretty print với indent const prettyJson = JSON.stringify(user, null, 2); console.log(prettyJson); /* { &#34;name&#34;: &#34;John&#34;, &#34;age&#34;: 30, &#34;city&#34;: &#34;New York&#34; } */ Xử lý JSON phức tạp const data = { users: [ { id: 1, name: &#34;John&#34;, email: &#34;john@example.com&#34;, posts: [ { id: 101, title: &#34;First Post&#34;, likes: 10 }, { id: 102, title: &#34;Second Post&#34;, likes: 25 } ] }, { id: 2, name: &#34;Jane&#34;, email: &#34;jane@example.com&#34;, posts: [ { id: 201, title: &#34;Jane&#39;s Post&#34;, likes: 15 } ] } ] }; // Convert to JSON const json = JSON.stringify(data, null, 2); // Parse back const parsed = JSON.parse(json); // Truy cập dữ liệu parsed.users.forEach(user =&gt; { console.log(`User: ${user.name}`); user.posts.forEach(post =&gt; { console.log(` - ${post.title} (${post.likes} likes)`); }); }); Replacer và Reviver functions // Replacer - filter/modify khi stringify const user = { name: &#34;John&#34;, password: &#34;secret123&#34;, age: 30 }; // Loại bỏ password const json = JSON.stringify(user, (key, value) =&gt; { if (key === &#34;password&#34;) return undefined; return value; }); console.log(json); // {&#34;name&#34;:&#34;John&#34;,&#34;age&#34;:30} // Reviver - modify khi parse const jsonString = &#39;{&#34;name&#34;:&#34;John&#34;,&#34;birthDate&#34;:&#34;2000-01-01&#34;}&#39;; const obj = JSON.parse(jsonString, (key, value) =&gt; { if (key === &#34;birthDate&#34;) { return new Date(value); } return value; }); console.log(obj.birthDate instanceof Date); // true JSON trong Java Sử dụng Jackson Library Thêm dependency (Maven):">
+  <meta itemprop="datePublished" content="2025-10-18T14:00:00+07:00">
+  <meta itemprop="dateModified" content="2025-10-18T14:00:00+07:00">
+  <meta itemprop="wordCount" content="1322">
+  <meta itemprop="keywords" content="Json,Java,Javascript,Api,Data">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="JSON trong lập trình mạng">
+  <meta name="twitter:description" content="Giới thiệu về JSON JSON (JavaScript Object Notation) là một định dạng trao đổi dữ liệu nhẹ, dễ đọc và dễ viết. JSON đã trở thành chuẩn de facto cho việc trao đổi dữ liệu giữa client và server trong các ứng dụng web hiện đại.
+Cú pháp JSON Kiểu dữ liệu cơ bản { &#34;string&#34;: &#34;Hello World&#34;, &#34;number&#34;: 42, &#34;float&#34;: 3.14, &#34;boolean&#34;: true, &#34;null&#34;: null, &#34;array&#34;: [1, 2, 3, 4, 5], &#34;object&#34;: { &#34;key&#34;: &#34;value&#34; } } Ví dụ phức tạp hơn { &#34;user&#34;: { &#34;id&#34;: 1, &#34;name&#34;: &#34;John Doe&#34;, &#34;email&#34;: &#34;john@example.com&#34;, &#34;age&#34;: 30, &#34;isActive&#34;: true, &#34;roles&#34;: [&#34;admin&#34;, &#34;user&#34;], &#34;address&#34;: { &#34;street&#34;: &#34;123 Main St&#34;, &#34;city&#34;: &#34;New York&#34;, &#34;country&#34;: &#34;USA&#34;, &#34;zipCode&#34;: &#34;10001&#34; }, &#34;metadata&#34;: null } } JSON trong JavaScript Parse JSON (String → Object) // JSON string const jsonString = &#39;{&#34;name&#34;:&#34;John&#34;,&#34;age&#34;:30,&#34;city&#34;:&#34;New York&#34;}&#39;; // Parse thành object const obj = JSON.parse(jsonString); console.log(obj.name); // &#34;John&#34; console.log(obj.age); // 30 // Parse array const jsonArray = &#39;[1, 2, 3, 4, 5]&#39;; const arr = JSON.parse(jsonArray); console.log(arr[0]); // 1 Stringify (Object → JSON String) // Object to JSON const user = { name: &#34;John&#34;, age: 30, city: &#34;New York&#34; }; const jsonString = JSON.stringify(user); console.log(jsonString); // &#39;{&#34;name&#34;:&#34;John&#34;,&#34;age&#34;:30,&#34;city&#34;:&#34;New York&#34;}&#39; // Pretty print với indent const prettyJson = JSON.stringify(user, null, 2); console.log(prettyJson); /* { &#34;name&#34;: &#34;John&#34;, &#34;age&#34;: 30, &#34;city&#34;: &#34;New York&#34; } */ Xử lý JSON phức tạp const data = { users: [ { id: 1, name: &#34;John&#34;, email: &#34;john@example.com&#34;, posts: [ { id: 101, title: &#34;First Post&#34;, likes: 10 }, { id: 102, title: &#34;Second Post&#34;, likes: 25 } ] }, { id: 2, name: &#34;Jane&#34;, email: &#34;jane@example.com&#34;, posts: [ { id: 201, title: &#34;Jane&#39;s Post&#34;, likes: 15 } ] } ] }; // Convert to JSON const json = JSON.stringify(data, null, 2); // Parse back const parsed = JSON.parse(json); // Truy cập dữ liệu parsed.users.forEach(user =&gt; { console.log(`User: ${user.name}`); user.posts.forEach(post =&gt; { console.log(` - ${post.title} (${post.likes} likes)`); }); }); Replacer và Reviver functions // Replacer - filter/modify khi stringify const user = { name: &#34;John&#34;, password: &#34;secret123&#34;, age: 30 }; // Loại bỏ password const json = JSON.stringify(user, (key, value) =&gt; { if (key === &#34;password&#34;) return undefined; return value; }); console.log(json); // {&#34;name&#34;:&#34;John&#34;,&#34;age&#34;:30} // Reviver - modify khi parse const jsonString = &#39;{&#34;name&#34;:&#34;John&#34;,&#34;birthDate&#34;:&#34;2000-01-01&#34;}&#39;; const obj = JSON.parse(jsonString, (key, value) =&gt; { if (key === &#34;birthDate&#34;) { return new Date(value); } return value; }); console.log(obj.birthDate instanceof Date); // true JSON trong Java Sử dụng Jackson Library Thêm dependency (Maven):">
+
+      
+    
+	
+  </head><body class="ma0 avenir bg-near-white production">
+
+    
+   
+  
+
+  <header>
+    <div class="bg-black">
+      <nav class="pv3 ph3 ph4-ns" role="navigation">
+  <div class="flex-l center items-center justify-between">
+    <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
+      
+        Thành Đạt blog 
+      
+    </a>
+    <div class="flex-l items-center">
+      
+
+      
+        <ul class="pl0 mr3">
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/" title="Home page">
+              Home
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/blog/" title="Blog page">
+              Blog
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/search/" title="Search page">
+              Search
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/about/" title="About page">
+              About
+            </a>
+          </li>
+          
+        </ul>
+      
+
+      
+      <form action="/search/" method="get" class="dn db-ns ml2 mr2">
+        <label for="nav-search" class="clip">Search</label>
+        <input id="nav-search" name="q" type="search"
+               class="input-reset ba b--white-40 bg-transparent white-90 ph2 pv1 br2 w5"
+               placeholder="Tìm kiếm..." autocomplete="off" />
+      </form>
+
+      <div class="ananke-socials"></div>
+
+      
+        <a class="ml3 f6 white-80 no-underline" href="https://github.com/ntd0103/nguyenthanhdat615.git" target="_blank" rel="noopener">GitHub</a>
+      
+    </div>
+  </div>
+</nav>
+
+    </div>
+  </header>
+
+
+
+    <main class="pb7" role="main">
+      
+  
+  
+  <article class="flex-l mw8 center ph3 flex-wrap justify-between">
+    <header class="mt4 w-100">
+      <aside class="instapaper_ignoref b helvetica tracked ttu">
+          
+        Posts
+      </aside><div id="sharing" class="mt3 ananke-socials"></div>
+<h1 class="f1 athelas mt3 mb1">JSON trong lập trình mạng</h1>
+      
+      
+      
+      <time class="f6 mv4 dib tracked" datetime="2025-10-18T14:00:00+07:00">October 18, 2025</time>
+      
+
+      
+      
+    </header>
+    <div class="nested-copy-line-height lh-copy serif f4 nested-links mid-gray pr4-l w-two-thirds-l"><h2 id="giới-thiệu-về-json">Giới thiệu về JSON</h2>
+<p>JSON (JavaScript Object Notation) là một định dạng trao đổi dữ liệu nhẹ, dễ đọc và dễ viết. JSON đã trở thành chuẩn de facto cho việc trao đổi dữ liệu giữa client và server trong các ứng dụng web hiện đại.</p>
+<h2 id="cú-pháp-json">Cú pháp JSON</h2>
+<h3 id="kiểu-dữ-liệu-cơ-bản">Kiểu dữ liệu cơ bản</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;string&#34;</span>: <span style="color:#e6db74">&#34;Hello World&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;number&#34;</span>: <span style="color:#ae81ff">42</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;float&#34;</span>: <span style="color:#ae81ff">3.14</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;boolean&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;null&#34;</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;array&#34;</span>: [<span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">2</span>, <span style="color:#ae81ff">3</span>, <span style="color:#ae81ff">4</span>, <span style="color:#ae81ff">5</span>],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;object&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;key&#34;</span>: <span style="color:#e6db74">&#34;value&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="ví-dụ-phức-tạp-hơn">Ví dụ phức tạp hơn</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;user&#34;</span>: {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;John Doe&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;email&#34;</span>: <span style="color:#e6db74">&#34;john@example.com&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;age&#34;</span>: <span style="color:#ae81ff">30</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;isActive&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;roles&#34;</span>: [<span style="color:#e6db74">&#34;admin&#34;</span>, <span style="color:#e6db74">&#34;user&#34;</span>],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;address&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;street&#34;</span>: <span style="color:#e6db74">&#34;123 Main St&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;city&#34;</span>: <span style="color:#e6db74">&#34;New York&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;country&#34;</span>: <span style="color:#e6db74">&#34;USA&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;zipCode&#34;</span>: <span style="color:#e6db74">&#34;10001&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;metadata&#34;</span>: <span style="color:#66d9ef">null</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="json-trong-javascript">JSON trong JavaScript</h2>
+<h3 id="parse-json-string--object">Parse JSON (String → Object)</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#75715e">// JSON string
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">jsonString</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;{&#34;name&#34;:&#34;John&#34;,&#34;age&#34;:30,&#34;city&#34;:&#34;New York&#34;}&#39;</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Parse thành object
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">obj</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">parse</span>(<span style="color:#a6e22e">jsonString</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(<span style="color:#a6e22e">obj</span>.<span style="color:#a6e22e">name</span>); <span style="color:#75715e">// &#34;John&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(<span style="color:#a6e22e">obj</span>.<span style="color:#a6e22e">age</span>);  <span style="color:#75715e">// 30
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Parse array
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">jsonArray</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;[1, 2, 3, 4, 5]&#39;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">arr</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">parse</span>(<span style="color:#a6e22e">jsonArray</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(<span style="color:#a6e22e">arr</span>[<span style="color:#ae81ff">0</span>]); <span style="color:#75715e">// 1
+</span></span></span></code></pre></div><h3 id="stringify-object--json-string">Stringify (Object → JSON String)</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#75715e">// Object to JSON
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">user</span> <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">name</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;John&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">age</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">30</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">city</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;New York&#34;</span>
+</span></span><span style="display:flex;"><span>};
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">jsonString</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">stringify</span>(<span style="color:#a6e22e">user</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(<span style="color:#a6e22e">jsonString</span>);
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// &#39;{&#34;name&#34;:&#34;John&#34;,&#34;age&#34;:30,&#34;city&#34;:&#34;New York&#34;}&#39;
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Pretty print với indent
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">prettyJson</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">stringify</span>(<span style="color:#a6e22e">user</span>, <span style="color:#66d9ef">null</span>, <span style="color:#ae81ff">2</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(<span style="color:#a6e22e">prettyJson</span>);
+</span></span><span style="display:flex;"><span><span style="color:#75715e">/*
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">{
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">  &#34;name&#34;: &#34;John&#34;,
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">  &#34;age&#34;: 30,
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">  &#34;city&#34;: &#34;New York&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">}
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">*/</span>
+</span></span></code></pre></div><h3 id="xử-lý-json-phức-tạp">Xử lý JSON phức tạp</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">data</span> <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">users</span><span style="color:#f92672">:</span> [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">id</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">name</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;John&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">email</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;john@example.com&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">posts</span><span style="color:#f92672">:</span> [
+</span></span><span style="display:flex;"><span>                { <span style="color:#a6e22e">id</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">101</span>, <span style="color:#a6e22e">title</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;First Post&#34;</span>, <span style="color:#a6e22e">likes</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">10</span> },
+</span></span><span style="display:flex;"><span>                { <span style="color:#a6e22e">id</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">102</span>, <span style="color:#a6e22e">title</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;Second Post&#34;</span>, <span style="color:#a6e22e">likes</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">25</span> }
+</span></span><span style="display:flex;"><span>            ]
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">id</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">2</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">name</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;Jane&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">email</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;jane@example.com&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">posts</span><span style="color:#f92672">:</span> [
+</span></span><span style="display:flex;"><span>                { <span style="color:#a6e22e">id</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">201</span>, <span style="color:#a6e22e">title</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;Jane&#39;s Post&#34;</span>, <span style="color:#a6e22e">likes</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">15</span> }
+</span></span><span style="display:flex;"><span>            ]
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>    ]
+</span></span><span style="display:flex;"><span>};
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Convert to JSON
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">json</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">stringify</span>(<span style="color:#a6e22e">data</span>, <span style="color:#66d9ef">null</span>, <span style="color:#ae81ff">2</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Parse back
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">parsed</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">parse</span>(<span style="color:#a6e22e">json</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Truy cập dữ liệu
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#a6e22e">parsed</span>.<span style="color:#a6e22e">users</span>.<span style="color:#a6e22e">forEach</span>(<span style="color:#a6e22e">user</span> =&gt; {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(<span style="color:#e6db74">`User: </span><span style="color:#e6db74">${</span><span style="color:#a6e22e">user</span>.<span style="color:#a6e22e">name</span><span style="color:#e6db74">}</span><span style="color:#e6db74">`</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">user</span>.<span style="color:#a6e22e">posts</span>.<span style="color:#a6e22e">forEach</span>(<span style="color:#a6e22e">post</span> =&gt; {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(<span style="color:#e6db74">`  - </span><span style="color:#e6db74">${</span><span style="color:#a6e22e">post</span>.<span style="color:#a6e22e">title</span><span style="color:#e6db74">}</span><span style="color:#e6db74"> (</span><span style="color:#e6db74">${</span><span style="color:#a6e22e">post</span>.<span style="color:#a6e22e">likes</span><span style="color:#e6db74">}</span><span style="color:#e6db74"> likes)`</span>);
+</span></span><span style="display:flex;"><span>    });
+</span></span><span style="display:flex;"><span>});
+</span></span></code></pre></div><h3 id="replacer-và-reviver-functions">Replacer và Reviver functions</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#75715e">// Replacer - filter/modify khi stringify
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">user</span> <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">name</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;John&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">password</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;secret123&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">age</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">30</span>
+</span></span><span style="display:flex;"><span>};
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Loại bỏ password
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">json</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">stringify</span>(<span style="color:#a6e22e">user</span>, (<span style="color:#a6e22e">key</span>, <span style="color:#a6e22e">value</span>) =&gt; {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">key</span> <span style="color:#f92672">===</span> <span style="color:#e6db74">&#34;password&#34;</span>) <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">undefined</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">value</span>;
+</span></span><span style="display:flex;"><span>});
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(<span style="color:#a6e22e">json</span>); <span style="color:#75715e">// {&#34;name&#34;:&#34;John&#34;,&#34;age&#34;:30}
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Reviver - modify khi parse
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">jsonString</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;{&#34;name&#34;:&#34;John&#34;,&#34;birthDate&#34;:&#34;2000-01-01&#34;}&#39;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">obj</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">parse</span>(<span style="color:#a6e22e">jsonString</span>, (<span style="color:#a6e22e">key</span>, <span style="color:#a6e22e">value</span>) =&gt; {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">key</span> <span style="color:#f92672">===</span> <span style="color:#e6db74">&#34;birthDate&#34;</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">new</span> Date(<span style="color:#a6e22e">value</span>);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">value</span>;
+</span></span><span style="display:flex;"><span>});
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(<span style="color:#a6e22e">obj</span>.<span style="color:#a6e22e">birthDate</span> <span style="color:#66d9ef">instanceof</span> Date); <span style="color:#75715e">// true
+</span></span></span></code></pre></div><h2 id="json-trong-java">JSON trong Java</h2>
+<h3 id="sử-dụng-jackson-library">Sử dụng Jackson Library</h3>
+<p><strong>Thêm dependency (Maven):</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#f92672">&lt;dependency&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;groupId&gt;</span>com.fasterxml.jackson.core<span style="color:#f92672">&lt;/groupId&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;artifactId&gt;</span>jackson-databind<span style="color:#f92672">&lt;/artifactId&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;version&gt;</span>2.15.0<span style="color:#f92672">&lt;/version&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/dependency&gt;</span>
+</span></span></code></pre></div><h3 id="object-to-json">Object to JSON</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#f92672">import</span> com.fasterxml.jackson.databind.ObjectMapper;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">User</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> String name;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">int</span> age;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> String email;
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Constructors, getters, setters</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#a6e22e">User</span>() {}
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#a6e22e">User</span>(String name, <span style="color:#66d9ef">int</span> age, String email) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">name</span> <span style="color:#f92672">=</span> name;
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">age</span> <span style="color:#f92672">=</span> age;
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">email</span> <span style="color:#f92672">=</span> email;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Getters and Setters</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> String <span style="color:#a6e22e">getName</span>() { <span style="color:#66d9ef">return</span> name; }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">setName</span>(String name) { <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">name</span> <span style="color:#f92672">=</span> name; }
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">int</span> <span style="color:#a6e22e">getAge</span>() { <span style="color:#66d9ef">return</span> age; }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">setAge</span>(<span style="color:#66d9ef">int</span> age) { <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">age</span> <span style="color:#f92672">=</span> age; }
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> String <span style="color:#a6e22e">getEmail</span>() { <span style="color:#66d9ef">return</span> email; }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">setEmail</span>(String email) { <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">email</span> <span style="color:#f92672">=</span> email; }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Convert to JSON</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">JsonExample</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">main</span>(String<span style="color:#f92672">[]</span> args) <span style="color:#66d9ef">throws</span> Exception {
+</span></span><span style="display:flex;"><span>        ObjectMapper mapper <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> ObjectMapper();
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        User user <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> User(<span style="color:#e6db74">&#34;John&#34;</span>, 30, <span style="color:#e6db74">&#34;john@example.com&#34;</span>);
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// Object to JSON string</span>
+</span></span><span style="display:flex;"><span>        String json <span style="color:#f92672">=</span> mapper.<span style="color:#a6e22e">writeValueAsString</span>(user);
+</span></span><span style="display:flex;"><span>        System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(json);
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// {&#34;name&#34;:&#34;John&#34;,&#34;age&#34;:30,&#34;email&#34;:&#34;john@example.com&#34;}</span>
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// Pretty print</span>
+</span></span><span style="display:flex;"><span>        String prettyJson <span style="color:#f92672">=</span> mapper.<span style="color:#a6e22e">writerWithDefaultPrettyPrinter</span>()
+</span></span><span style="display:flex;"><span>                                  .<span style="color:#a6e22e">writeValueAsString</span>(user);
+</span></span><span style="display:flex;"><span>        System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(prettyJson);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="json-to-object">JSON to Object</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">JsonParseExample</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">main</span>(String<span style="color:#f92672">[]</span> args) <span style="color:#66d9ef">throws</span> Exception {
+</span></span><span style="display:flex;"><span>        ObjectMapper mapper <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> ObjectMapper();
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        String json <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;{\&#34;name\&#34;:\&#34;John\&#34;,\&#34;age\&#34;:30,\&#34;email\&#34;:\&#34;john@example.com\&#34;}&#34;</span>;
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// JSON to Object</span>
+</span></span><span style="display:flex;"><span>        User user <span style="color:#f92672">=</span> mapper.<span style="color:#a6e22e">readValue</span>(json, User.<span style="color:#a6e22e">class</span>);
+</span></span><span style="display:flex;"><span>        System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(user.<span style="color:#a6e22e">getName</span>()); <span style="color:#75715e">// John</span>
+</span></span><span style="display:flex;"><span>        System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(user.<span style="color:#a6e22e">getAge</span>());  <span style="color:#75715e">// 30</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="làm-việc-với-list-và-map">Làm việc với List và Map</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#f92672">import</span> com.fasterxml.jackson.core.type.TypeReference;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> java.util.*;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">JsonCollectionExample</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">main</span>(String<span style="color:#f92672">[]</span> args) <span style="color:#66d9ef">throws</span> Exception {
+</span></span><span style="display:flex;"><span>        ObjectMapper mapper <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> ObjectMapper();
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// List to JSON</span>
+</span></span><span style="display:flex;"><span>        List<span style="color:#f92672">&lt;</span>User<span style="color:#f92672">&gt;</span> users <span style="color:#f92672">=</span> Arrays.<span style="color:#a6e22e">asList</span>(
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">new</span> User(<span style="color:#e6db74">&#34;John&#34;</span>, 30, <span style="color:#e6db74">&#34;john@example.com&#34;</span>),
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">new</span> User(<span style="color:#e6db74">&#34;Jane&#34;</span>, 25, <span style="color:#e6db74">&#34;jane@example.com&#34;</span>)
+</span></span><span style="display:flex;"><span>        );
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        String jsonArray <span style="color:#f92672">=</span> mapper.<span style="color:#a6e22e">writeValueAsString</span>(users);
+</span></span><span style="display:flex;"><span>        System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(jsonArray);
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// JSON to List</span>
+</span></span><span style="display:flex;"><span>        String jsonList <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;[{\&#34;name\&#34;:\&#34;John\&#34;,\&#34;age\&#34;:30},{\&#34;name\&#34;:\&#34;Jane\&#34;,\&#34;age\&#34;:25}]&#34;</span>;
+</span></span><span style="display:flex;"><span>        List<span style="color:#f92672">&lt;</span>User<span style="color:#f92672">&gt;</span> userList <span style="color:#f92672">=</span> mapper.<span style="color:#a6e22e">readValue</span>(jsonList, 
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">new</span> TypeReference<span style="color:#f92672">&lt;</span>List<span style="color:#f92672">&lt;</span>User<span style="color:#f92672">&gt;&gt;</span>(){});
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// Map to JSON</span>
+</span></span><span style="display:flex;"><span>        Map<span style="color:#f92672">&lt;</span>String, Object<span style="color:#f92672">&gt;</span> map <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> HashMap<span style="color:#f92672">&lt;&gt;</span>();
+</span></span><span style="display:flex;"><span>        map.<span style="color:#a6e22e">put</span>(<span style="color:#e6db74">&#34;name&#34;</span>, <span style="color:#e6db74">&#34;John&#34;</span>);
+</span></span><span style="display:flex;"><span>        map.<span style="color:#a6e22e">put</span>(<span style="color:#e6db74">&#34;age&#34;</span>, 30);
+</span></span><span style="display:flex;"><span>        map.<span style="color:#a6e22e">put</span>(<span style="color:#e6db74">&#34;scores&#34;</span>, Arrays.<span style="color:#a6e22e">asList</span>(85, 90, 95));
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        String jsonMap <span style="color:#f92672">=</span> mapper.<span style="color:#a6e22e">writeValueAsString</span>(map);
+</span></span><span style="display:flex;"><span>        System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(jsonMap);
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// JSON to Map</span>
+</span></span><span style="display:flex;"><span>        String jsonString <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;{\&#34;name\&#34;:\&#34;John\&#34;,\&#34;age\&#34;:30}&#34;</span>;
+</span></span><span style="display:flex;"><span>        Map<span style="color:#f92672">&lt;</span>String, Object<span style="color:#f92672">&gt;</span> resultMap <span style="color:#f92672">=</span> mapper.<span style="color:#a6e22e">readValue</span>(jsonString,
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">new</span> TypeReference<span style="color:#f92672">&lt;</span>Map<span style="color:#f92672">&lt;</span>String, Object<span style="color:#f92672">&gt;&gt;</span>(){});
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="annotations">Annotations</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#f92672">import</span> com.fasterxml.jackson.annotation.*;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> java.util.Date;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">UserWithAnnotations</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@JsonProperty</span>(<span style="color:#e6db74">&#34;user_name&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> String name;
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@JsonIgnore</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> String password;
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@JsonFormat</span>(pattern <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;yyyy-MM-dd&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> Date birthDate;
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@JsonInclude</span>(JsonInclude.<span style="color:#a6e22e">Include</span>.<span style="color:#a6e22e">NON_NULL</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> String middleName;
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Getters and setters</span>
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Sử dụng</span>
+</span></span><span style="display:flex;"><span>ObjectMapper mapper <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> ObjectMapper();
+</span></span><span style="display:flex;"><span>UserWithAnnotations user <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> UserWithAnnotations();
+</span></span><span style="display:flex;"><span>user.<span style="color:#a6e22e">setName</span>(<span style="color:#e6db74">&#34;John&#34;</span>);
+</span></span><span style="display:flex;"><span>user.<span style="color:#a6e22e">setPassword</span>(<span style="color:#e6db74">&#34;secret&#34;</span>);
+</span></span><span style="display:flex;"><span>user.<span style="color:#a6e22e">setBirthDate</span>(<span style="color:#66d9ef">new</span> Date());
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>String json <span style="color:#f92672">=</span> mapper.<span style="color:#a6e22e">writeValueAsString</span>(user);
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// password sẽ bị ignore</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// name sẽ hiển thị là &#34;user_name&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// birthDate sẽ format theo pattern</span>
+</span></span></code></pre></div><h3 id="sử-dụng-gson-google">Sử dụng Gson (Google)</h3>
+<p><strong>Thêm dependency:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#f92672">&lt;dependency&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;groupId&gt;</span>com.google.code.gson<span style="color:#f92672">&lt;/groupId&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;artifactId&gt;</span>gson<span style="color:#f92672">&lt;/artifactId&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;version&gt;</span>2.10.1<span style="color:#f92672">&lt;/version&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/dependency&gt;</span>
+</span></span></code></pre></div><p><strong>Code:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#f92672">import</span> com.google.gson.Gson;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> com.google.gson.GsonBuilder;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">GsonExample</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">main</span>(String<span style="color:#f92672">[]</span> args) {
+</span></span><span style="display:flex;"><span>        Gson gson <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> Gson();
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// Object to JSON</span>
+</span></span><span style="display:flex;"><span>        User user <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> User(<span style="color:#e6db74">&#34;John&#34;</span>, 30, <span style="color:#e6db74">&#34;john@example.com&#34;</span>);
+</span></span><span style="display:flex;"><span>        String json <span style="color:#f92672">=</span> gson.<span style="color:#a6e22e">toJson</span>(user);
+</span></span><span style="display:flex;"><span>        System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(json);
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// JSON to Object</span>
+</span></span><span style="display:flex;"><span>        String jsonString <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;{\&#34;name\&#34;:\&#34;John\&#34;,\&#34;age\&#34;:30,\&#34;email\&#34;:\&#34;john@example.com\&#34;}&#34;</span>;
+</span></span><span style="display:flex;"><span>        User parsedUser <span style="color:#f92672">=</span> gson.<span style="color:#a6e22e">fromJson</span>(jsonString, User.<span style="color:#a6e22e">class</span>);
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// Pretty printing</span>
+</span></span><span style="display:flex;"><span>        Gson prettyGson <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> GsonBuilder()
+</span></span><span style="display:flex;"><span>            .<span style="color:#a6e22e">setPrettyPrinting</span>()
+</span></span><span style="display:flex;"><span>            .<span style="color:#a6e22e">create</span>();
+</span></span><span style="display:flex;"><span>        String prettyJson <span style="color:#f92672">=</span> prettyGson.<span style="color:#a6e22e">toJson</span>(user);
+</span></span><span style="display:flex;"><span>        System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(prettyJson);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="rest-api-với-json">REST API với JSON</h2>
+<h3 id="javascript-fetch-với-json">JavaScript Fetch với JSON</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#75715e">// GET request
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">async</span> <span style="color:#66d9ef">function</span> <span style="color:#a6e22e">getUsers</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">try</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">response</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">fetch</span>(<span style="color:#e6db74">&#39;https://api.example.com/users&#39;</span>);
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">users</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">response</span>.<span style="color:#a6e22e">json</span>(); <span style="color:#75715e">// Parse JSON
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(<span style="color:#a6e22e">users</span>);
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">catch</span> (<span style="color:#a6e22e">error</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">error</span>(<span style="color:#e6db74">&#39;Error:&#39;</span>, <span style="color:#a6e22e">error</span>);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// POST request với JSON
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">async</span> <span style="color:#66d9ef">function</span> <span style="color:#a6e22e">createUser</span>(<span style="color:#a6e22e">userData</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">try</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">response</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">fetch</span>(<span style="color:#e6db74">&#39;https://api.example.com/users&#39;</span>, {
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">method</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;POST&#39;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">headers</span><span style="color:#f92672">:</span> {
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#39;Content-Type&#39;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;application/json&#39;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">body</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">stringify</span>(<span style="color:#a6e22e">userData</span>) <span style="color:#75715e">// Object to JSON
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        });
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">result</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">response</span>.<span style="color:#a6e22e">json</span>();
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(<span style="color:#e6db74">&#39;Created user:&#39;</span>, <span style="color:#a6e22e">result</span>);
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">catch</span> (<span style="color:#a6e22e">error</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">error</span>(<span style="color:#e6db74">&#39;Error:&#39;</span>, <span style="color:#a6e22e">error</span>);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Sử dụng
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#a6e22e">createUser</span>({
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">name</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;John Doe&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">email</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;john@example.com&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">age</span><span style="color:#f92672">:</span> <span style="color:#ae81ff">30</span>
+</span></span><span style="display:flex;"><span>});
+</span></span></code></pre></div><h3 id="java-http-client-với-json">Java HTTP Client với JSON</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#f92672">import</span> com.fasterxml.jackson.databind.ObjectMapper;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> java.net.URI;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> java.net.http.*;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">HttpJsonExample</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">main</span>(String<span style="color:#f92672">[]</span> args) <span style="color:#66d9ef">throws</span> Exception {
+</span></span><span style="display:flex;"><span>        HttpClient client <span style="color:#f92672">=</span> HttpClient.<span style="color:#a6e22e">newHttpClient</span>();
+</span></span><span style="display:flex;"><span>        ObjectMapper mapper <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> ObjectMapper();
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// GET request</span>
+</span></span><span style="display:flex;"><span>        HttpRequest getRequest <span style="color:#f92672">=</span> HttpRequest.<span style="color:#a6e22e">newBuilder</span>()
+</span></span><span style="display:flex;"><span>            .<span style="color:#a6e22e">uri</span>(URI.<span style="color:#a6e22e">create</span>(<span style="color:#e6db74">&#34;https://jsonplaceholder.typicode.com/users/1&#34;</span>))
+</span></span><span style="display:flex;"><span>            .<span style="color:#a6e22e">GET</span>()
+</span></span><span style="display:flex;"><span>            .<span style="color:#a6e22e">build</span>();
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        HttpResponse<span style="color:#f92672">&lt;</span>String<span style="color:#f92672">&gt;</span> response <span style="color:#f92672">=</span> client.<span style="color:#a6e22e">send</span>(getRequest, 
+</span></span><span style="display:flex;"><span>            HttpResponse.<span style="color:#a6e22e">BodyHandlers</span>.<span style="color:#a6e22e">ofString</span>());
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        User user <span style="color:#f92672">=</span> mapper.<span style="color:#a6e22e">readValue</span>(response.<span style="color:#a6e22e">body</span>(), User.<span style="color:#a6e22e">class</span>);
+</span></span><span style="display:flex;"><span>        System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(<span style="color:#e6db74">&#34;User: &#34;</span> <span style="color:#f92672">+</span> user.<span style="color:#a6e22e">getName</span>());
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// POST request</span>
+</span></span><span style="display:flex;"><span>        User newUser <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> User(<span style="color:#e6db74">&#34;John&#34;</span>, 30, <span style="color:#e6db74">&#34;john@example.com&#34;</span>);
+</span></span><span style="display:flex;"><span>        String jsonBody <span style="color:#f92672">=</span> mapper.<span style="color:#a6e22e">writeValueAsString</span>(newUser);
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        HttpRequest postRequest <span style="color:#f92672">=</span> HttpRequest.<span style="color:#a6e22e">newBuilder</span>()
+</span></span><span style="display:flex;"><span>            .<span style="color:#a6e22e">uri</span>(URI.<span style="color:#a6e22e">create</span>(<span style="color:#e6db74">&#34;https://jsonplaceholder.typicode.com/users&#34;</span>))
+</span></span><span style="display:flex;"><span>            .<span style="color:#a6e22e">header</span>(<span style="color:#e6db74">&#34;Content-Type&#34;</span>, <span style="color:#e6db74">&#34;application/json&#34;</span>)
+</span></span><span style="display:flex;"><span>            .<span style="color:#a6e22e">POST</span>(HttpRequest.<span style="color:#a6e22e">BodyPublishers</span>.<span style="color:#a6e22e">ofString</span>(jsonBody))
+</span></span><span style="display:flex;"><span>            .<span style="color:#a6e22e">build</span>();
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        HttpResponse<span style="color:#f92672">&lt;</span>String<span style="color:#f92672">&gt;</span> postResponse <span style="color:#f92672">=</span> client.<span style="color:#a6e22e">send</span>(postRequest,
+</span></span><span style="display:flex;"><span>            HttpResponse.<span style="color:#a6e22e">BodyHandlers</span>.<span style="color:#a6e22e">ofString</span>());
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(<span style="color:#e6db74">&#34;Response: &#34;</span> <span style="color:#f92672">+</span> postResponse.<span style="color:#a6e22e">body</span>());
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="validation-và-error-handling">Validation và Error Handling</h2>
+<h3 id="javascript">JavaScript</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">parseJSON</span>(<span style="color:#a6e22e">jsonString</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">try</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">obj</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">JSON</span>.<span style="color:#a6e22e">parse</span>(<span style="color:#a6e22e">jsonString</span>);
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// Validate structure
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        <span style="color:#66d9ef">if</span> (<span style="color:#f92672">!</span><span style="color:#a6e22e">obj</span>.<span style="color:#a6e22e">name</span> <span style="color:#f92672">||</span> <span style="color:#66d9ef">typeof</span> <span style="color:#a6e22e">obj</span>.<span style="color:#a6e22e">name</span> <span style="color:#f92672">!==</span> <span style="color:#e6db74">&#39;string&#39;</span>) {
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">throw</span> <span style="color:#66d9ef">new</span> Error(<span style="color:#e6db74">&#39;Invalid name&#39;</span>);
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (<span style="color:#f92672">!</span><span style="color:#a6e22e">obj</span>.<span style="color:#a6e22e">age</span> <span style="color:#f92672">||</span> <span style="color:#66d9ef">typeof</span> <span style="color:#a6e22e">obj</span>.<span style="color:#a6e22e">age</span> <span style="color:#f92672">!==</span> <span style="color:#e6db74">&#39;number&#39;</span>) {
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">throw</span> <span style="color:#66d9ef">new</span> Error(<span style="color:#e6db74">&#39;Invalid age&#39;</span>);
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">obj</span>;
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">catch</span> (<span style="color:#a6e22e">error</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">error</span>(<span style="color:#e6db74">&#39;JSON parsing error:&#39;</span>, <span style="color:#a6e22e">error</span>.<span style="color:#a6e22e">message</span>);
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">null</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Sử dụng
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">validJson</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;{&#34;name&#34;:&#34;John&#34;,&#34;age&#34;:30}&#39;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">invalidJson</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;{&#34;name&#34;:&#34;John&#34;,&#34;age&#34;:&#34;thirty&#34;}&#39;</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">parseJSON</span>(<span style="color:#a6e22e">validJson</span>);    <span style="color:#75715e">// OK
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#a6e22e">parseJSON</span>(<span style="color:#a6e22e">invalidJson</span>);  <span style="color:#75715e">// Error: Invalid age
+</span></span></span></code></pre></div><h3 id="java">Java</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#f92672">import</span> com.fasterxml.jackson.databind.ObjectMapper;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> javax.validation.constraints.*;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">ValidatedUser</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@NotBlank</span>(message <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Name is required&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> String name;
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@Min</span>(value <span style="color:#f92672">=</span> 0, message <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Age must be positive&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@Max</span>(value <span style="color:#f92672">=</span> 150, message <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Age must be less than 150&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">int</span> age;
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@Email</span>(message <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Email should be valid&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> String email;
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Getters and setters</span>
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">JsonValidationExample</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">main</span>(String<span style="color:#f92672">[]</span> args) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">try</span> {
+</span></span><span style="display:flex;"><span>            ObjectMapper mapper <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> ObjectMapper();
+</span></span><span style="display:flex;"><span>            String json <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;{\&#34;name\&#34;:\&#34;\&#34;,\&#34;age\&#34;:-5,\&#34;email\&#34;:\&#34;invalid\&#34;}&#34;</span>;
+</span></span><span style="display:flex;"><span>            
+</span></span><span style="display:flex;"><span>            ValidatedUser user <span style="color:#f92672">=</span> mapper.<span style="color:#a6e22e">readValue</span>(json, ValidatedUser.<span style="color:#a6e22e">class</span>);
+</span></span><span style="display:flex;"><span>            
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e">// Validate</span>
+</span></span><span style="display:flex;"><span>            ValidatorFactory factory <span style="color:#f92672">=</span> Validation.<span style="color:#a6e22e">buildDefaultValidatorFactory</span>();
+</span></span><span style="display:flex;"><span>            Validator validator <span style="color:#f92672">=</span> factory.<span style="color:#a6e22e">getValidator</span>();
+</span></span><span style="display:flex;"><span>            Set<span style="color:#f92672">&lt;</span>ConstraintViolation<span style="color:#f92672">&lt;</span>ValidatedUser<span style="color:#f92672">&gt;&gt;</span> violations <span style="color:#f92672">=</span> 
+</span></span><span style="display:flex;"><span>                validator.<span style="color:#a6e22e">validate</span>(user);
+</span></span><span style="display:flex;"><span>            
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> (<span style="color:#f92672">!</span>violations.<span style="color:#a6e22e">isEmpty</span>()) {
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">for</span> (ConstraintViolation<span style="color:#f92672">&lt;</span>ValidatedUser<span style="color:#f92672">&gt;</span> violation : violations) {
+</span></span><span style="display:flex;"><span>                    System.<span style="color:#a6e22e">out</span>.<span style="color:#a6e22e">println</span>(violation.<span style="color:#a6e22e">getMessage</span>());
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>        } <span style="color:#66d9ef">catch</span> (Exception e) {
+</span></span><span style="display:flex;"><span>            e.<span style="color:#a6e22e">printStackTrace</span>();
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="best-practices">Best Practices</h2>
+<ol>
+<li><strong>Luôn validate JSON data</strong> trước khi sử dụng</li>
+<li><strong>Xử lý errors</strong> khi parse JSON</li>
+<li><strong>Sử dụng TypeScript</strong> để có type safety trong JavaScript</li>
+<li><strong>Tránh circular references</strong> khi stringify objects</li>
+<li><strong>Cẩn thận với sensitive data</strong> (passwords, tokens) trong JSON</li>
+<li><strong>Compress JSON</strong> cho large payloads</li>
+<li><strong>Use proper content-type</strong> header: <code>application/json</code></li>
+</ol>
+<h2 id="kết-luận">Kết luận</h2>
+<p>JSON là định dạng dữ liệu phổ biến nhất cho:</p>
+<ul>
+<li>REST APIs</li>
+<li>Configuration files</li>
+<li>Data storage</li>
+<li>Inter-process communication</li>
+</ul>
+<p>Cả Java và JavaScript đều có hỗ trợ tốt cho JSON, với nhiều thư viện mạnh mẽ để serialize/deserialize dữ liệu!</p>
+<ul class="pa0">
+  
+   <li class="list di">
+     <a href="/tags/json/" class="tag-badge">Json</a>
+   </li>
+  
+   <li class="list di">
+     <a href="/tags/java/" class="tag-badge">Java</a>
+   </li>
+  
+   <li class="list di">
+     <a href="/tags/javascript/" class="tag-badge">Javascript</a>
+   </li>
+  
+   <li class="list di">
+     <a href="/tags/api/" class="tag-badge">Api</a>
+   </li>
+  
+   <li class="list di">
+     <a href="/tags/data/" class="tag-badge">Data</a>
+   </li>
+  
+</ul>
+<div class="mt6 instapaper_ignoref">
+      
+      
+      </div>
+    </div>
+
+    <aside class="w-30-l mt6-l">
+
+
+
+
+  <div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links">
+    <p class="f5 b mb3">Related</p>
+    <ul class="pa0 list">
+	   
+	     <li  class="mb2">
+          <a href="/posts/java-vs-javascript/">So sánh Java và JavaScript</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/fetch-api-javascript/">Fetch API trong JavaScript</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/rest-api-spring-boot/">REST API với Spring Boot</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/http-request-java/">HTTP Request trong Java</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/websocket-javascript/">WebSocket trong JavaScript</a>
+        </li>
+	    
+    </ul>
+</div>
+
+</aside>
+
+  </article>
+
+    </main>
+    <footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
+  <div class="flex justify-between">
+  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="http://example.org/" >
+    &copy;  Thành Đạt blog  2025 
+  </a>
+    <div><div class="ananke-socials"></div>
+</div>
+  </div>
+</footer>
+
+  </body>
+</html>

@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    
+    <title>REST API với Spring Boot | Thành Đạt blog </title>
+    <meta name="viewport" content="width=device-width,minimum-scale=1">
+    <meta name="description" content="Giới thiệu về REST API
+REST (Representational State Transfer) là một kiến trúc phần mềm cho các ứng dụng web. Spring Boot giúp việc xây dựng REST API trở nên đơn giản và nhanh chóng.
+Tạo project Spring Boot
+1. Sử dụng Spring Initializr
+Truy cập start.spring.io và chọn:
+
+Project: Maven
+Language: Java
+Spring Boot: 3.2.0&#43;
+Dependencies: Spring Web, Spring Data JPA, H2 Database, Lombok
+
+2. Cấu trúc project
+src/
+  main/
+    java/
+      com/example/demo/
+        DemoApplication.java
+        controller/
+          UserController.java
+        model/
+          User.java
+        repository/
+          UserRepository.java
+        service/
+          UserService.java
+    resources/
+      application.properties
+Tạo Model
+package com.example.demo.model;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = &#34;users&#34;)
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class User {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    @Column(nullable = false)
+    private String name;
+    
+    @Column(nullable = false, unique = true)
+    private String email;
+    
+    private Integer age;
+}
+Tạo Repository
+package com.example.demo.repository;
+
+import com.example.demo.model.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+@Repository
+public interface UserRepository extends JpaRepository&lt;User, Long&gt; {
+    Optional&lt;User&gt; findByEmail(String email);
+}
+Tạo Service
+package com.example.demo.service;
+
+import com.example.demo.model.User;
+import com.example.demo.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+@RequiredArgsConstructor
+public class UserService {
+    
+    private final UserRepository userRepository;
+    
+    // Lấy tất cả users
+    public List&lt;User&gt; getAllUsers() {
+        return userRepository.findAll();
+    }
+    
+    // Lấy user theo ID
+    public Optional&lt;User&gt; getUserById(Long id) {
+        return userRepository.findById(id);
+    }
+    
+    // Tạo user mới
+    public User createUser(User user) {
+        return userRepository.save(user);
+    }
+    
+    // Cập nhật user
+    public User updateUser(Long id, User userDetails) {
+        User user = userRepository.findById(id)
+            .orElseThrow(() -&gt; new RuntimeException(&#34;User not found&#34;));
+        
+        user.setName(userDetails.getName());
+        user.setEmail(userDetails.getEmail());
+        user.setAge(userDetails.getAge());
+        
+        return userRepository.save(user);
+    }
+    
+    // Xóa user
+    public void deleteUser(Long id) {
+        userRepository.deleteById(id);
+    }
+    
+    // Tìm user theo email
+    public Optional&lt;User&gt; getUserByEmail(String email) {
+        return userRepository.findByEmail(email);
+    }
+}
+Tạo REST Controller
+package com.example.demo.controller;
+
+import com.example.demo.model.User;
+import com.example.demo.service.UserService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&#34;/api/users&#34;)
+@RequiredArgsConstructor
+public class UserController {
+    
+    private final UserService userService;
+    
+    // GET: Lấy tất cả users
+    @GetMapping
+    public ResponseEntity&lt;List&lt;User&gt;&gt; getAllUsers() {
+        List&lt;User&gt; users = userService.getAllUsers();
+        return ResponseEntity.ok(users);
+    }
+    
+    // GET: Lấy user theo ID
+    @GetMapping(&#34;/{id}&#34;)
+    public ResponseEntity&lt;User&gt; getUserById(@PathVariable Long id) {
+        return userService.getUserById(id)
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.notFound().build());
+    }
+    
+    // POST: Tạo user mới
+    @PostMapping
+    public ResponseEntity&lt;User&gt; createUser(@RequestBody User user) {
+        User createdUser = userService.createUser(user);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);
+    }
+    
+    // PUT: Cập nhật user
+    @PutMapping(&#34;/{id}&#34;)
+    public ResponseEntity&lt;User&gt; updateUser(
+            @PathVariable Long id, 
+            @RequestBody User user) {
+        try {
+            User updatedUser = userService.updateUser(id, user);
+            return ResponseEntity.ok(updatedUser);
+        } catch (RuntimeException e) {
+            return ResponseEntity.notFound().build();
+        }
+    }
+    
+    // DELETE: Xóa user
+    @DeleteMapping(&#34;/{id}&#34;)
+    public ResponseEntity&lt;Void&gt; deleteUser(@PathVariable Long id) {
+        userService.deleteUser(id);
+        return ResponseEntity.noContent().build();
+    }
+    
+    // GET: Tìm user theo email
+    @GetMapping(&#34;/search&#34;)
+    public ResponseEntity&lt;User&gt; getUserByEmail(@RequestParam String email) {
+        return userService.getUserByEmail(email)
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.notFound().build());
+    }
+}
+Cấu hình Application
+application.properties">
+    <meta name="generator" content="Hugo 0.151.2">
+    
+    
+    
+      <meta name="robots" content="index, follow">
+    
+    
+
+    
+<link rel="stylesheet" href="/ananke/css/main.min.35b2896b31743d661fd733de1ee2155d455ab40db1eab0652f3e9f3140728b69.css" >
+
+
+
+
+    
+
+
+    
+      
+
+    
+
+    
+
+    
+      <link rel="canonical" href="http://example.org/posts/rest-api-spring-boot/">
+    
+
+    <meta property="og:url" content="http://example.org/posts/rest-api-spring-boot/">
+  <meta property="og:site_name" content="Thành Đạt blog ">
+  <meta property="og:title" content="REST API với Spring Boot">
+  <meta property="og:description" content="Giới thiệu về REST API REST (Representational State Transfer) là một kiến trúc phần mềm cho các ứng dụng web. Spring Boot giúp việc xây dựng REST API trở nên đơn giản và nhanh chóng.
+Tạo project Spring Boot 1. Sử dụng Spring Initializr Truy cập start.spring.io và chọn:
+Project: Maven Language: Java Spring Boot: 3.2.0&#43; Dependencies: Spring Web, Spring Data JPA, H2 Database, Lombok 2. Cấu trúc project src/main/java/com/example/demo/DemoApplication.javacontroller/UserController.javamodel/User.javarepository/UserRepository.javaservice/UserService.javaresources/application.properties Tạo Model package com.example.demo.model; import jakarta.persistence.*; import lombok.AllArgsConstructor; import lombok.Data; import lombok.NoArgsConstructor; @Entity @Table(name = &#34;users&#34;) @Data @NoArgsConstructor @AllArgsConstructor public class User { @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id; @Column(nullable = false) private String name; @Column(nullable = false, unique = true) private String email; private Integer age; } Tạo Repository package com.example.demo.repository; import com.example.demo.model.User; import org.springframework.data.jpa.repository.JpaRepository; import org.springframework.stereotype.Repository; import java.util.Optional; @Repository public interface UserRepository extends JpaRepository&lt;User, Long&gt; { Optional&lt;User&gt; findByEmail(String email); } Tạo Service package com.example.demo.service; import com.example.demo.model.User; import com.example.demo.repository.UserRepository; import lombok.RequiredArgsConstructor; import org.springframework.stereotype.Service; import java.util.List; import java.util.Optional; @Service @RequiredArgsConstructor public class UserService { private final UserRepository userRepository; // Lấy tất cả users public List&lt;User&gt; getAllUsers() { return userRepository.findAll(); } // Lấy user theo ID public Optional&lt;User&gt; getUserById(Long id) { return userRepository.findById(id); } // Tạo user mới public User createUser(User user) { return userRepository.save(user); } // Cập nhật user public User updateUser(Long id, User userDetails) { User user = userRepository.findById(id) .orElseThrow(() -&gt; new RuntimeException(&#34;User not found&#34;)); user.setName(userDetails.getName()); user.setEmail(userDetails.getEmail()); user.setAge(userDetails.getAge()); return userRepository.save(user); } // Xóa user public void deleteUser(Long id) { userRepository.deleteById(id); } // Tìm user theo email public Optional&lt;User&gt; getUserByEmail(String email) { return userRepository.findByEmail(email); } } Tạo REST Controller package com.example.demo.controller; import com.example.demo.model.User; import com.example.demo.service.UserService; import lombok.RequiredArgsConstructor; import org.springframework.http.HttpStatus; import org.springframework.http.ResponseEntity; import org.springframework.web.bind.annotation.*; import java.util.List; @RestController @RequestMapping(&#34;/api/users&#34;) @RequiredArgsConstructor public class UserController { private final UserService userService; // GET: Lấy tất cả users @GetMapping public ResponseEntity&lt;List&lt;User&gt;&gt; getAllUsers() { List&lt;User&gt; users = userService.getAllUsers(); return ResponseEntity.ok(users); } // GET: Lấy user theo ID @GetMapping(&#34;/{id}&#34;) public ResponseEntity&lt;User&gt; getUserById(@PathVariable Long id) { return userService.getUserById(id) .map(ResponseEntity::ok) .orElse(ResponseEntity.notFound().build()); } // POST: Tạo user mới @PostMapping public ResponseEntity&lt;User&gt; createUser(@RequestBody User user) { User createdUser = userService.createUser(user); return ResponseEntity.status(HttpStatus.CREATED).body(createdUser); } // PUT: Cập nhật user @PutMapping(&#34;/{id}&#34;) public ResponseEntity&lt;User&gt; updateUser( @PathVariable Long id, @RequestBody User user) { try { User updatedUser = userService.updateUser(id, user); return ResponseEntity.ok(updatedUser); } catch (RuntimeException e) { return ResponseEntity.notFound().build(); } } // DELETE: Xóa user @DeleteMapping(&#34;/{id}&#34;) public ResponseEntity&lt;Void&gt; deleteUser(@PathVariable Long id) { userService.deleteUser(id); return ResponseEntity.noContent().build(); } // GET: Tìm user theo email @GetMapping(&#34;/search&#34;) public ResponseEntity&lt;User&gt; getUserByEmail(@RequestParam String email) { return userService.getUserByEmail(email) .map(ResponseEntity::ok) .orElse(ResponseEntity.notFound().build()); } } Cấu hình Application application.properties">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2025-10-18T10:00:00+07:00">
+    <meta property="article:modified_time" content="2025-10-18T10:00:00+07:00">
+    <meta property="article:tag" content="Java">
+    <meta property="article:tag" content="Spring-Boot">
+    <meta property="article:tag" content="Rest-Api">
+    <meta property="article:tag" content="Api">
+
+  <meta itemprop="name" content="REST API với Spring Boot">
+  <meta itemprop="description" content="Giới thiệu về REST API REST (Representational State Transfer) là một kiến trúc phần mềm cho các ứng dụng web. Spring Boot giúp việc xây dựng REST API trở nên đơn giản và nhanh chóng.
+Tạo project Spring Boot 1. Sử dụng Spring Initializr Truy cập start.spring.io và chọn:
+Project: Maven Language: Java Spring Boot: 3.2.0&#43; Dependencies: Spring Web, Spring Data JPA, H2 Database, Lombok 2. Cấu trúc project src/main/java/com/example/demo/DemoApplication.javacontroller/UserController.javamodel/User.javarepository/UserRepository.javaservice/UserService.javaresources/application.properties Tạo Model package com.example.demo.model; import jakarta.persistence.*; import lombok.AllArgsConstructor; import lombok.Data; import lombok.NoArgsConstructor; @Entity @Table(name = &#34;users&#34;) @Data @NoArgsConstructor @AllArgsConstructor public class User { @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id; @Column(nullable = false) private String name; @Column(nullable = false, unique = true) private String email; private Integer age; } Tạo Repository package com.example.demo.repository; import com.example.demo.model.User; import org.springframework.data.jpa.repository.JpaRepository; import org.springframework.stereotype.Repository; import java.util.Optional; @Repository public interface UserRepository extends JpaRepository&lt;User, Long&gt; { Optional&lt;User&gt; findByEmail(String email); } Tạo Service package com.example.demo.service; import com.example.demo.model.User; import com.example.demo.repository.UserRepository; import lombok.RequiredArgsConstructor; import org.springframework.stereotype.Service; import java.util.List; import java.util.Optional; @Service @RequiredArgsConstructor public class UserService { private final UserRepository userRepository; // Lấy tất cả users public List&lt;User&gt; getAllUsers() { return userRepository.findAll(); } // Lấy user theo ID public Optional&lt;User&gt; getUserById(Long id) { return userRepository.findById(id); } // Tạo user mới public User createUser(User user) { return userRepository.save(user); } // Cập nhật user public User updateUser(Long id, User userDetails) { User user = userRepository.findById(id) .orElseThrow(() -&gt; new RuntimeException(&#34;User not found&#34;)); user.setName(userDetails.getName()); user.setEmail(userDetails.getEmail()); user.setAge(userDetails.getAge()); return userRepository.save(user); } // Xóa user public void deleteUser(Long id) { userRepository.deleteById(id); } // Tìm user theo email public Optional&lt;User&gt; getUserByEmail(String email) { return userRepository.findByEmail(email); } } Tạo REST Controller package com.example.demo.controller; import com.example.demo.model.User; import com.example.demo.service.UserService; import lombok.RequiredArgsConstructor; import org.springframework.http.HttpStatus; import org.springframework.http.ResponseEntity; import org.springframework.web.bind.annotation.*; import java.util.List; @RestController @RequestMapping(&#34;/api/users&#34;) @RequiredArgsConstructor public class UserController { private final UserService userService; // GET: Lấy tất cả users @GetMapping public ResponseEntity&lt;List&lt;User&gt;&gt; getAllUsers() { List&lt;User&gt; users = userService.getAllUsers(); return ResponseEntity.ok(users); } // GET: Lấy user theo ID @GetMapping(&#34;/{id}&#34;) public ResponseEntity&lt;User&gt; getUserById(@PathVariable Long id) { return userService.getUserById(id) .map(ResponseEntity::ok) .orElse(ResponseEntity.notFound().build()); } // POST: Tạo user mới @PostMapping public ResponseEntity&lt;User&gt; createUser(@RequestBody User user) { User createdUser = userService.createUser(user); return ResponseEntity.status(HttpStatus.CREATED).body(createdUser); } // PUT: Cập nhật user @PutMapping(&#34;/{id}&#34;) public ResponseEntity&lt;User&gt; updateUser( @PathVariable Long id, @RequestBody User user) { try { User updatedUser = userService.updateUser(id, user); return ResponseEntity.ok(updatedUser); } catch (RuntimeException e) { return ResponseEntity.notFound().build(); } } // DELETE: Xóa user @DeleteMapping(&#34;/{id}&#34;) public ResponseEntity&lt;Void&gt; deleteUser(@PathVariable Long id) { userService.deleteUser(id); return ResponseEntity.noContent().build(); } // GET: Tìm user theo email @GetMapping(&#34;/search&#34;) public ResponseEntity&lt;User&gt; getUserByEmail(@RequestParam String email) { return userService.getUserByEmail(email) .map(ResponseEntity::ok) .orElse(ResponseEntity.notFound().build()); } } Cấu hình Application application.properties">
+  <meta itemprop="datePublished" content="2025-10-18T10:00:00+07:00">
+  <meta itemprop="dateModified" content="2025-10-18T10:00:00+07:00">
+  <meta itemprop="wordCount" content="766">
+  <meta itemprop="keywords" content="Java,Spring-Boot,Rest-Api,Api">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="REST API với Spring Boot">
+  <meta name="twitter:description" content="Giới thiệu về REST API REST (Representational State Transfer) là một kiến trúc phần mềm cho các ứng dụng web. Spring Boot giúp việc xây dựng REST API trở nên đơn giản và nhanh chóng.
+Tạo project Spring Boot 1. Sử dụng Spring Initializr Truy cập start.spring.io và chọn:
+Project: Maven Language: Java Spring Boot: 3.2.0&#43; Dependencies: Spring Web, Spring Data JPA, H2 Database, Lombok 2. Cấu trúc project src/main/java/com/example/demo/DemoApplication.javacontroller/UserController.javamodel/User.javarepository/UserRepository.javaservice/UserService.javaresources/application.properties Tạo Model package com.example.demo.model; import jakarta.persistence.*; import lombok.AllArgsConstructor; import lombok.Data; import lombok.NoArgsConstructor; @Entity @Table(name = &#34;users&#34;) @Data @NoArgsConstructor @AllArgsConstructor public class User { @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id; @Column(nullable = false) private String name; @Column(nullable = false, unique = true) private String email; private Integer age; } Tạo Repository package com.example.demo.repository; import com.example.demo.model.User; import org.springframework.data.jpa.repository.JpaRepository; import org.springframework.stereotype.Repository; import java.util.Optional; @Repository public interface UserRepository extends JpaRepository&lt;User, Long&gt; { Optional&lt;User&gt; findByEmail(String email); } Tạo Service package com.example.demo.service; import com.example.demo.model.User; import com.example.demo.repository.UserRepository; import lombok.RequiredArgsConstructor; import org.springframework.stereotype.Service; import java.util.List; import java.util.Optional; @Service @RequiredArgsConstructor public class UserService { private final UserRepository userRepository; // Lấy tất cả users public List&lt;User&gt; getAllUsers() { return userRepository.findAll(); } // Lấy user theo ID public Optional&lt;User&gt; getUserById(Long id) { return userRepository.findById(id); } // Tạo user mới public User createUser(User user) { return userRepository.save(user); } // Cập nhật user public User updateUser(Long id, User userDetails) { User user = userRepository.findById(id) .orElseThrow(() -&gt; new RuntimeException(&#34;User not found&#34;)); user.setName(userDetails.getName()); user.setEmail(userDetails.getEmail()); user.setAge(userDetails.getAge()); return userRepository.save(user); } // Xóa user public void deleteUser(Long id) { userRepository.deleteById(id); } // Tìm user theo email public Optional&lt;User&gt; getUserByEmail(String email) { return userRepository.findByEmail(email); } } Tạo REST Controller package com.example.demo.controller; import com.example.demo.model.User; import com.example.demo.service.UserService; import lombok.RequiredArgsConstructor; import org.springframework.http.HttpStatus; import org.springframework.http.ResponseEntity; import org.springframework.web.bind.annotation.*; import java.util.List; @RestController @RequestMapping(&#34;/api/users&#34;) @RequiredArgsConstructor public class UserController { private final UserService userService; // GET: Lấy tất cả users @GetMapping public ResponseEntity&lt;List&lt;User&gt;&gt; getAllUsers() { List&lt;User&gt; users = userService.getAllUsers(); return ResponseEntity.ok(users); } // GET: Lấy user theo ID @GetMapping(&#34;/{id}&#34;) public ResponseEntity&lt;User&gt; getUserById(@PathVariable Long id) { return userService.getUserById(id) .map(ResponseEntity::ok) .orElse(ResponseEntity.notFound().build()); } // POST: Tạo user mới @PostMapping public ResponseEntity&lt;User&gt; createUser(@RequestBody User user) { User createdUser = userService.createUser(user); return ResponseEntity.status(HttpStatus.CREATED).body(createdUser); } // PUT: Cập nhật user @PutMapping(&#34;/{id}&#34;) public ResponseEntity&lt;User&gt; updateUser( @PathVariable Long id, @RequestBody User user) { try { User updatedUser = userService.updateUser(id, user); return ResponseEntity.ok(updatedUser); } catch (RuntimeException e) { return ResponseEntity.notFound().build(); } } // DELETE: Xóa user @DeleteMapping(&#34;/{id}&#34;) public ResponseEntity&lt;Void&gt; deleteUser(@PathVariable Long id) { userService.deleteUser(id); return ResponseEntity.noContent().build(); } // GET: Tìm user theo email @GetMapping(&#34;/search&#34;) public ResponseEntity&lt;User&gt; getUserByEmail(@RequestParam String email) { return userService.getUserByEmail(email) .map(ResponseEntity::ok) .orElse(ResponseEntity.notFound().build()); } } Cấu hình Application application.properties">
+
+      
+    
+	
+  </head><body class="ma0 avenir bg-near-white production">
+
+    
+   
+  
+
+  <header>
+    <div class="bg-black">
+      <nav class="pv3 ph3 ph4-ns" role="navigation">
+  <div class="flex-l center items-center justify-between">
+    <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
+      
+        Thành Đạt blog 
+      
+    </a>
+    <div class="flex-l items-center">
+      
+
+      
+        <ul class="pl0 mr3">
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/" title="Home page">
+              Home
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/blog/" title="Blog page">
+              Blog
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/search/" title="Search page">
+              Search
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/about/" title="About page">
+              About
+            </a>
+          </li>
+          
+        </ul>
+      
+
+      
+      <form action="/search/" method="get" class="dn db-ns ml2 mr2">
+        <label for="nav-search" class="clip">Search</label>
+        <input id="nav-search" name="q" type="search"
+               class="input-reset ba b--white-40 bg-transparent white-90 ph2 pv1 br2 w5"
+               placeholder="Tìm kiếm..." autocomplete="off" />
+      </form>
+
+      <div class="ananke-socials"></div>
+
+      
+        <a class="ml3 f6 white-80 no-underline" href="https://github.com/ntd0103/nguyenthanhdat615.git" target="_blank" rel="noopener">GitHub</a>
+      
+    </div>
+  </div>
+</nav>
+
+    </div>
+  </header>
+
+
+
+    <main class="pb7" role="main">
+      
+  
+  
+  <article class="flex-l mw8 center ph3 flex-wrap justify-between">
+    <header class="mt4 w-100">
+      <aside class="instapaper_ignoref b helvetica tracked ttu">
+          
+        Posts
+      </aside><div id="sharing" class="mt3 ananke-socials"></div>
+<h1 class="f1 athelas mt3 mb1">REST API với Spring Boot</h1>
+      
+      
+      
+      <time class="f6 mv4 dib tracked" datetime="2025-10-18T10:00:00+07:00">October 18, 2025</time>
+      
+
+      
+      
+    </header>
+    <div class="nested-copy-line-height lh-copy serif f4 nested-links mid-gray pr4-l w-two-thirds-l"><h2 id="giới-thiệu-về-rest-api">Giới thiệu về REST API</h2>
+<p>REST (Representational State Transfer) là một kiến trúc phần mềm cho các ứng dụng web. Spring Boot giúp việc xây dựng REST API trở nên đơn giản và nhanh chóng.</p>
+<h2 id="tạo-project-spring-boot">Tạo project Spring Boot</h2>
+<h3 id="1-sử-dụng-spring-initializr">1. Sử dụng Spring Initializr</h3>
+<p>Truy cập <a href="https://start.spring.io">start.spring.io</a> và chọn:</p>
+<ul>
+<li><strong>Project</strong>: Maven</li>
+<li><strong>Language</strong>: Java</li>
+<li><strong>Spring Boot</strong>: 3.2.0+</li>
+<li><strong>Dependencies</strong>: Spring Web, Spring Data JPA, H2 Database, Lombok</li>
+</ul>
+<h3 id="2-cấu-trúc-project">2. Cấu trúc project</h3>
+<pre tabindex="0"><code>src/
+  main/
+    java/
+      com/example/demo/
+        DemoApplication.java
+        controller/
+          UserController.java
+        model/
+          User.java
+        repository/
+          UserRepository.java
+        service/
+          UserService.java
+    resources/
+      application.properties
+</code></pre><h2 id="tạo-model">Tạo Model</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#f92672">package</span> com.example.demo.model;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> jakarta.persistence.*;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> lombok.AllArgsConstructor;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> lombok.Data;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> lombok.NoArgsConstructor;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@Entity</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@Table</span>(name <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;users&#34;</span>)
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@Data</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@NoArgsConstructor</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@AllArgsConstructor</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">User</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@Id</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@GeneratedValue</span>(strategy <span style="color:#f92672">=</span> GenerationType.<span style="color:#a6e22e">IDENTITY</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> Long id;
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@Column</span>(nullable <span style="color:#f92672">=</span> <span style="color:#66d9ef">false</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> String name;
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@Column</span>(nullable <span style="color:#f92672">=</span> <span style="color:#66d9ef">false</span>, unique <span style="color:#f92672">=</span> <span style="color:#66d9ef">true</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> String email;
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> Integer age;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="tạo-repository">Tạo Repository</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#f92672">package</span> com.example.demo.repository;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> com.example.demo.model.User;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> org.springframework.data.jpa.repository.JpaRepository;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> org.springframework.stereotype.Repository;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> java.util.Optional;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@Repository</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">interface</span> <span style="color:#a6e22e">UserRepository</span> <span style="color:#66d9ef">extends</span> JpaRepository<span style="color:#f92672">&lt;</span>User, Long<span style="color:#f92672">&gt;</span> {
+</span></span><span style="display:flex;"><span>    Optional<span style="color:#f92672">&lt;</span>User<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">findByEmail</span>(String email);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="tạo-service">Tạo Service</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#f92672">package</span> com.example.demo.service;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> com.example.demo.model.User;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> com.example.demo.repository.UserRepository;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> lombok.RequiredArgsConstructor;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> org.springframework.stereotype.Service;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> java.util.List;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> java.util.Optional;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@Service</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@RequiredArgsConstructor</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">UserService</span> {
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">final</span> UserRepository userRepository;
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Lấy tất cả users</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> List<span style="color:#f92672">&lt;</span>User<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">getAllUsers</span>() {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> userRepository.<span style="color:#a6e22e">findAll</span>();
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Lấy user theo ID</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> Optional<span style="color:#f92672">&lt;</span>User<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">getUserById</span>(Long id) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> userRepository.<span style="color:#a6e22e">findById</span>(id);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Tạo user mới</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> User <span style="color:#a6e22e">createUser</span>(User user) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> userRepository.<span style="color:#a6e22e">save</span>(user);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Cập nhật user</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> User <span style="color:#a6e22e">updateUser</span>(Long id, User userDetails) {
+</span></span><span style="display:flex;"><span>        User user <span style="color:#f92672">=</span> userRepository.<span style="color:#a6e22e">findById</span>(id)
+</span></span><span style="display:flex;"><span>            .<span style="color:#a6e22e">orElseThrow</span>(() <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">new</span> RuntimeException(<span style="color:#e6db74">&#34;User not found&#34;</span>));
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        user.<span style="color:#a6e22e">setName</span>(userDetails.<span style="color:#a6e22e">getName</span>());
+</span></span><span style="display:flex;"><span>        user.<span style="color:#a6e22e">setEmail</span>(userDetails.<span style="color:#a6e22e">getEmail</span>());
+</span></span><span style="display:flex;"><span>        user.<span style="color:#a6e22e">setAge</span>(userDetails.<span style="color:#a6e22e">getAge</span>());
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> userRepository.<span style="color:#a6e22e">save</span>(user);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Xóa user</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">deleteUser</span>(Long id) {
+</span></span><span style="display:flex;"><span>        userRepository.<span style="color:#a6e22e">deleteById</span>(id);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Tìm user theo email</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> Optional<span style="color:#f92672">&lt;</span>User<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">getUserByEmail</span>(String email) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> userRepository.<span style="color:#a6e22e">findByEmail</span>(email);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="tạo-rest-controller">Tạo REST Controller</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#f92672">package</span> com.example.demo.controller;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> com.example.demo.model.User;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> com.example.demo.service.UserService;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> lombok.RequiredArgsConstructor;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> org.springframework.http.HttpStatus;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> org.springframework.http.ResponseEntity;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> org.springframework.web.bind.annotation.*;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> java.util.List;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@RestController</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@RequestMapping</span>(<span style="color:#e6db74">&#34;/api/users&#34;</span>)
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@RequiredArgsConstructor</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">UserController</span> {
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">final</span> UserService userService;
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// GET: Lấy tất cả users</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@GetMapping</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> ResponseEntity<span style="color:#f92672">&lt;</span>List<span style="color:#f92672">&lt;</span>User<span style="color:#f92672">&gt;&gt;</span> <span style="color:#a6e22e">getAllUsers</span>() {
+</span></span><span style="display:flex;"><span>        List<span style="color:#f92672">&lt;</span>User<span style="color:#f92672">&gt;</span> users <span style="color:#f92672">=</span> userService.<span style="color:#a6e22e">getAllUsers</span>();
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> ResponseEntity.<span style="color:#a6e22e">ok</span>(users);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// GET: Lấy user theo ID</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@GetMapping</span>(<span style="color:#e6db74">&#34;/{id}&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> ResponseEntity<span style="color:#f92672">&lt;</span>User<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">getUserById</span>(<span style="color:#a6e22e">@PathVariable</span> Long id) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> userService.<span style="color:#a6e22e">getUserById</span>(id)
+</span></span><span style="display:flex;"><span>            .<span style="color:#a6e22e">map</span>(ResponseEntity::ok)
+</span></span><span style="display:flex;"><span>            .<span style="color:#a6e22e">orElse</span>(ResponseEntity.<span style="color:#a6e22e">notFound</span>().<span style="color:#a6e22e">build</span>());
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// POST: Tạo user mới</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@PostMapping</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> ResponseEntity<span style="color:#f92672">&lt;</span>User<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">createUser</span>(<span style="color:#a6e22e">@RequestBody</span> User user) {
+</span></span><span style="display:flex;"><span>        User createdUser <span style="color:#f92672">=</span> userService.<span style="color:#a6e22e">createUser</span>(user);
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> ResponseEntity.<span style="color:#a6e22e">status</span>(HttpStatus.<span style="color:#a6e22e">CREATED</span>).<span style="color:#a6e22e">body</span>(createdUser);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// PUT: Cập nhật user</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@PutMapping</span>(<span style="color:#e6db74">&#34;/{id}&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> ResponseEntity<span style="color:#f92672">&lt;</span>User<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">updateUser</span>(
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">@PathVariable</span> Long id, 
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">@RequestBody</span> User user) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">try</span> {
+</span></span><span style="display:flex;"><span>            User updatedUser <span style="color:#f92672">=</span> userService.<span style="color:#a6e22e">updateUser</span>(id, user);
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span> ResponseEntity.<span style="color:#a6e22e">ok</span>(updatedUser);
+</span></span><span style="display:flex;"><span>        } <span style="color:#66d9ef">catch</span> (RuntimeException e) {
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span> ResponseEntity.<span style="color:#a6e22e">notFound</span>().<span style="color:#a6e22e">build</span>();
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// DELETE: Xóa user</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@DeleteMapping</span>(<span style="color:#e6db74">&#34;/{id}&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> ResponseEntity<span style="color:#f92672">&lt;</span>Void<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">deleteUser</span>(<span style="color:#a6e22e">@PathVariable</span> Long id) {
+</span></span><span style="display:flex;"><span>        userService.<span style="color:#a6e22e">deleteUser</span>(id);
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> ResponseEntity.<span style="color:#a6e22e">noContent</span>().<span style="color:#a6e22e">build</span>();
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// GET: Tìm user theo email</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@GetMapping</span>(<span style="color:#e6db74">&#34;/search&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> ResponseEntity<span style="color:#f92672">&lt;</span>User<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">getUserByEmail</span>(<span style="color:#a6e22e">@RequestParam</span> String email) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> userService.<span style="color:#a6e22e">getUserByEmail</span>(email)
+</span></span><span style="display:flex;"><span>            .<span style="color:#a6e22e">map</span>(ResponseEntity::ok)
+</span></span><span style="display:flex;"><span>            .<span style="color:#a6e22e">orElse</span>(ResponseEntity.<span style="color:#a6e22e">notFound</span>().<span style="color:#a6e22e">build</span>());
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="cấu-hình-application">Cấu hình Application</h2>
+<p><strong>application.properties</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-properties" data-lang="properties"><span style="display:flex;"><span><span style="color:#75715e"># Server Configuration</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">server.port</span><span style="color:#f92672">=</span><span style="color:#e6db74">8080</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># H2 Database Configuration</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">spring.datasource.url</span><span style="color:#f92672">=</span><span style="color:#e6db74">jdbc:h2:mem:testdb</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">spring.datasource.driverClassName</span><span style="color:#f92672">=</span><span style="color:#e6db74">org.h2.Driver</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">spring.datasource.username</span><span style="color:#f92672">=</span><span style="color:#e6db74">sa</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">spring.datasource.password</span><span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># JPA Configuration</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">spring.jpa.database-platform</span><span style="color:#f92672">=</span><span style="color:#e6db74">org.hibernate.dialect.H2Dialect</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">spring.jpa.hibernate.ddl-auto</span><span style="color:#f92672">=</span><span style="color:#e6db74">create-drop</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">spring.jpa.show-sql</span><span style="color:#f92672">=</span><span style="color:#e6db74">true</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># H2 Console</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">spring.h2.console.enabled</span><span style="color:#f92672">=</span><span style="color:#e6db74">true</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">spring.h2.console.path</span><span style="color:#f92672">=</span><span style="color:#e6db74">/h2-console</span>
+</span></span></code></pre></div><h2 id="exception-handling">Exception Handling</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#f92672">package</span> com.example.demo.exception;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> org.springframework.http.HttpStatus;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> org.springframework.http.ResponseEntity;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> org.springframework.web.bind.annotation.ExceptionHandler;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> org.springframework.web.bind.annotation.RestControllerAdvice;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> java.time.LocalDateTime;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> java.util.HashMap;
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> java.util.Map;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@RestControllerAdvice</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">GlobalExceptionHandler</span> {
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@ExceptionHandler</span>(RuntimeException.<span style="color:#a6e22e">class</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> ResponseEntity<span style="color:#f92672">&lt;</span>Map<span style="color:#f92672">&lt;</span>String, Object<span style="color:#f92672">&gt;&gt;</span> <span style="color:#a6e22e">handleRuntimeException</span>(
+</span></span><span style="display:flex;"><span>            RuntimeException ex) {
+</span></span><span style="display:flex;"><span>        Map<span style="color:#f92672">&lt;</span>String, Object<span style="color:#f92672">&gt;</span> body <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> HashMap<span style="color:#f92672">&lt;&gt;</span>();
+</span></span><span style="display:flex;"><span>        body.<span style="color:#a6e22e">put</span>(<span style="color:#e6db74">&#34;timestamp&#34;</span>, LocalDateTime.<span style="color:#a6e22e">now</span>());
+</span></span><span style="display:flex;"><span>        body.<span style="color:#a6e22e">put</span>(<span style="color:#e6db74">&#34;message&#34;</span>, ex.<span style="color:#a6e22e">getMessage</span>());
+</span></span><span style="display:flex;"><span>        body.<span style="color:#a6e22e">put</span>(<span style="color:#e6db74">&#34;status&#34;</span>, HttpStatus.<span style="color:#a6e22e">NOT_FOUND</span>.<span style="color:#a6e22e">value</span>());
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">new</span> ResponseEntity<span style="color:#f92672">&lt;&gt;</span>(body, HttpStatus.<span style="color:#a6e22e">NOT_FOUND</span>);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@ExceptionHandler</span>(Exception.<span style="color:#a6e22e">class</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> ResponseEntity<span style="color:#f92672">&lt;</span>Map<span style="color:#f92672">&lt;</span>String, Object<span style="color:#f92672">&gt;&gt;</span> <span style="color:#a6e22e">handleGlobalException</span>(
+</span></span><span style="display:flex;"><span>            Exception ex) {
+</span></span><span style="display:flex;"><span>        Map<span style="color:#f92672">&lt;</span>String, Object<span style="color:#f92672">&gt;</span> body <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> HashMap<span style="color:#f92672">&lt;&gt;</span>();
+</span></span><span style="display:flex;"><span>        body.<span style="color:#a6e22e">put</span>(<span style="color:#e6db74">&#34;timestamp&#34;</span>, LocalDateTime.<span style="color:#a6e22e">now</span>());
+</span></span><span style="display:flex;"><span>        body.<span style="color:#a6e22e">put</span>(<span style="color:#e6db74">&#34;message&#34;</span>, <span style="color:#e6db74">&#34;Internal server error&#34;</span>);
+</span></span><span style="display:flex;"><span>        body.<span style="color:#a6e22e">put</span>(<span style="color:#e6db74">&#34;status&#34;</span>, HttpStatus.<span style="color:#a6e22e">INTERNAL_SERVER_ERROR</span>.<span style="color:#a6e22e">value</span>());
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">new</span> ResponseEntity<span style="color:#f92672">&lt;&gt;</span>(body, HttpStatus.<span style="color:#a6e22e">INTERNAL_SERVER_ERROR</span>);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="test-api-với-postmancurl">Test API với Postman/cURL</h2>
+<h3 id="1-tạo-user-mới-post">1. Tạo user mới (POST)</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -X POST http://localhost:8080/api/users <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -H <span style="color:#e6db74">&#34;Content-Type: application/json&#34;</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -d <span style="color:#e6db74">&#39;{
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;name&#34;: &#34;John Doe&#34;,
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;email&#34;: &#34;john@example.com&#34;,
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;age&#34;: 25
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  }&#39;</span>
+</span></span></code></pre></div><h3 id="2-lấy-tất-cả-users-get">2. Lấy tất cả users (GET)</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl http://localhost:8080/api/users
+</span></span></code></pre></div><h3 id="3-lấy-user-theo-id-get">3. Lấy user theo ID (GET)</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl http://localhost:8080/api/users/1
+</span></span></code></pre></div><h3 id="4-cập-nhật-user-put">4. Cập nhật user (PUT)</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -X PUT http://localhost:8080/api/users/1 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -H <span style="color:#e6db74">&#34;Content-Type: application/json&#34;</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -d <span style="color:#e6db74">&#39;{
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;name&#34;: &#34;John Smith&#34;,
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;email&#34;: &#34;john.smith@example.com&#34;,
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;age&#34;: 30
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  }&#39;</span>
+</span></span></code></pre></div><h3 id="5-xóa-user-delete">5. Xóa user (DELETE)</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -X DELETE http://localhost:8080/api/users/1
+</span></span></code></pre></div><h2 id="validation">Validation</h2>
+<p>Thêm validation cho model:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#f92672">import</span> jakarta.validation.constraints.*;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@Entity</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@Table</span>(name <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;users&#34;</span>)
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@Data</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@NoArgsConstructor</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">@AllArgsConstructor</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">User</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@Id</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@GeneratedValue</span>(strategy <span style="color:#f92672">=</span> GenerationType.<span style="color:#a6e22e">IDENTITY</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> Long id;
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@NotBlank</span>(message <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Name is required&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@Size</span>(min <span style="color:#f92672">=</span> 2, max <span style="color:#f92672">=</span> 50, message <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Name must be between 2 and 50 characters&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> String name;
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@NotBlank</span>(message <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Email is required&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@Email</span>(message <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Email should be valid&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> String email;
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@Min</span>(value <span style="color:#f92672">=</span> 0, message <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Age must be positive&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">@Max</span>(value <span style="color:#f92672">=</span> 150, message <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Age must be less than 150&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> Integer age;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Thêm <code>@Valid</code> vào controller:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#a6e22e">@PostMapping</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">public</span> ResponseEntity<span style="color:#f92672">&lt;</span>User<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">createUser</span>(<span style="color:#a6e22e">@Valid</span> <span style="color:#a6e22e">@RequestBody</span> User user) {
+</span></span><span style="display:flex;"><span>    User createdUser <span style="color:#f92672">=</span> userService.<span style="color:#a6e22e">createUser</span>(user);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> ResponseEntity.<span style="color:#a6e22e">status</span>(HttpStatus.<span style="color:#a6e22e">CREATED</span>).<span style="color:#a6e22e">body</span>(createdUser);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="kết-luận">Kết luận</h2>
+<p>Spring Boot giúp xây dựng REST API một cách đơn giản với:</p>
+<ul>
+<li><strong>@RestController</strong>: Định nghĩa REST controller</li>
+<li><strong>@RequestMapping</strong>: Mapping URL</li>
+<li><strong>@GetMapping, @PostMapping, @PutMapping, @DeleteMapping</strong>: HTTP methods</li>
+<li><strong>Spring Data JPA</strong>: Quản lý database dễ dàng</li>
+<li><strong>Exception Handling</strong>: Xử lý lỗi tập trung</li>
+</ul>
+<p>Trong bài tiếp theo, chúng ta sẽ tìm hiểu cách gọi API từ JavaScript!</p>
+<ul class="pa0">
+  
+   <li class="list di">
+     <a href="/tags/java/" class="tag-badge">Java</a>
+   </li>
+  
+   <li class="list di">
+     <a href="/tags/spring-boot/" class="tag-badge">Spring-Boot</a>
+   </li>
+  
+   <li class="list di">
+     <a href="/tags/rest-api/" class="tag-badge">Rest-Api</a>
+   </li>
+  
+   <li class="list di">
+     <a href="/tags/api/" class="tag-badge">Api</a>
+   </li>
+  
+</ul>
+<div class="mt6 instapaper_ignoref">
+      
+      
+      </div>
+    </div>
+
+    <aside class="w-30-l mt6-l">
+
+
+
+
+  <div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links">
+    <p class="f5 b mb3">Related</p>
+    <ul class="pa0 list">
+	   
+	     <li  class="mb2">
+          <a href="/posts/http-request-java/">HTTP Request trong Java</a>
+        </li>
+	    
+    </ul>
+</div>
+
+</aside>
+
+  </article>
+
+    </main>
+    <footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
+  <div class="flex justify-between">
+  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="http://example.org/" >
+    &copy;  Thành Đạt blog  2025 
+  </a>
+    <div><div class="ananke-socials"></div>
+</div>
+  </div>
+</footer>
+
+  </body>
+</html>
