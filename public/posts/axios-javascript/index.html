@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     
-    <title>Axios - HTTP Client cho JavaScript | Thành Đạt blog </title>
+    <title>Axios - HTTP Client cho JavaScript | Púc Blog</title>
     <meta name="viewport" content="width=device-width,minimum-scale=1">
     <meta name="description" content="Giới thiệu về Axios
 Axios là một HTTP client dựa trên Promise cho JavaScript, hoạt động trên cả browser và Node.js. Axios cung cấp API đơn giản, mạnh mẽ hơn Fetch API với nhiều tính năng built-in như interceptors, automatic JSON transformation, timeout, cancel requests.
@@ -628,7 +628,7 @@ Axios là một HTTP client mạnh mẽ và dễ sử dụng cho JavaScript. V�
     
 
     <meta property="og:url" content="http://example.org/posts/axios-javascript/">
-  <meta property="og:site_name" content="Thành Đạt blog ">
+  <meta property="og:site_name" content="Púc Blog">
   <meta property="og:title" content="Axios - HTTP Client cho JavaScript">
   <meta property="og:description" content="Giới thiệu về Axios Axios là một HTTP client dựa trên Promise cho JavaScript, hoạt động trên cả browser và Node.js. Axios cung cấp API đơn giản, mạnh mẽ hơn Fetch API với nhiều tính năng built-in như interceptors, automatic JSON transformation, timeout, cancel requests.
 Tại sao chọn Axios? So sánh với Fetch API Tính năng Axios Fetch JSON transform Tự động Cần .json() Request/Response interceptors ✅ ❌ Cancel requests ✅ Phức tạp Timeout Built-in Cần AbortController Progress tracking ✅ ❌ HTTP error handling Tự động reject Cần check response.ok Browser support IE11&#43; Modern browsers Cài đặt Axios Browser (CDN) &lt;script src=&#34;https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js&#34;&gt;&lt;/script&gt; Node.js / npm npm install axios Import trong code // CommonJS const axios = require(&#39;axios&#39;); // ES6 Module import axios from &#39;axios&#39;; GET Request GET cơ bản // GET request đơn giản axios.get(&#39;https://jsonplaceholder.typicode.com/users&#39;) .then(response =&gt; { console.log(response.data); }) .catch(error =&gt; { console.error(&#39;Error:&#39;, error); }); // Với async/await async function getUsers() { try { const response = await axios.get(&#39;https://jsonplaceholder.typicode.com/users&#39;); console.log(response.data); } catch (error) { console.error(&#39;Error:&#39;, error); } } GET với query parameters // Cách 1: URL string axios.get(&#39;https://api.example.com/users?page=2&amp;limit=10&#39;); // Cách 2: params object (recommended) axios.get(&#39;https://api.example.com/users&#39;, { params: { page: 2, limit: 10, sort: &#39;name&#39; } }) .then(response =&gt; { console.log(response.data); }); // Với async/await async function searchUsers(keyword) { const response = await axios.get(&#39;https://api.example.com/search&#39;, { params: { q: keyword, type: &#39;user&#39;, limit: 20 } }); return response.data; } POST Request POST với JSON data // POST request cơ bản axios.post(&#39;https://jsonplaceholder.typicode.com/posts&#39;, { title: &#39;My Post&#39;, body: &#39;This is the content&#39;, userId: 1 }) .then(response =&gt; { console.log(&#39;Created:&#39;, response.data); }) .catch(error =&gt; { console.error(&#39;Error:&#39;, error); }); // Với async/await async function createPost(postData) { try { const response = await axios.post(&#39;https://api.example.com/posts&#39;, { title: postData.title, content: postData.content, author: postData.author }); console.log(&#39;Post ID:&#39;, response.data.id); return response.data; } catch (error) { console.error(&#39;Failed to create post:&#39;, error); throw error; } } POST với Form Data // FormData const formData = new FormData(); formData.append(&#39;username&#39;, &#39;john_doe&#39;); formData.append(&#39;email&#39;, &#39;john@example.com&#39;); formData.append(&#39;avatar&#39;, fileInput.files[0]); axios.post(&#39;https://api.example.com/upload&#39;, formData, { headers: { &#39;Content-Type&#39;: &#39;multipart/form-data&#39; } }) .then(response =&gt; { console.log(&#39;Uploaded:&#39;, response.data); }); POST với URL-encoded const params = new URLSearchParams(); params.append(&#39;username&#39;, &#39;john_doe&#39;); params.append(&#39;password&#39;, &#39;secret123&#39;); axios.post(&#39;https://api.example.com/login&#39;, params, { headers: { &#39;Content-Type&#39;: &#39;application/x-www-form-urlencoded&#39; } }) .then(response =&gt; { console.log(&#39;Token:&#39;, response.data.token); }); PUT và PATCH Request PUT - Cập nhật toàn bộ async function updateUser(userId, userData) { try { const response = await axios.put(`https://api.example.com/users/${userId}`, { name: userData.name, email: userData.email, phone: userData.phone, address: userData.address }); console.log(&#39;Updated user:&#39;, response.data); return response.data; } catch (error) { console.error(&#39;Update failed:&#39;, error); } } PATCH - Cập nhật một phần async function updateEmail(userId, newEmail) { try { const response = await axios.patch(`https://api.example.com/users/${userId}`, { email: newEmail }); console.log(&#39;Email updated:&#39;, response.data); return response.data; } catch (error) { console.error(&#39;Update failed:&#39;, error); } } DELETE Request // DELETE cơ bản axios.delete(&#39;https://jsonplaceholder.typicode.com/posts/1&#39;) .then(response =&gt; { console.log(&#39;Deleted successfully&#39;); }) .catch(error =&gt; { console.error(&#39;Delete failed:&#39;, error); }); // Với async/await async function deletePost(postId) { try { await axios.delete(`https://api.example.com/posts/${postId}`); console.log(&#39;Post deleted&#39;); return true; } catch (error) { console.error(&#39;Failed to delete:&#39;, error); return false; } } // DELETE với body data (ít dùng) axios.delete(&#39;https://api.example.com/items&#39;, { data: { ids: [1, 2, 3] } }); Headers và Authentication Custom headers // Headers trong config axios.get(&#39;https://api.example.com/data&#39;, { headers: { &#39;Authorization&#39;: &#39;Bearer your-token-here&#39;, &#39;Custom-Header&#39;: &#39;value&#39; } }); // POST với headers axios.post(&#39;https://api.example.com/data&#39;, { data: &#39;value&#39; }, { headers: { &#39;Content-Type&#39;: &#39;application/json&#39;, &#39;X-API-Key&#39;: &#39;your-api-key&#39; } } ); Bearer Token Authentication const token = &#39;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...&#39;; axios.get(&#39;https://api.example.com/protected&#39;, { headers: { &#39;Authorization&#39;: `Bearer ${token}` } }) .then(response =&gt; { console.log(&#39;Protected data:&#39;, response.data); }); Basic Authentication axios.get(&#39;https://api.example.com/data&#39;, { auth: { username: &#39;admin&#39;, password: &#39;secret123&#39; } }) .then(response =&gt; { console.log(response.data); }); Axios Instance Tạo instance với config mặc định // Tạo instance const api = axios.create({ baseURL: &#39;https://api.example.com&#39;, timeout: 5000, headers: { &#39;Content-Type&#39;: &#39;application/json&#39;, &#39;X-App-Version&#39;: &#39;1.0.0&#39; } }); // Sử dụng instance api.get(&#39;/users&#39;) .then(response =&gt; console.log(response.data)); api.post(&#39;/posts&#39;, { title: &#39;New Post&#39; }); Multiple instances cho nhiều API // API chính const mainApi = axios.create({ baseURL: &#39;https://api.main.com&#39;, timeout: 5000 }); // API phân tích const analyticsApi = axios.create({ baseURL: &#39;https://analytics.example.com&#39;, timeout: 3000, headers: { &#39;X-Analytics-Key&#39;: &#39;key123&#39; } }); // API thanh toán const paymentApi = axios.create({ baseURL: &#39;https://payment.example.com&#39;, timeout: 10000 }); Interceptors Request Interceptor // Thêm token vào mọi request axios.interceptors.request.use( config =&gt; { const token = localStorage.getItem(&#39;token&#39;); if (token) { config.headers.Authorization = `Bearer ${token}`; } console.log(&#39;Request:&#39;, config.method.toUpperCase(), config.url); return config; }, error =&gt; { console.error(&#39;Request error:&#39;, error); return Promise.reject(error); } ); Response Interceptor // Xử lý response và error tập trung axios.interceptors.response.use( response =&gt; { console.log(&#39;Response:&#39;, response.status, response.config.url); return response; }, error =&gt; { if (error.response) { // Server trả về error switch (error.response.status) { case 401: console.error(&#39;Unauthorized - redirect to login&#39;); // Redirect to login window.location.href = &#39;/login&#39;; break; case 403: console.error(&#39;Forbidden&#39;); break; case 404: console.error(&#39;Not found&#39;); break; case 500: console.error(&#39;Server error&#39;); break; default: console.error(&#39;Error:&#39;, error.response.status); } } else if (error.request) { // Request được gửi nhưng không nhận response console.error(&#39;No response received&#39;); } else { // Lỗi khác console.error(&#39;Error:&#39;, error.message); } return Promise.reject(error); } ); Interceptor với Instance const api = axios.create({ baseURL: &#39;https://api.example.com&#39; }); // Request interceptor api.interceptors.request.use(config =&gt; { config.headers[&#39;X-Request-Time&#39;] = Date.now(); return config; }); // Response interceptor api.interceptors.response.use( response =&gt; { const requestTime = response.config.headers[&#39;X-Request-Time&#39;]; const responseTime = Date.now(); console.log(`Request took ${responseTime - requestTime}ms`); return response; }, error =&gt; Promise.reject(error) ); Timeout // Timeout toàn cục axios.defaults.timeout = 5000; // 5 giây // Timeout cho một request axios.get(&#39;https://api.example.com/slow-endpoint&#39;, { timeout: 10000 // 10 giây }) .then(response =&gt; { console.log(response.data); }) .catch(error =&gt; { if (error.code === &#39;ECONNABORTED&#39;) { console.error(&#39;Request timeout&#39;); } }); Cancel Request Sử dụng AbortController const controller = new AbortController(); axios.get(&#39;https://api.example.com/data&#39;, { signal: controller.signal }) .then(response =&gt; { console.log(response.data); }) .catch(error =&gt; { if (axios.isCancel(error)) { console.log(&#39;Request canceled:&#39;, error.message); } }); // Cancel sau 3 giây setTimeout(() =&gt; { controller.abort(&#39;Request timeout&#39;); }, 3000); Sử dụng CancelToken (deprecated nhưng vẫn dùng được) const CancelToken = axios.CancelToken; const source = CancelToken.source(); axios.get(&#39;https://api.example.com/data&#39;, { cancelToken: source.token }) .catch(error =&gt; { if (axios.isCancel(error)) { console.log(&#39;Request canceled:&#39;, error.message); } }); // Cancel request source.cancel(&#39;Operation canceled by user&#39;); Progress Tracking Upload progress const formData = new FormData(); formData.append(&#39;file&#39;, fileInput.files[0]); axios.post(&#39;https://api.example.com/upload&#39;, formData, { onUploadProgress: progressEvent =&gt; { const percentCompleted = Math.round( (progressEvent.loaded * 100) / progressEvent.total ); console.log(`Upload: ${percentCompleted}%`); // Update progress bar document.getElementById(&#39;progress&#39;).value = percentCompleted; } }) .then(response =&gt; { console.log(&#39;Upload complete:&#39;, response.data); }); Download progress axios.get(&#39;https://api.example.com/download/large-file.zip&#39;, { responseType: &#39;blob&#39;, onDownloadProgress: progressEvent =&gt; { const percentCompleted = Math.round( (progressEvent.loaded * 100) / progressEvent.total ); console.log(`Download: ${percentCompleted}%`); } }) .then(response =&gt; { // Tạo download link const url = window.URL.createObjectURL(new Blob([response.data])); const link = document.createElement(&#39;a&#39;); link.href = url; link.setAttribute(&#39;download&#39;, &#39;file.zip&#39;); document.body.appendChild(link); link.click(); }); Error Handling Chi tiết về error object axios.get(&#39;https://api.example.com/data&#39;) .catch(error =&gt; { if (error.response) { // Server trả về status code ngoài 2xx console.log(&#39;Data:&#39;, error.response.data); console.log(&#39;Status:&#39;, error.response.status); console.log(&#39;Headers:&#39;, error.response.headers); } else if (error.request) { // Request được gửi nhưng không nhận response console.log(&#39;Request:&#39;, error.request); } else { // Lỗi khác trong quá trình setup request console.log(&#39;Error:&#39;, error.message); } console.log(&#39;Config:&#39;, error.config); }); Retry mechanism async function fetchWithRetry(url, maxRetries = 3) { for (let i = 0; i &lt; maxRetries; i&#43;&#43;) { try { const response = await axios.get(url); return response.data; } catch (error) { console.log(`Attempt ${i &#43; 1} failed`); if (i === maxRetries - 1) { throw error; } // Đợi trước khi retry await new Promise(resolve =&gt; setTimeout(resolve, 1000 * (i &#43; 1))); } } } Response Schema { data: {}, // Response data từ server status: 200, // HTTP status code statusText: &#39;OK&#39;, // HTTP status message headers: {}, // Response headers config: {}, // Config đã dùng cho request request: {} // XMLHttpRequest instance } Concurrent Requests Promise.all async function fetchMultipleData() { try { const [users, posts, comments] = await Promise.all([ axios.get(&#39;https://jsonplaceholder.typicode.com/users&#39;), axios.get(&#39;https://jsonplaceholder.typicode.com/posts&#39;), axios.get(&#39;https://jsonplaceholder.typicode.com/comments&#39;) ]); console.log(&#39;Users:&#39;, users.data); console.log(&#39;Posts:&#39;, posts.data); console.log(&#39;Comments:&#39;, comments.data); } catch (error) { console.error(&#39;One or more requests failed:&#39;, error); } } axios.all (deprecated, dùng Promise.all) axios.all([ axios.get(&#39;https://api.example.com/users&#39;), axios.get(&#39;https://api.example.com/posts&#39;) ]) .then(axios.spread((usersRes, postsRes) =&gt; { console.log(&#39;Users:&#39;, usersRes.data); console.log(&#39;Posts:&#39;, postsRes.data); })); Best Practices 1. Tạo API service layer // api/userService.js import axios from &#39;axios&#39;; const api = axios.create({ baseURL: &#39;https://api.example.com&#39;, timeout: 5000 }); export const userService = { getAll: () =&gt; api.get(&#39;/users&#39;), getById: (id) =&gt; api.get(`/users/${id}`), create: (data) =&gt; api.post(&#39;/users&#39;, data), update: (id, data) =&gt; api.put(`/users/${id}`, data), delete: (id) =&gt; api.delete(`/users/${id}`) }; 2. Environment-based config const apiUrl = process.env.NODE_ENV === &#39;production&#39; ? &#39;https://api.production.com&#39; : &#39;http://localhost:3000&#39;; const api = axios.create({ baseURL: apiUrl }); 3. Centralized error handling api.interceptors.response.use( response =&gt; response, error =&gt; { // Log to error tracking service if (window.Sentry) { window.Sentry.captureException(error); } // Show user-friendly message alert(&#39;Something went wrong. Please try again.&#39;); return Promise.reject(error); } ); Kết luận Axios là một HTTP client mạnh mẽ và dễ sử dụng cho JavaScript. Với các tính năng như interceptors, automatic JSON transformation, progress tracking, và cancel requests, Axios giúp việc tương tác với API trở nên đơn giản và hiệu quả hơn.">
@@ -670,7 +670,7 @@ Tại sao chọn Axios? So sánh với Fetch API Tính năng Axios Fetch JSON tr
   <div class="flex-l center items-center justify-between">
     <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
       
-        Thành Đạt blog 
+        Púc Blog
       
     </a>
     <div class="flex-l items-center">
@@ -686,20 +686,8 @@ Tại sao chọn Axios? So sánh với Fetch API Tính năng Axios Fetch JSON tr
           </li>
           
           <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="/blog/" title="Blog page">
+            <a class="hover-white white-90 no-underline" href="/posts/" title="Blog page">
               Blog
-            </a>
-          </li>
-          
-          <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="/search/" title="Search page">
-              Search
-            </a>
-          </li>
-          
-          <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="/about/" title="About page">
-              About
             </a>
           </li>
           
@@ -717,7 +705,7 @@ Tại sao chọn Axios? So sánh với Fetch API Tính năng Axios Fetch JSON tr
       <div class="ananke-socials"></div>
 
       
-        <a class="ml3 f6 white-80 no-underline" href="https://github.com/ntd0103/nguyenthanhdat615.git" target="_blank" rel="noopener">GitHub</a>
+        <a class="ml3 f6 white-80 no-underline" href="https://github.com/hphuc2302/your-repo" target="_blank" rel="noopener">GitHub</a>
       
     </div>
   </div>
@@ -1398,6 +1386,10 @@ Tại sao chọn Axios? So sánh với Fetch API Tính năng Axios Fetch JSON tr
         </li>
 	    
 	     <li  class="mb2">
+          <a href="/posts/js-3/">JavaScript: Promise và Async/Await</a>
+        </li>
+	    
+	     <li  class="mb2">
           <a href="/posts/java-vs-javascript/">So sánh Java và JavaScript</a>
         </li>
 	    
@@ -1407,6 +1399,18 @@ Tại sao chọn Axios? So sánh với Fetch API Tính năng Axios Fetch JSON tr
 	    
 	     <li  class="mb2">
           <a href="/posts/rest-api-spring-boot/">REST API với Spring Boot</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/js-4/">JavaScript: Xử lý sự kiện và tạo tương tác đơn giản</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/js-2/">JavaScript: Hàm, closure và scope</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/js-1/">JavaScript: Tổng quan và cách thêm script vào trang web</a>
         </li>
 	    
     </ul>
@@ -1420,7 +1424,7 @@ Tại sao chọn Axios? So sánh với Fetch API Tính năng Axios Fetch JSON tr
     <footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
   <div class="flex justify-between">
   <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="http://example.org/" >
-    &copy;  Thành Đạt blog  2025 
+    &copy;  Púc Blog 2025 
   </a>
     <div><div class="ananke-socials"></div>
 </div>
