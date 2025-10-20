@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     
-    <title>HTTP Request trong Java | Thành Đạt blog </title>
+    <title>HTTP Request trong Java | Púc Blog</title>
     <meta name="viewport" content="width=device-width,minimum-scale=1">
     <meta name="description" content="Giới thiệu về HTTP Request trong Java
 HTTP (HyperText Transfer Protocol) là giao thức cơ bản để truyền tải dữ liệu trên web. Java cung cấp nhiều cách để thực hiện HTTP request, từ các thư viện cơ bản đến các thư viện hiện đại.
@@ -157,7 +157,7 @@ HttpClient được giới thiệu từ Java 11, cung cấp API hiện đại v�
     
 
     <meta property="og:url" content="http://example.org/posts/http-request-java/">
-  <meta property="og:site_name" content="Thành Đạt blog ">
+  <meta property="og:site_name" content="Púc Blog">
   <meta property="og:title" content="HTTP Request trong Java">
   <meta property="og:description" content="Giới thiệu về HTTP Request trong Java HTTP (HyperText Transfer Protocol) là giao thức cơ bản để truyền tải dữ liệu trên web. Java cung cấp nhiều cách để thực hiện HTTP request, từ các thư viện cơ bản đến các thư viện hiện đại.
 Các phương thức HTTP cơ bản GET: Lấy dữ liệu từ server POST: Gửi dữ liệu tới server PUT: Cập nhật dữ liệu DELETE: Xóa dữ liệu Cách 1: Sử dụng HttpURLConnection (Java cơ bản) GET Request import java.io.BufferedReader; import java.io.InputStreamReader; import java.net.HttpURLConnection; import java.net.URL; public class HttpGetExample { public static void main(String[] args) { try { // Tạo URL object URL url = new URL(&#34;https://jsonplaceholder.typicode.com/posts/1&#34;); // Mở connection HttpURLConnection connection = (HttpURLConnection) url.openConnection(); // Thiết lập phương thức GET connection.setRequestMethod(&#34;GET&#34;); // Thiết lập timeout connection.setConnectTimeout(5000); connection.setReadTimeout(5000); // Lấy response code int responseCode = connection.getResponseCode(); System.out.println(&#34;Response Code: &#34; &#43; responseCode); // Đọc response if (responseCode == HttpURLConnection.HTTP_OK) { BufferedReader in = new BufferedReader( new InputStreamReader(connection.getInputStream()) ); String inputLine; StringBuilder response = new StringBuilder(); while ((inputLine = in.readLine()) != null) { response.append(inputLine); } in.close(); // In kết quả System.out.println(&#34;Response: &#34; &#43; response.toString()); } else { System.out.println(&#34;GET request failed&#34;); } connection.disconnect(); } catch (Exception e) { e.printStackTrace(); } } } POST Request import java.io.BufferedReader; import java.io.InputStreamReader; import java.io.OutputStream; import java.net.HttpURLConnection; import java.net.URL; public class HttpPostExample { public static void main(String[] args) { try { URL url = new URL(&#34;https://jsonplaceholder.typicode.com/posts&#34;); HttpURLConnection connection = (HttpURLConnection) url.openConnection(); // Thiết lập phương thức POST connection.setRequestMethod(&#34;POST&#34;); connection.setRequestProperty(&#34;Content-Type&#34;, &#34;application/json&#34;); connection.setDoOutput(true); // Tạo JSON data String jsonInputString = &#34;{&#34; &#43; &#34;\&#34;title\&#34;: \&#34;foo\&#34;,&#34; &#43; &#34;\&#34;body\&#34;: \&#34;bar\&#34;,&#34; &#43; &#34;\&#34;userId\&#34;: 1&#34; &#43; &#34;}&#34;; // Gửi request body try (OutputStream os = connection.getOutputStream()) { byte[] input = jsonInputString.getBytes(&#34;utf-8&#34;); os.write(input, 0, input.length); } // Đọc response int responseCode = connection.getResponseCode(); System.out.println(&#34;Response Code: &#34; &#43; responseCode); if (responseCode == HttpURLConnection.HTTP_CREATED || responseCode == HttpURLConnection.HTTP_OK) { BufferedReader in = new BufferedReader( new InputStreamReader(connection.getInputStream()) ); String inputLine; StringBuilder response = new StringBuilder(); while ((inputLine = in.readLine()) != null) { response.append(inputLine); } in.close(); System.out.println(&#34;Response: &#34; &#43; response.toString()); } connection.disconnect(); } catch (Exception e) { e.printStackTrace(); } } } Cách 2: Sử dụng HttpClient (Java 11&#43;) HttpClient được giới thiệu từ Java 11, cung cấp API hiện đại và dễ sử dụng hơn.">
@@ -198,7 +198,7 @@ Các phương thức HTTP cơ bản GET: Lấy dữ liệu từ server POST: G�
   <div class="flex-l center items-center justify-between">
     <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
       
-        Thành Đạt blog 
+        Púc Blog
       
     </a>
     <div class="flex-l items-center">
@@ -214,20 +214,8 @@ Các phương thức HTTP cơ bản GET: Lấy dữ liệu từ server POST: G�
           </li>
           
           <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="/blog/" title="Blog page">
+            <a class="hover-white white-90 no-underline" href="/posts/" title="Blog page">
               Blog
-            </a>
-          </li>
-          
-          <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="/search/" title="Search page">
-              Search
-            </a>
-          </li>
-          
-          <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="/about/" title="About page">
-              About
             </a>
           </li>
           
@@ -245,7 +233,7 @@ Các phương thức HTTP cơ bản GET: Lấy dữ liệu từ server POST: G�
       <div class="ananke-socials"></div>
 
       
-        <a class="ml3 f6 white-80 no-underline" href="https://github.com/ntd0103/nguyenthanhdat615.git" target="_blank" rel="noopener">GitHub</a>
+        <a class="ml3 f6 white-80 no-underline" href="https://github.com/hphuc2302/your-repo" target="_blank" rel="noopener">GitHub</a>
       
     </div>
   </div>
@@ -542,6 +530,33 @@ Các phương thức HTTP cơ bản GET: Lấy dữ liệu từ server POST: G�
 
 
 
+  <div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links">
+    <p class="f5 b mb3">Related</p>
+    <ul class="pa0 list">
+	   
+	     <li  class="mb2">
+          <a href="/posts/java-5/">Java: Làm việc với file và I/O</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/java-4/">Java: Xử lý ngoại lệ và logging</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/java-3/">Java: Kế thừa và đa hình</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/java-2/">Java: Lập trình hướng đối tượng - Lớp và đối tượng</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/java-1/">Java: Kiến thức cơ bản và môi trường phát triển</a>
+        </li>
+	    
+    </ul>
+</div>
+
 </aside>
 
   </article>
@@ -550,7 +565,7 @@ Các phương thức HTTP cơ bản GET: Lấy dữ liệu từ server POST: G�
     <footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
   <div class="flex justify-between">
   <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="http://example.org/" >
-    &copy;  Thành Đạt blog  2025 
+    &copy;  Púc Blog 2025 
   </a>
     <div><div class="ananke-socials"></div>
 </div>
