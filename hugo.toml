@@ -1,8 +1,20 @@
 baseURL = 'http://example.org/'
 languageCode = 'en-us'
-title = 'Púc Blog'
+title = 'Thành Đạt blog'
 theme = 'ananke'
- 
+
+[outputFormats]
+  [outputFormats.JSON]
+    mediaType = "application/json"
+    baseName = "index"
+    isPlainText = true
+    notAlternative = true
+    permalinkable = true
+
+[outputs]
+  home = ["HTML", "JSON"]
+  section = ["HTML", "JSON"]
+
 [menu]
 	[[menu.main]]
 		name = "Home"
@@ -12,6 +24,10 @@ theme = 'ananke'
 		name = "Blog"
 		url = "/posts/"
 		weight = 2
+	[[menu.main]]
+		name = "Giới thiệu"
+		url = "/about/"
+		weight = 3
 
 [params]
 	github = "https://github.com/hphuc2302/your-repo"

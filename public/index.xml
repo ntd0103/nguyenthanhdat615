@@ -86,81 +86,11 @@
       <description>&lt;!-- raw HTML omitted --&gt;&#xA;&lt;!-- raw HTML omitted --&gt;&#xA;&lt;!-- raw HTML omitted --&gt;&#xA;&lt;h2 id=&#34;-về-series-này&#34;&gt;📖 Về series này&lt;/h2&gt;&#xA;&lt;p&gt;Chào mừng bạn đến với &lt;strong&gt;Java Socket cơ bản&lt;/strong&gt;! Đây là chuỗi 7 bài viết hướng dẫn chi tiết về lập trình mạng, kết hợp giữa Java (backend) và JavaScript (frontend), với hàng trăm ví dụ code thực tế có thể chạy ngay.&lt;/p&gt;&#xA;&lt;!-- raw HTML omitted --&gt;&#xA;&lt;!-- raw HTML omitted --&gt;&#xA;&lt;!-- raw HTML omitted --&gt;&#xA;&lt;!-- raw HTML omitted --&gt;&#xA;&lt;!-- raw HTML omitted --&gt;&#xA;&lt;!-- raw HTML omitted --&gt;&#xA;&lt;!-- raw HTML omitted --&gt;&#xA;&lt;!-- raw HTML omitted --&gt;&#xA;&lt;!-- raw HTML omitted --&gt;&#xA;&lt;!-- raw HTML omitted --&gt;&#xA;&lt;h2 id=&#34;-yêu-cầu-trước-khi-học&#34;&gt;📋 Yêu cầu trước khi học&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Java&lt;/strong&gt;: JDK 11+ đã cài đặt&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;JavaScript&lt;/strong&gt;: Node.js &amp;amp; npm&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;IDE&lt;/strong&gt;: IntelliJ IDEA, VS Code, hoặc Eclipse&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Kiến thức nền&lt;/strong&gt;: Hiểu cơ bản về Java/JavaScript và HTTP&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;-cách-học-hiệu-quả&#34;&gt;🎓 Cách học hiệu quả&lt;/h2&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;strong&gt;Học tuần tự&lt;/strong&gt; từ bài 1 đến bài 7 để hiểu logic progression&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Thực hành code&lt;/strong&gt; - Mỗi bài có code mẫu để chạy ngay&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Làm exercises&lt;/strong&gt; - Thử modify code để hiểu sâu hơn&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Build projects&lt;/strong&gt; - Kết hợp kiến thức để xây dựng app hoàn chỉnh&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;h2 id=&#34;-tài-nguyên-bổ-sung&#34;&gt;🔗 Tài nguyên bổ sung&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://docs.oracle.com/en/java/&#34;&gt;Java Documentation&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://developer.mozilla.org/&#34;&gt;MDN Web Docs - JavaScript&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://spring.io/projects/spring-boot&#34;&gt;Spring Boot Documentation&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://nodejs.org/&#34;&gt;Node.js Documentation&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;hr&gt;&#xA;&lt;!-- raw HTML omitted --&gt;&#xA;&lt;p&gt;&lt;strong&gt;Happy Coding! 💻✨&lt;/strong&gt;&lt;/p&gt;</description>
     </item>
     <item>
-      <title>Xin chào mọi người!</title>
-      <link>http://example.org/posts/hello-world/</link>
-      <pubDate>Fri, 17 Oct 2025 20:16:49 +0700</pubDate>
-      <guid>http://example.org/posts/hello-world/</guid>
-      <description>&lt;p&gt;Chào mừng bạn đến với blog của mình! Đây là bài viết đầu tiên, giới thiệu ngắn về mục tiêu chia sẻ các kiến thức về Java và JavaScript bằng tiếng Việt.&lt;/p&gt;&#xA;&lt;p&gt;Trong các bài tiếp theo mình sẽ viết về các khái niệm, ví dụ, và dự án nhỏ kèm mã nguồn.&lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;p&gt;Tác giả: Nguyễn Hoàng Phúc&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>JavaScript: Xử lý sự kiện và tạo tương tác đơn giản</title>
-      <link>http://example.org/posts/js-4/</link>
-      <pubDate>Fri, 17 Oct 2025 10:30:00 +0700</pubDate>
-      <guid>http://example.org/posts/js-4/</guid>
-      <description>&lt;p&gt;Ví dụ tạo form đơn giản, bắt sự kiện submit, validate và hiển thị thông báo. Mục tiêu là làm tương tác trên trang tĩnh.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>JavaScript: Promise và Async/Await</title>
-      <link>http://example.org/posts/js-3/</link>
-      <pubDate>Fri, 17 Oct 2025 10:20:00 +0700</pubDate>
-      <guid>http://example.org/posts/js-3/</guid>
-      <description>&lt;p&gt;Hướng dẫn Promise, chain, và sử dụng async/await để xử lý bất đồng bộ. Ví dụ fetch API giả lập.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>JavaScript: Hàm, closure và scope</title>
-      <link>http://example.org/posts/js-2/</link>
-      <pubDate>Fri, 17 Oct 2025 10:10:00 +0700</pubDate>
-      <guid>http://example.org/posts/js-2/</guid>
-      <description>&lt;p&gt;Giải thích hàm, biến cục bộ và toàn cục, hoisting, và closure với ví dụ thực tế.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>JavaScript: Tổng quan và cách thêm script vào trang web</title>
-      <link>http://example.org/posts/js-1/</link>
-      <pubDate>Fri, 17 Oct 2025 10:00:00 +0700</pubDate>
-      <guid>http://example.org/posts/js-1/</guid>
-      <description>&lt;p&gt;Giới thiệu JavaScript, cách nhúng script trong HTML, và thao tác DOM cơ bản (getElementById, querySelector, addEventListener).&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Java: Làm việc với file và I/O</title>
-      <link>http://example.org/posts/java-5/</link>
-      <pubDate>Fri, 17 Oct 2025 09:40:00 +0700</pubDate>
-      <guid>http://example.org/posts/java-5/</guid>
-      <description>&lt;p&gt;Ví dụ đọc/ghi file bằng java.nio.file.Files và BufferedReader/BufferedWriter. Lưu ý về encoding và xử lý tài nguyên (try-with-resources).&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Java: Xử lý ngoại lệ và logging</title>
-      <link>http://example.org/posts/java-4/</link>
-      <pubDate>Fri, 17 Oct 2025 09:30:00 +0700</pubDate>
-      <guid>http://example.org/posts/java-4/</guid>
-      <description>&lt;p&gt;Hướng dẫn sử dụng try-catch-finally, tạo ngoại lệ tùy chỉnh, và thiết lập logging đơn giản bằng java.util.logging hoặc SLF4J.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Java: Kế thừa và đa hình</title>
-      <link>http://example.org/posts/java-3/</link>
-      <pubDate>Fri, 17 Oct 2025 09:20:00 +0700</pubDate>
-      <guid>http://example.org/posts/java-3/</guid>
-      <description>&lt;p&gt;Giải thích kế thừa (extends), sử dụng abstract class và interface, cùng ví dụ minh họa đa hình trong Java.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Java: Lập trình hướng đối tượng - Lớp và đối tượng</title>
-      <link>http://example.org/posts/java-2/</link>
-      <pubDate>Fri, 17 Oct 2025 09:10:00 +0700</pubDate>
-      <guid>http://example.org/posts/java-2/</guid>
-      <description>&lt;p&gt;Trình bày các khái niệm lớp, đối tượng, thuộc tính và phương thức trong Java. Ví dụ định nghĩa lớp Person và cách khởi tạo đối tượng.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Java: Kiến thức cơ bản và môi trường phát triển</title>
-      <link>http://example.org/posts/java-1/</link>
-      <pubDate>Fri, 17 Oct 2025 09:00:00 +0700</pubDate>
-      <guid>http://example.org/posts/java-1/</guid>
-      <description>&lt;p&gt;Bài viết này giới thiệu môi trường phát triển Java (JDK, IDE), cấu trúc một chương trình Java đơn giản, và cách biên dịch/chạy từ dòng lệnh.&lt;/p&gt;&#xA;&lt;p&gt;Ví dụ: một lớp HelloWorld với phương thức main.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Giới thiệu</title>
+      <title></title>
       <link>http://example.org/about/</link>
-      <pubDate>Fri, 17 Oct 2025 00:00:00 +0700</pubDate>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>http://example.org/about/</guid>
-      <description>&lt;h1 id=&#34;xin-chào-mình-là-nguyễn-hoàng-phúc-&#34;&gt;Xin chào, mình là &lt;strong&gt;Nguyễn Hoàng Phúc&lt;/strong&gt; 👋&lt;/h1&gt;&#xA;&lt;p&gt;Mình hiện đang học và nghiên cứu về &lt;strong&gt;lập trình mạng&lt;/strong&gt;, đặc biệt là &lt;strong&gt;Java và JavaScript&lt;/strong&gt;.&lt;/p&gt;&#xA;&lt;p&gt;Blog này được tạo bằng &lt;strong&gt;Hugo&lt;/strong&gt; – Static Site Generator mạnh mẽ, nơi mình chia sẻ kinh nghiệm học lập trình và những gì mình tìm hiểu được.&lt;/p&gt;&#xA;&lt;p&gt;📫 Liên hệ: &lt;a href=&#34;mailto:email@example.com&#34;&gt;email@example.com&lt;/a&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;profile-ngắn&#34;&gt;Profile ngắn&lt;/h2&gt;&#xA;&lt;p&gt;Mình là sinh viên/nghiên cứu sinh/độc lập học tập về lập trình mạng. Mục tiêu: viết tối thiểu 9 bài bằng tiếng Việt về Java và JavaScript (đã bao gồm các bài về OOP, IO, bất đồng bộ, DOM&amp;hellip;). Tất cả mã nguồn ví dụ sẽ được đưa trực tiếp trong bài viết hoặc liên kết tới GitHub.&lt;/p&gt;</description>
+      <description>&lt;p&gt;title: &amp;ldquo;Giới thiệu&amp;rdquo;&#xA;date: 2025-10-17T00:00:00+07:00&lt;/p&gt;&#xA;&lt;h1&gt;&lt;!-- raw HTML omitted --&gt;&lt;/h1&gt;&#xA;&lt;h1 id=&#34;xin-chào-&#34;&gt;Xin chào! 👋&lt;/h1&gt;&#xA;&lt;p&gt;Mình là &lt;strong&gt;Nguyễn Thành Đạt&lt;/strong&gt; (Đạt Thức) — một developer trẻ đam mê công nghệ và chia sẻ kiến thức. Hiện tại mình đang là sinh viên, mình đang tập trung và rất đam mê đối với lĩnh vực &lt;strong&gt;lập trình web&lt;/strong&gt;.&lt;/p&gt;&#xA;&lt;h2 id=&#34;-về-mình&#34;&gt;🚀 Về mình&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;🎓 Sinh viên năng động với niềm đam mê học hỏi và chia sẻ&lt;/li&gt;&#xA;&lt;li&gt;💡 Luôn tìm tòi các công nghệ mới và best practices&lt;/li&gt;&#xA;&lt;li&gt;🌱 Đang phát triển blog này để chia sẻ kiến thức lập trình bằng tiếng Việt&lt;/li&gt;&#xA;&lt;li&gt;✨ Tin rằng kiến thức nên được chia sẻ miễn phí và dễ tiếp cận&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;-kỹ-năng-chuyên-môn&#34;&gt;💻 Kỹ năng chuyên môn&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Backend:&lt;/strong&gt; Java, Spring Boot&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Frontend:&lt;/strong&gt; JavaScript, HTML/CSS&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Mobile:&lt;/strong&gt; Flutter&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Tools:&lt;/strong&gt; Git, Docker, VS Code&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;-mục-tiêu&#34;&gt;🎯 Mục tiêu&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Mục tiêu lớn nhất mình kiếm thiệt nhiều tiền 💰&lt;/li&gt;&#xA;&lt;li&gt;Xây dựng series bài học Java &amp;amp; JavaScript chất lượng bằng tiếng Việt&lt;/li&gt;&#xA;&lt;li&gt;Nghiên cứu sâu về Network Programming&lt;/li&gt;&#xA;&lt;li&gt;Xây dựng cộng đồng học lập trình&lt;/li&gt;&#xA;&lt;li&gt;Chia sẻ kinh nghiệm thực tế trong ngành&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;-kết-nối-với-mình&#34;&gt;📬 Kết nối với mình&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;✉️ &lt;strong&gt;Email:&lt;/strong&gt; &lt;a href=&#34;mailto:nguyenthanhdat010324@gmail.com&#34;&gt;nguyenthanhdat010324@gmail.com&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;🐙 &lt;strong&gt;GitHub:&lt;/strong&gt; &lt;a href=&#34;https://github.com/ntd0103&#34;&gt;https://github.com/ntd0103&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;📘 &lt;strong&gt;Facebook:&lt;/strong&gt; &lt;a href=&#34;https://www.facebook.com/nguyen.thanh.at.148170&#34;&gt;Nguyễn Thành Đạt&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
     </item>
     <item>
       <title>Tìm kiếm bài viết</title>

@@ -1,0 +1,166 @@
+{{ define "main" }}
+<style>
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(99,102,241,0.7); }
+  50% { box-shadow: 0 0 0 15px rgba(99,102,241,0); }
+}
+.home-hero {
+  background: radial-gradient(ellipse 800px 400px at 50% -5%, rgba(99,102,241,0.15), transparent),
+              linear-gradient(180deg, #0a0f1c 0%, #050a14 100%);
+  padding: 80px 20px 60px;
+  text-align: center;
+  position: relative; 
+  overflow: hidden;
+}
+.home-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(99,102,241,0.5), transparent);
+}
+.avatar-wrapper {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 2.5rem;
+  animation: fadeInUp 0.8s ease-out, float 3s ease-in-out infinite 1s;
+}
+.avatar-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #0ea5e9, #a855f7);
+  animation: pulse 2s ease-out infinite;
+  z-index: -1;
+}
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #0a0f1c;
+  box-shadow: 0 12px 40px rgba(99,102,241,0.4);
+}
+.home-title {
+  font-size: 2.8rem;
+  font-weight: 900;
+  margin-bottom: 1.2rem;
+  background: linear-gradient(135deg, #f1f5f9 0%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: fadeInUp 1s ease-out;
+  letter-spacing: -0.5px;
+}
+.home-desc {
+  max-width: 650px;
+  margin: 0 auto 1.5rem;
+  font-size: 1.2rem;
+  color: #94a3b8;
+  line-height: 1.8;
+  animation: fadeInUp 1.2s ease-out;
+}
+.home-contact {
+  color: #64748b;
+  margin-bottom: 2.5rem;
+  animation: fadeInUp 1.4s ease-out;
+}
+.home-contact a {
+  color: #0ea5e9;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+.home-contact a:hover {
+  color: #38bdf8;
+}
+.posts-section {
+  max-width: 900px;
+  margin: 0 auto 80px;
+  padding: 0 20px;
+}
+.section-title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, #6366f1, #0ea5e9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: fadeInUp 1.6s ease-out;
+}
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+}
+.post-card {
+  background: linear-gradient(135deg, rgba(99,102,241,0.05) 0%, rgba(14,165,233,0.03) 100%);
+  border: 1px solid rgba(99,102,241,0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fadeInUp 0.6s ease-out backwards;
+  animation-delay: calc(var(--index) * 0.1s);
+}
+.post-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: #0ea5e9;
+  box-shadow: 0 12px 40px rgba(99,102,241,0.2);
+  background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(14,165,233,0.05) 100%);
+}
+.post-card a {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #818cf8;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.post-card a:hover {
+  color: #a5b4fc;
+}
+.post-date {
+  display: block;
+  color: #64748b;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+</style>
+
+<section class="home-hero">
+  <div class="avatar-wrapper">
+    <img src="/images/avatar.jpg" alt="NguyenThanhDat" class="avatar-img" onerror="this.style.display='none'">
+  </div>
+  <h1 class="home-title">Xin chào, mình là NguyenThanhDat 👋</h1>
+  <p class="home-desc">Mình đang học và nghiên cứu về <strong>lập trình mạng</strong>, đặc biệt là <strong>Java</strong> và <strong>JavaScript</strong>. Đây là blog cá nhân nơi mình chia sẻ các bài học, kinh nghiệm và ví dụ thực tế trong quá trình học tập.</p>
+  <p class="home-contact">Liên hệ: <a href="mailto:email@example.com">email@example.com</a></p>
+</section>
+
+<section class="posts-section">
+  <h2 class="section-title">Các bài đã học</h2>
+  <ul class="posts-grid">
+    {{ range $index, $post := (where .Site.RegularPages "Section" "posts") }}
+      <li class="post-card" style="--index:{{ add $index 1 }}">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <span class="post-date">{{ .Date.Format "02/01/2006" }}</span>
+      </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

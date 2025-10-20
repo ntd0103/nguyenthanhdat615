@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="search-page">
+  <div class="container">
+    <h1>Tìm kiếm bài viết</h1>
+    <div class="search-box">
+      <input id="search-input" type="search" placeholder="Nhập từ khóa... (ví dụ: http, websocket, json)" autocomplete="off" />
+    </div>
+    <div id="search-stats" class="search-stats"></div>
+    <ul id="search-results" class="search-results"></ul>
+  </div>
+</section>
+<link rel="stylesheet" href="/css/search.css">
+<script src="/js/search.js" defer></script>
+{{ end }}

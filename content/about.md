@@ -1,25 +1,35 @@
----
 title: "Giới thiệu"
 date: 2025-10-17T00:00:00+07:00
----
 
-# Xin chào, mình là **Nguyễn Hoàng Phúc** 👋
+# <img src="/images/avatar.jpg" alt="Avatar" style="width:160px;height:160px;border-radius:50%;margin-bottom:1rem;box-shadow:0 4px 24px rgba(99,102,241,0.3);">
+# Xin chào! 👋
 
-Mình hiện đang học và nghiên cứu về **lập trình mạng**, đặc biệt là **Java và JavaScript**.
+Mình là **Nguyễn Thành Đạt** (Đạt Thức) — một developer trẻ đam mê công nghệ và chia sẻ kiến thức. Hiện tại mình đang là sinh viên, mình đang tập trung và rất đam mê đối với lĩnh vực **lập trình web**.
 
-Blog này được tạo bằng **Hugo** – Static Site Generator mạnh mẽ, nơi mình chia sẻ kinh nghiệm học lập trình và những gì mình tìm hiểu được.
+## 🚀 Về mình
 
-📫 Liên hệ: [email@example.com](mailto:email@example.com)
+- 🎓 Sinh viên năng động với niềm đam mê học hỏi và chia sẻ
+- 💡 Luôn tìm tòi các công nghệ mới và best practices
+- 🌱 Đang phát triển blog này để chia sẻ kiến thức lập trình bằng tiếng Việt
+- ✨ Tin rằng kiến thức nên được chia sẻ miễn phí và dễ tiếp cận
 
-## Profile ngắn
+## 💻 Kỹ năng chuyên môn
 
-Mình là sinh viên/nghiên cứu sinh/độc lập học tập về lập trình mạng. Mục tiêu: viết tối thiểu 9 bài bằng tiếng Việt về Java và JavaScript (đã bao gồm các bài về OOP, IO, bất đồng bộ, DOM...). Tất cả mã nguồn ví dụ sẽ được đưa trực tiếp trong bài viết hoặc liên kết tới GitHub.
+- **Backend:** Java, Spring Boot
+- **Frontend:** JavaScript, HTML/CSS
+- **Mobile:** Flutter
+- **Tools:** Git, Docker, VS Code
 
-## Công nghệ
+## 🎯 Mục tiêu
 
- - SSG: Hugo
- - Kho mã: GitHub (gợi ý: thêm link repo khi có)
+- Mục tiêu lớn nhất mình kiếm thiệt nhiều tiền 💰
+- Xây dựng series bài học Java & JavaScript chất lượng bằng tiếng Việt
+- Nghiên cứu sâu về Network Programming
+- Xây dựng cộng đồng học lập trình
+- Chia sẻ kinh nghiệm thực tế trong ngành
 
-## Một số bài mẫu
+## 📬 Kết nối với mình
 
-Xem mục Blog để đọc các bài viết về Java và JavaScript.
+- ✉️ **Email:** [nguyenthanhdat010324@gmail.com](mailto:nguyenthanhdat010324@gmail.com)
+- 🐙 **GitHub:** [https://github.com/ntd0103](https://github.com/ntd0103)
+- 📘 **Facebook:** [Nguyễn Thành Đạt](https://www.facebook.com/nguyen.thanh.at.148170)

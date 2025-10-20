@@ -1,0 +1,8 @@
+{
+  "title": {{ .Title | jsonify }},
+  "summary": {{ .Summary | jsonify }},
+  "date": {{ .Date.Format "02/01/2006" | jsonify }},
+  "tags": {{ .Params.tags | jsonify }},
+  "categories": {{ .Params.categories | jsonify }},
+  "url": {{ .RelPermalink | jsonify }}
+}

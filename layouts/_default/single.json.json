@@ -1,0 +1,4 @@
+[
+{{- $pages := where .Site.RegularPages "Section" "posts" -}}
+{{- delimit (apply $pages "partial" "indexjsonitem" .) ",\n" -}}
+]
