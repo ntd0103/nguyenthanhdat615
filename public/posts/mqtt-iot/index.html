@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     
-    <title>MQTT trong IoT - Giao thức Messaging nhẹ | Púc Blog</title>
+    <title>MQTT trong IoT - Giao thức Messaging nhẹ | Thành Đạt blog</title>
     <meta name="viewport" content="width=device-width,minimum-scale=1">
     <meta name="description" content="Giới thiệu về MQTT
 MQTT (Message Queuing Telemetry Transport) là một giao thức messaging nhẹ, được thiết kế cho các thiết bị IoT với băng thông thấp, độ trễ cao và kết nối không ổn định.
@@ -69,7 +69,7 @@ Topics sử dụng hierarchy với / làm separator:">
     
 
     <meta property="og:url" content="http://example.org/posts/mqtt-iot/">
-  <meta property="og:site_name" content="Púc Blog">
+  <meta property="og:site_name" content="Thành Đạt blog">
   <meta property="og:title" content="MQTT trong IoT - Giao thức Messaging nhẹ">
   <meta property="og:description" content="Giới thiệu về MQTT MQTT (Message Queuing Telemetry Transport) là một giao thức messaging nhẹ, được thiết kế cho các thiết bị IoT với băng thông thấp, độ trễ cao và kết nối không ổn định.
 Đặc điểm của MQTT Lightweight: Overhead thấp, phù hợp cho thiết bị nhúng Publish/Subscribe: Pattern linh hoạt, decoupled QoS Levels: 3 mức độ đảm bảo giao hàng Persistent Sessions: Duy trì state khi disconnect Last Will and Testament: Thông báo khi client disconnect bất thường Kiến trúc MQTT ┌─────────┐ ┌─────────┐ ┌─────────┐│Publisher│────────▶│ Broker │◀────────│Subscriber│└─────────┘ └─────────┘ └─────────┘│┌────┴────┐▼ ▼┌─────────┐ ┌─────────┐│Subscriber│ │Subscriber│└─────────┘ └─────────┘ QoS (Quality of Service) Levels QoS 0 - At most once (Fire and forget) Publisher ────Message────▶ Broker ────Message────▶ Subscriber(không đợi ACK) (không đợi ACK) QoS 1 - At least once Publisher ────Message────▶ Broker ────Message────▶ Subscriber◀────PUBACK──── ◀────PUBACK──── QoS 2 - Exactly once Publisher ────PUBLISH────▶ Broker ────PUBLISH────▶ Subscriber◀───PUBREC───── ◀───PUBREC─────────PUBREL────▶ ────PUBREL────▶◀───PUBCOMP──── ◀───PUBCOMP──── Topic Structure Topics sử dụng hierarchy với / làm separator:">
@@ -110,7 +110,7 @@ Topics sử dụng hierarchy với / làm separator:">
   <div class="flex-l center items-center justify-between">
     <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
       
-        Púc Blog
+        Thành Đạt blog
       
     </a>
     <div class="flex-l items-center">
@@ -716,7 +716,7 @@ office/floor1/room101/temperature
     <footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
   <div class="flex justify-between">
   <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="http://example.org/" >
-    &copy;  Púc Blog 2025 
+    &copy;  Thành Đạt blog 2025 
   </a>
     <div><div class="ananke-socials"></div>
 </div>
