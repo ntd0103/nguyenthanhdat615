@@ -32,10 +32,10 @@
     <loc>http://example.org/tags/promise/</loc>
     <lastmod>2025-10-20T11:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/</loc>
+    <loc>http://example.org/tags/</loc>
     <lastmod>2025-10-20T11:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/</loc>
+    <loc>http://example.org/</loc>
     <lastmod>2025-10-20T11:00:00+07:00</lastmod>
   </url><url>
     <loc>http://example.org/tags/datagram/</loc>
