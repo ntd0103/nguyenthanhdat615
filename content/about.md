@@ -1,7 +1,10 @@
+
+---
 title: "Giới thiệu"
 date: 2025-10-17T00:00:00+07:00
+---
 
-# <img src="/images/avatar.jpg" alt="Avatar" style="width:160px;height:160px;border-radius:50%;margin-bottom:1rem;box-shadow:0 4px 24px rgba(99,102,241,0.3);">
+![Avatar](/images/avatar.jpg)
 # Xin chào! 👋
 
 Mình là **Nguyễn Thành Đạt** (Đạt Thức) — một developer trẻ đam mê công nghệ và chia sẻ kiến thức. Hiện tại mình đang là sinh viên, mình đang tập trung và rất đam mê đối với lĩnh vực **lập trình web**.

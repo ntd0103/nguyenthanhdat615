@@ -1,0 +1,38 @@
+[markup]
+	[markup.goldmark]
+		[markup.goldmark.renderer]
+			unsafe = true
+baseURL = 'http://example.org/'
+languageCode = 'en-us'
+title = 'Thành Đạt blog'
+theme = 'ananke'
+
+[outputFormats]
+  [outputFormats.JSON]
+    mediaType = "application/json"
+    baseName = "index"
+    isPlainText = true
+    notAlternative = true
+    permalinkable = true
+
+[outputs]
+  home = ["HTML", "JSON"]
+  section = ["HTML", "JSON"]
+
+[menu]
+	[[menu.main]]
+		name = "Home"
+		url = "/"
+		weight = 1
+	[[menu.main]]
+		name = "Blog"
+		url = "/posts/"
+		weight = 2
+	[[menu.main]]
+		name = "Giới thiệu"
+		url = "/about/"
+		weight = 3
+
+[params]
+	github = "https://github.com/ntd0103/ntd0103.github.io"
+	email = "nguyenthanhdat010324@gmail.com"

@@ -1,0 +1,18 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Hugo local binaries and locks
+hugo.exe
+.hugo_build.lock
+
+# Hugo generated cache (safe to ignore)
+resources/_gen/
+
+# Node artifacts (if used)
+node_modules/
+
+# Logs
+*.log

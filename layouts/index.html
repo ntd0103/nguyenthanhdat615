@@ -141,6 +141,56 @@
   margin-top: 0.5rem;
   font-weight: 500;
 }
+
+/* Dark mode styles for home page */
+body[data-theme="dark"] .home-hero {
+  background: radial-gradient(ellipse 800px 400px at 50% -5%, rgba(99,102,241,0.15), transparent),
+              linear-gradient(180deg, #0a0f1c 0%, #050a14 100%);
+}
+
+body[data-theme="light"] .home-hero {
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+body[data-theme="light"] .home-title {
+  background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+body[data-theme="light"] .home-desc {
+  color: #475569;
+}
+
+body[data-theme="light"] .home-contact {
+  color: #64748b;
+}
+
+body[data-theme="light"] .section-title {
+  background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+body[data-theme="light"] .post-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+body[data-theme="light"] .post-card:hover {
+  background: white;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+body[data-theme="light"] .post-card a {
+  color: #4f46e5;
+}
+
+body[data-theme="light"] .post-date {
+  color: #64748b;
+}
 </style>
 
 <section class="home-hero">
@@ -149,14 +199,16 @@
   </div>
   <h1 class="home-title">Xin chào, mình là NguyenThanhDat 👋</h1>
   <p class="home-desc">Mình đang học và nghiên cứu về <strong>lập trình mạng</strong>, đặc biệt là <strong>Java</strong> và <strong>JavaScript</strong>. Đây là blog cá nhân nơi mình chia sẻ các bài học, kinh nghiệm và ví dụ thực tế trong quá trình học tập.</p>
-  <p class="home-contact">Liên hệ: <a href="mailto:email@example.com">email@example.com</a></p>
+  {{ $email := .Site.Params.email | default "email@example.com" }}
+  <p class="home-contact">Liên hệ: <a href="mailto:{{ $email }}">{{ $email }}</a></p>
 </section>
 
 <section class="posts-section">
   <h2 class="section-title">Các bài đã học</h2>
   <ul class="posts-grid">
-    {{ range $index, $post := (where .Site.RegularPages "Section" "posts") }}
+    {{ range $index, $post := first 10 (where .Site.RegularPages "Section" "posts") }}
       <li class="post-card" style="--index:{{ add $index 1 }}">
+        <span style="color: #0ea5e9; font-weight: 800; font-size: 1.3rem; margin-right: 0.5rem;">{{ add $index 1 }}.</span>
         <a href="{{ .RelPermalink }}">{{ .Title }}</a>
         <span class="post-date">{{ .Date.Format "02/01/2006" }}</span>
       </li>

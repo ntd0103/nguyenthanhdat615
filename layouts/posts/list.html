@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Các bài đã học - {{ .Site.Title }}</title>
+  <link rel="stylesheet" href="/ananke/css/main.min.css">
+  <link rel="stylesheet" href="/css/blog-landing.css">
+  <link rel="stylesheet" href="/css/dark-mode.css">
+</head>
+<body class="ma0 avenir bg-near-white" data-theme="light">
+  <header class="bg-black">
+    <nav class="pv3 ph3 ph4-ns" role="navigation">
+      <div class="flex-l justify-between items-center">
+        <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">{{ .Site.Title }}</a>
+        <ul class="pl0 mr3 flex list items-center">
+          <li class="f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/">Home</a>
+          </li>
+          <li class="f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/posts/">Blog</a>
+          </li>
+          <li class="f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/about/">Giới thiệu</a>
+          </li>
+          <li class="f5 f4-ns fw4 dib">
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+              <span class="sun-icon">☀️</span>
+              <span class="moon-icon">🌙</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+<section class="blog-landing">
+  <div class="hero">
+    <div class="hero-inner">
+      <h1>Các bài đã học</h1>
+      <p>Tổng hợp 10 bài học về lập trình mạng với Java và JavaScript</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="cards">
+      <a href="/posts/java-vs-javascript/" class="card-wrapper">
+        <article class="card">
+          <div class="card-number">1</div>
+          <h3 class="card-title">So sánh Java & JavaScript</h3>
+          <p class="card-desc">Hiểu đúng khác biệt và chọn công nghệ phù hợp</p>
+          <ul class="card-list">
+            <li>Typing & OOP model</li>
+            <li>Async patterns</li>
+            <li>Collections vs Arrays</li>
+          </ul>
+          <span class="card-link">Đọc bài →</span>
+        </article>
+      </a>
+
+      <a href="/posts/json-programming/" class="card-wrapper">
+        <article class="card">
+          <div class="card-number">2</div>
+          <h3 class="card-title">JSON trong lập trình mạng</h3>
+          <p class="card-desc">Định dạng dữ liệu cốt lõi cho APIs</p>
+          <ul class="card-list">
+            <li>Jackson & Gson (Java)</li>
+            <li>Parse/Stringify (JS)</li>
+            <li>Validation & Errors</li>
+          </ul>
+          <span class="card-link">Đọc bài →</span>
+        </article>
+      </a>
+
+      <a href="/posts/http-request-java/" class="card-wrapper">
+        <article class="card">
+          <div class="card-number">3</div>
+          <h3 class="card-title">HTTP Request trong Java</h3>
+          <p class="card-desc">Làm chủ HTTP requests trong Java với HttpURLConnection và HttpClient</p>
+          <ul class="card-list">
+            <li>GET/POST với HttpURLConnection</li>
+            <li>HttpClient (Java 11+)</li>
+            <li>Timeout & Error handling</li>
+          </ul>
+          <span class="card-link">Đọc bài →</span>
+        </article>
+      </a>
+
+      <a href="/posts/tcp-socket-java/" class="card-wrapper">
+        <article class="card">
+          <div class="card-number">4</div>
+          <h3 class="card-title">TCP Socket Programming trong Java</h3>
+          <p class="card-desc">Lập trình socket TCP với Java cho giao tiếp client-server</p>
+          <ul class="card-list">
+            <li>Socket & ServerSocket</li>
+            <li>Multi-threaded server</li>
+            <li>Protocol design</li>
+          </ul>
+          <span class="card-link">Đọc bài →</span>
+        </article>
+      </a>
+
+      <a href="/posts/udp-socket-java/" class="card-wrapper">
+        <article class="card">
+          <div class="card-number">5</div>
+          <h3 class="card-title">UDP Socket Programming trong Java</h3>
+          <p class="card-desc">Giao tiếp không kết nối với DatagramSocket</p>
+          <ul class="card-list">
+            <li>DatagramSocket & Packet</li>
+            <li>Broadcast & Multicast</li>
+            <li>TCP vs UDP use cases</li>
+          </ul>
+          <span class="card-link">Đọc bài →</span>
+        </article>
+      </a>
+
+      <a href="/posts/rest-api-spring-boot/" class="card-wrapper">
+        <article class="card">
+          <div class="card-number">6</div>
+          <h3 class="card-title">REST API với Spring Boot</h3>
+          <p class="card-desc">Xây dựng REST API production-ready với Spring Boot</p>
+          <ul class="card-list">
+            <li>CRUD & Spring Data JPA</li>
+            <li>Validation & Exception</li>
+            <li>Test API (Postman/cURL)</li>
+          </ul>
+          <span class="card-link">Đọc bài →</span>
+        </article>
+      </a>
+
+      <a href="/posts/fetch-api-javascript/" class="card-wrapper">
+        <article class="card">
+          <div class="card-number">7</div>
+          <h3 class="card-title">Fetch API trong JavaScript</h3>
+          <p class="card-desc">Modern API để tương tác với REST services trên trình duyệt</p>
+          <ul class="card-list">
+            <li>GET/POST/PUT/PATCH/DELETE</li>
+            <li>Async/Await, Timeout</li>
+            <li>AbortController</li>
+          </ul>
+          <span class="card-link">Đọc bài →</span>
+        </article>
+      </a>
+
+      <a href="/posts/axios-javascript/" class="card-wrapper">
+        <article class="card">
+          <div class="card-number">8</div>
+          <h3 class="card-title">Axios - HTTP Client cho JavaScript</h3>
+          <p class="card-desc">Thư viện HTTP client mạnh mẽ cho Node.js và Browser</p>
+          <ul class="card-list">
+            <li>Interceptors & Config</li>
+            <li>Error handling</li>
+            <li>Cancel requests</li>
+          </ul>
+          <span class="card-link">Đọc bài →</span>
+        </article>
+      </a>
+
+      <a href="/posts/websocket-javascript/" class="card-wrapper">
+        <article class="card">
+          <div class="card-number">9</div>
+          <h3 class="card-title">WebSocket trong JavaScript</h3>
+          <p class="card-desc">Giao tiếp 2 chiều realtime, chat app, reconnect & heartbeat</p>
+          <ul class="card-list">
+            <li>Lifecycle & Events</li>
+            <li>Reconnection logic</li>
+            <li>Heartbeat (ping/pong)</li>
+          </ul>
+          <span class="card-link">Đọc bài →</span>
+        </article>
+      </a>
+
+      <a href="/posts/mqtt-iot/" class="card-wrapper">
+        <article class="card">
+          <div class="card-number">10</div>
+          <h3 class="card-title">MQTT trong IoT</h3>
+          <p class="card-desc">Giao thức messaging nhẹ cho thiết bị IoT</p>
+          <ul class="card-list">
+            <li>QoS levels</li>
+            <li>MQTT.js & Eclipse Paho</li>
+            <li>IoT monitoring example</li>
+          </ul>
+          <span class="card-link">Đọc bài →</span>
+        </article>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-black bottom-0 w-100 pa3">
+  <div class="flex justify-between">
+    <a class="f4 fw4 hover-white white-70 dib pv2 ph3 no-underline" href="/">
+      &copy; {{ .Site.Title }} {{ now.Year }}
+    </a>
+  </div>
+</footer>
+
+<script src="/js/dark-mode.js"></script>
+</body>
+</html>
