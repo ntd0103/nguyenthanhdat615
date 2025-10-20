@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tags on Thành Đạt blog </title>
+    <link>http://example.org/tags/</link>
+    <description>Recent content in Tags on Thành Đạt blog </description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 20 Oct 2025 11:00:00 +0700</lastBuildDate>
+    <atom:link href="http://example.org/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Api</title>
+      <link>http://example.org/tags/api/</link>
+      <pubDate>Mon, 20 Oct 2025 11:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/api/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Axios</title>
+      <link>http://example.org/tags/axios/</link>
+      <pubDate>Mon, 20 Oct 2025 11:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/axios/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Http</title>
+      <link>http://example.org/tags/http/</link>
+      <pubDate>Mon, 20 Oct 2025 11:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/http/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Javascript</title>
+      <link>http://example.org/tags/javascript/</link>
+      <pubDate>Mon, 20 Oct 2025 11:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/javascript/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Promise</title>
+      <link>http://example.org/tags/promise/</link>
+      <pubDate>Mon, 20 Oct 2025 11:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/promise/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Datagram</title>
+      <link>http://example.org/tags/datagram/</link>
+      <pubDate>Mon, 20 Oct 2025 10:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/datagram/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Java</title>
+      <link>http://example.org/tags/java/</link>
+      <pubDate>Mon, 20 Oct 2025 10:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/java/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Networking</title>
+      <link>http://example.org/tags/networking/</link>
+      <pubDate>Mon, 20 Oct 2025 10:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/networking/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Socket</title>
+      <link>http://example.org/tags/socket/</link>
+      <pubDate>Mon, 20 Oct 2025 10:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/socket/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Udp</title>
+      <link>http://example.org/tags/udp/</link>
+      <pubDate>Mon, 20 Oct 2025 10:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/udp/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Tcp</title>
+      <link>http://example.org/tags/tcp/</link>
+      <pubDate>Mon, 20 Oct 2025 09:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/tcp/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Iot</title>
+      <link>http://example.org/tags/iot/</link>
+      <pubDate>Sat, 18 Oct 2025 15:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/iot/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Messaging</title>
+      <link>http://example.org/tags/messaging/</link>
+      <pubDate>Sat, 18 Oct 2025 15:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/messaging/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Mqtt</title>
+      <link>http://example.org/tags/mqtt/</link>
+      <pubDate>Sat, 18 Oct 2025 15:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/mqtt/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Protocol</title>
+      <link>http://example.org/tags/protocol/</link>
+      <pubDate>Sat, 18 Oct 2025 15:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/protocol/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Data</title>
+      <link>http://example.org/tags/data/</link>
+      <pubDate>Sat, 18 Oct 2025 14:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/data/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Json</title>
+      <link>http://example.org/tags/json/</link>
+      <pubDate>Sat, 18 Oct 2025 14:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/json/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Comparison</title>
+      <link>http://example.org/tags/comparison/</link>
+      <pubDate>Sat, 18 Oct 2025 13:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/comparison/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Programming</title>
+      <link>http://example.org/tags/programming/</link>
+      <pubDate>Sat, 18 Oct 2025 13:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/programming/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Communication</title>
+      <link>http://example.org/tags/communication/</link>
+      <pubDate>Sat, 18 Oct 2025 12:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/communication/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Real-Time</title>
+      <link>http://example.org/tags/real-time/</link>
+      <pubDate>Sat, 18 Oct 2025 12:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/real-time/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Websocket</title>
+      <link>http://example.org/tags/websocket/</link>
+      <pubDate>Sat, 18 Oct 2025 12:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/websocket/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Async</title>
+      <link>http://example.org/tags/async/</link>
+      <pubDate>Sat, 18 Oct 2025 11:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/async/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Fetch</title>
+      <link>http://example.org/tags/fetch/</link>
+      <pubDate>Sat, 18 Oct 2025 11:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/fetch/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Rest-Api</title>
+      <link>http://example.org/tags/rest-api/</link>
+      <pubDate>Sat, 18 Oct 2025 10:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/rest-api/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Spring-Boot</title>
+      <link>http://example.org/tags/spring-boot/</link>
+      <pubDate>Sat, 18 Oct 2025 10:00:00 +0700</pubDate>
+      <guid>http://example.org/tags/spring-boot/</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

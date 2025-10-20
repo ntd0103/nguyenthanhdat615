@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Protocol on Thành Đạt blog </title>
+    <link>http://example.org/tags/protocol/</link>
+    <description>Recent content in Protocol on Thành Đạt blog </description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 18 Oct 2025 15:00:00 +0700</lastBuildDate>
+    <atom:link href="http://example.org/tags/protocol/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>MQTT trong IoT - Giao thức Messaging nhẹ</title>
+      <link>http://example.org/posts/mqtt-iot/</link>
+      <pubDate>Sat, 18 Oct 2025 15:00:00 +0700</pubDate>
+      <guid>http://example.org/posts/mqtt-iot/</guid>
+      <description>&lt;h2 id=&#34;giới-thiệu-về-mqtt&#34;&gt;Giới thiệu về MQTT&lt;/h2&gt;&#xA;&lt;p&gt;MQTT (Message Queuing Telemetry Transport) là một giao thức messaging nhẹ, được thiết kế cho các thiết bị IoT với băng thông thấp, độ trễ cao và kết nối không ổn định.&lt;/p&gt;&#xA;&lt;h2 id=&#34;đặc-điểm-của-mqtt&#34;&gt;Đặc điểm của MQTT&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Lightweight&lt;/strong&gt;: Overhead thấp, phù hợp cho thiết bị nhúng&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Publish/Subscribe&lt;/strong&gt;: Pattern linh hoạt, decoupled&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;QoS Levels&lt;/strong&gt;: 3 mức độ đảm bảo giao hàng&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Persistent Sessions&lt;/strong&gt;: Duy trì state khi disconnect&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Last Will and Testament&lt;/strong&gt;: Thông báo khi client disconnect bất thường&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;kiến-trúc-mqtt&#34;&gt;Kiến trúc MQTT&lt;/h2&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;┌─────────┐         ┌─────────┐         ┌─────────┐&#xD;&#xA;│Publisher│────────▶│ Broker  │◀────────│Subscriber│&#xD;&#xA;└─────────┘         └─────────┘         └─────────┘&#xD;&#xA;                         │&#xD;&#xA;                    ┌────┴────┐&#xD;&#xA;                    ▼         ▼&#xD;&#xA;              ┌─────────┐ ┌─────────┐&#xD;&#xA;              │Subscriber│ │Subscriber│&#xD;&#xA;              └─────────┘ └─────────┘&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;qos-quality-of-service-levels&#34;&gt;QoS (Quality of Service) Levels&lt;/h2&gt;&#xA;&lt;h3 id=&#34;qos-0---at-most-once-fire-and-forget&#34;&gt;QoS 0 - At most once (Fire and forget)&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;Publisher ────Message────▶ Broker ────Message────▶ Subscriber&#xD;&#xA;          (không đợi ACK)         (không đợi ACK)&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;qos-1---at-least-once&#34;&gt;QoS 1 - At least once&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;Publisher ────Message────▶ Broker ────Message────▶ Subscriber&#xD;&#xA;          ◀────PUBACK────          ◀────PUBACK────&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;qos-2---exactly-once&#34;&gt;QoS 2 - Exactly once&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;Publisher ────PUBLISH────▶ Broker ────PUBLISH────▶ Subscriber&#xD;&#xA;          ◀───PUBREC─────          ◀───PUBREC─────&#xD;&#xA;          ────PUBREL────▶          ────PUBREL────▶&#xD;&#xA;          ◀───PUBCOMP────          ◀───PUBCOMP────&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;topic-structure&#34;&gt;Topic Structure&lt;/h2&gt;&#xA;&lt;p&gt;Topics sử dụng hierarchy với &lt;code&gt;/&lt;/code&gt; làm separator:&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

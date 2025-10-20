@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Categories on Thành Đạt blog </title>
+    <link>http://example.org/categories/</link>
+    <description>Recent content in Categories on Thành Đạt blog </description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 20 Oct 2025 11:00:00 +0700</lastBuildDate>
+    <atom:link href="http://example.org/categories/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Blog</title>
+      <link>http://example.org/categories/blog/</link>
+      <pubDate>Mon, 20 Oct 2025 11:00:00 +0700</pubDate>
+      <guid>http://example.org/categories/blog/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>JavaScript</title>
+      <link>http://example.org/categories/javascript/</link>
+      <pubDate>Mon, 20 Oct 2025 11:00:00 +0700</pubDate>
+      <guid>http://example.org/categories/javascript/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Java</title>
+      <link>http://example.org/categories/java/</link>
+      <pubDate>Mon, 20 Oct 2025 10:00:00 +0700</pubDate>
+      <guid>http://example.org/categories/java/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Network</title>
+      <link>http://example.org/categories/network/</link>
+      <pubDate>Mon, 20 Oct 2025 10:00:00 +0700</pubDate>
+      <guid>http://example.org/categories/network/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>IoT</title>
+      <link>http://example.org/categories/iot/</link>
+      <pubDate>Sat, 18 Oct 2025 15:00:00 +0700</pubDate>
+      <guid>http://example.org/categories/iot/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Data Format</title>
+      <link>http://example.org/categories/data-format/</link>
+      <pubDate>Sat, 18 Oct 2025 14:00:00 +0700</pubDate>
+      <guid>http://example.org/categories/data-format/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Programming</title>
+      <link>http://example.org/categories/programming/</link>
+      <pubDate>Sat, 18 Oct 2025 14:00:00 +0700</pubDate>
+      <guid>http://example.org/categories/programming/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Spring Boot</title>
+      <link>http://example.org/categories/spring-boot/</link>
+      <pubDate>Sat, 18 Oct 2025 10:00:00 +0700</pubDate>
+      <guid>http://example.org/categories/spring-boot/</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

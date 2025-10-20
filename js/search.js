@@ -1,0 +1,119 @@
+(function(){
+  const input = document.getElementById('search-input');
+  const resultsEl = document.getElementById('search-results');
+  const statsEl = document.getElementById('search-stats');
+  const INDEX_URL = '/index.json';
+
+  let INDEX = [];
+  let READY = false;
+
+  function removeDiacritics(str){
+    if (!str) return '';
+    return str
+      .normalize('NFD')
+      .replace(/\p{Diacritic}+/gu, '')
+      .replace(/[đĐ]/g, m => m === 'đ' ? 'd' : 'D')
+      .toLowerCase();
+  }
+
+  function highlight(text, query){
+    if (!query) return text;
+    try{
+      const safe = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const re = new RegExp(`(${safe})`, 'ig');
+      return text.replace(re, '<mark>$1</mark>');
+    }catch(e){
+      return text;
+    }
+  }
+
+  function debounce(fn, ms){
+    let t;
+    return function(...args){
+      clearTimeout(t);
+      t = setTimeout(() => fn.apply(this, args), ms);
+    };
+  }
+
+  function render(results, q){
+    resultsEl.innerHTML = '';
+    if (!q){
+      statsEl.textContent = 'Gõ từ khóa để bắt đầu tìm kiếm.';
+      return;
+    }
+    statsEl.textContent = `${results.length} kết quả cho "${q}"`;
+    if (results.length === 0){
+      resultsEl.innerHTML = '<li class="no-results">Không tìm thấy kết quả.</li>';
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    results.forEach(item => {
+      const li = document.createElement('li');
+      li.className = 'search-item';
+      const title = highlight(item.title, q);
+      const summary = highlight(item.summary || '', q);
+      const date = item.date || '';
+      const tags = (item.tags || []).map(t=>`<span class="tag">#${t}</span>`).join(' ');
+      li.innerHTML = `
+        <a class="result-link" href="${item.url}">
+          <h3 class="title">${title}</h3>
+        </a>
+        <div class="meta">
+          <span class="date">${date}</span>
+          <span class="tags">${tags}</span>
+        </div>
+        <p class="summary">${summary}</p>
+      `;
+      frag.appendChild(li);
+    });
+    resultsEl.appendChild(frag);
+  }
+
+  function search(q){
+    if (!READY){
+      statsEl.textContent = 'Đang tải dữ liệu...';
+      return;
+    }
+    const nq = removeDiacritics(q);
+    if (!nq){
+      render([], '');
+      return;
+    }
+    const terms = nq.split(/\s+/).filter(Boolean);
+    const results = INDEX.filter(item => {
+      const hay = item._text;
+      return terms.every(t => hay.includes(t));
+    }).slice(0, 50);
+    render(results, q);
+  }
+
+  const runSearch = debounce(() => search(input.value.trim()), 150);
+
+  // Load index
+  fetch(INDEX_URL, { cache: 'no-store' })
+    .then(r => r.json())
+    .then(data => {
+      INDEX = (data || []).map(p => ({
+        ...p,
+        _text: removeDiacritics([
+          p.title,
+          p.summary,
+          (p.tags||[]).join(' '),
+          (p.categories||[]).join(' ')
+        ].join(' ').trim())
+      }));
+      READY = true;
+      // Auto search if query present
+      const params = new URLSearchParams(location.search);
+      const q = params.get('q') || '';
+      if (q){
+        input.value = q;
+      }
+      search(input.value.trim());
+    })
+    .catch(() => {
+      statsEl.textContent = 'Không tải được chỉ mục tìm kiếm.';
+    });
+
+  input && input.addEventListener('input', runSearch);
+})();
