@@ -35,6 +35,15 @@
               <li class="f5 f4-ns fw4 dib pr3">
                 <a class="hover-white white-90 no-underline nav-link" href="/about/" title="Giới thiệu page">Giới thiệu</a>
               </li>
+              <li class="f5 f4-ns fw4 dib" style="min-width:180px;max-width:260px;">
+                <form class="search-bar-nav" onsubmit="return false;">
+  <input type="text" id="search-input" placeholder="Tìm bài viết..." autocomplete="off" />
+  <button id="search-btn" type="submit" aria-label="Tìm kiếm"><span>🔍</span></button>
+  <ul id="search-results" class="search-results"></ul>
+</form>
+<script src="/js/search.js"></script>
+
+              </li>
               <li class="f5 f4-ns fw4 dib">
                 <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
                   <span class="sun-icon">☀️</span>
