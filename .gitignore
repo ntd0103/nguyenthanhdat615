@@ -8,7 +8,8 @@ Thumbs.db
 hugo.exe
 .hugo_build.lock
 
-# Hugo generated cache (safe to ignore)
+# Hugo generated files (GitHub Actions sẽ build tự động)
+public/
 resources/_gen/
 
 # Node artifacts (if used)
