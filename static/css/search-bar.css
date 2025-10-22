@@ -1,61 +1,67 @@
 /* --- Navbar RESET: Remove all legacy nav styles and force new layout --- */
 header, nav, .main-navbar, .navbar-menu, .navbar-brand {
-  all: unset;
-  box-sizing: border-box;
+  all: unset !important;
+  box-sizing: border-box !important;
 }
 header {
-  width: 100vw;
-  margin: 0;
-  padding: 0;
-  background: #fff;
-  box-shadow: 0 2px 16px 0 rgba(60,70,120,0.06);
-  border-bottom: 1.5px solid #e0e7ff;
-  z-index: 100;
-  position: relative;
+  width: 100vw !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #fff !important;
+  box-shadow: 0 2px 16px 0 rgba(60,70,120,0.06) !important;
+  border-bottom: 1.5px solid #e0e7ff !important;
+  z-index: 100 !important;
+  position: relative !important;
+  display: block !important;
 }
 .main-navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 0.2rem 2.5vw 0.2rem 2.5vw;
-  min-width: 0;
-  box-sizing: border-box;
-  background: #fff;
-  box-shadow: none;
-  border-bottom: none;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  padding: 0.8rem 2.5vw 0.8rem 2.5vw !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  background: #fff !important;
+  box-shadow: none !important;
+  border-bottom: none !important;
+  list-style: none !important;
 }
 .navbar-brand {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  min-width: 0;
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  min-width: 0 !important;
 }
 .brand-link {
-  font-size: 2rem;
-  font-weight: 800;
-  color: #2d1a6c;
-  letter-spacing: -0.5px;
-  text-decoration: none;
-  font-family: 'Segoe UI', 'Inter', Arial, sans-serif;
-  margin-right: 1.5rem;
+  font-size: 2rem !important;
+  font-weight: 800 !important;
+  color: #2d1a6c !important;
+  letter-spacing: -0.5px !important;
+  text-decoration: none !important;
+  font-family: 'Segoe UI', 'Inter', Arial, sans-serif !important;
+  margin-right: 1.5rem !important;
+  display: inline-block !important;
 }
 .navbar-menu {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  flex: 1 1 0;
-  min-width: 0;
-  justify-content: flex-end;
+  display: flex !important;
+  align-items: center !important;
+  gap: 1.2rem !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  justify-content: flex-end !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 .navbar-link {
-  font-size: 1.08rem;
-  font-weight: 500;
-  color: #23243a;
-  text-decoration: none;
-  padding: 0.2em 1.1em;
-  border-radius: 6px;
-  transition: background 0.15s, color 0.15s;
+  font-size: 1.08rem !important;
+  font-weight: 500 !important;
+  color: #23243a !important;
+  text-decoration: none !important;
+  padding: 0.2em 1.1em !important;
+  border-radius: 6px !important;
+  transition: background 0.15s, color 0.15s !important;
   position: relative;
   font-family: 'Segoe UI', 'Inter', Arial, sans-serif;
   white-space: nowrap;
