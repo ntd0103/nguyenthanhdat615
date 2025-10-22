@@ -65,17 +65,15 @@
 .home-hero {
   background: radial-gradient(ellipse 800px 400px at 50% -5%, rgba(99,102,241,0.15), transparent),
               linear-gradient(180deg, #0a0f1c 0%, #050a14 100%);
-  padding: 80px 20px 60px;
-  <section class="home-hero glass-bg">
-    <div id="particles-js"></div>
-    <div class="avatar-wrapper premium-avatar">
-      <span class="avatar-border"></span>
-      <img src="/images/avatar.jpg" alt="NguyenThanhDat" class="avatar-img" onerror="this.style.display='none'">
-    </div>
-    <h1 class="home-title premium-title">Xin chào, mình là <span class="gradient-text">NguyenThanhDat</span> 👋</h1>
-    <p class="home-desc">Mình đang học và nghiên cứu về <strong>lập trình mạng</strong>, đặc biệt là <strong>Java</strong> và <strong>JavaScript</strong>. Đây là blog cá nhân nơi mình chia sẻ các bài học, kinh nghiệm và ví dụ thực tế trong quá trình học tập.</p>
-    <p class="home-contact">Liên hệ: <a href="mailto:email@example.com">email@example.com</a></p>
-  </section>
+  padding: 56px 16px 56px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.home-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
   left: 0;
   right: 0;
   height: 1px;
@@ -106,7 +104,7 @@
   box-shadow: 0 12px 40px rgba(99,102,241,0.4);
 }
 .home-title {
-  font-size: 2.8rem;
+  font-size: clamp(1.8rem, 2.6vw + 1rem, 3rem);
   font-weight: 900;
   margin-bottom: 1.2rem;
   background: linear-gradient(135deg, #f1f5f9 0%, #818cf8 100%);
@@ -117,9 +115,9 @@
   letter-spacing: -0.5px;
 }
 .home-desc {
-  max-width: 650px;
+  max-width: 760px;
   margin: 0 auto 1.5rem;
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   color: #94a3b8;
   line-height: 1.8;
   animation: fadeInUp 1.2s ease-out;
@@ -139,12 +137,12 @@
   color: #38bdf8;
 }
 .posts-section {
-  max-width: 900px;
-  margin: 0 auto 80px;
-  padding: 0 20px;
+  max-width: 1100px;
+  margin: 32px auto 80px;
+  padding: 0 16px;
 }
 .section-title {
-  font-size: 2rem;
+  font-size: clamp(1.4rem, 2vw + 0.6rem, 2.2rem);
   font-weight: 800;
   margin-bottom: 2rem;
   text-align: center;
@@ -157,7 +155,7 @@
 .posts-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
+  gap: 1.25rem;
   list-style: none;
   padding: 0;
 }
@@ -169,6 +167,7 @@
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   animation: fadeInUp 0.6s ease-out backwards;
   animation-delay: calc(var(--index) * 0.1s);
+  position: relative;
 }
 .post-card:hover {
   transform: translateY(-6px) scale(1.02);
@@ -243,6 +242,11 @@ body[data-theme="light"] .post-card a {
 body[data-theme="light"] .post-date {
   color: #64748b;
 }
+ 
+.container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+.hero-inner { position: relative; z-index: 1; }
+header nav ul { list-style: none; margin: 0; padding-left: 0; }
+header nav li { list-style: none; }
 </style>
 
   <style>
@@ -293,7 +297,6 @@ body[data-theme="light"] .post-date {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    text-fill-color: transparent;
   }
   </style>
 
@@ -322,75 +325,79 @@ body[data-theme="light"] .post-date {
   });
   </script>
 
-<section class="home-hero">
-  <div class="avatar-wrapper">
-    <img src="/images/avatar.jpg" alt="NguyenThanhDat" class="avatar-img" onerror="this.style.display='none'">
+<section class="home-hero glass-bg">
+  <div id="particles-js"></div>
+  <div class="hero-inner container">
+    <div class="avatar-wrapper premium-avatar">
+      <span class="avatar-border"></span>
+      <img src="/images/avatar.jpg" alt="NguyenThanhDat" class="avatar-img" onerror="this.style.display='none'">
+    </div>
+    <h1 class="home-title premium-title">Xin chào, mình là <span class="gradient-text" style="white-space:nowrap;">NguyenThanhDat</span> 👋</h1>
+    <p class="home-desc">Mình đang học và nghiên cứu về <strong>lập trình mạng</strong>, đặc biệt là <strong>Java</strong> và <strong>JavaScript</strong>. Đây là blog cá nhân nơi mình chia sẻ các bài học, kinh nghiệm và ví dụ thực tế trong quá trình học tập.</p>
+    <p class="home-contact">Liên hệ: <a href="mailto:email@example.com">email@example.com</a></p>
   </div>
-  <h1 class="home-title">Xin chào, mình là NguyenThanhDat 👋</h1>
-  <p class="home-desc">Mình đang học và nghiên cứu về <strong>lập trình mạng</strong>, đặc biệt là <strong>Java</strong> và <strong>JavaScript</strong>. Đây là blog cá nhân nơi mình chia sẻ các bài học, kinh nghiệm và ví dụ thực tế trong quá trình học tập.</p>
-  <p class="home-contact">Liên hệ: <a href="mailto:email@example.com">email@example.com</a></p>
 </section>
 
 <section class="posts-section">
   <h2 class="section-title">Các bài đã học</h2>
-  <ul class="posts-grid">
+  <ul class="posts-grid container">
     
       <li class="post-card" style="--index:1">
-        <span style="color: #0ea5e9; font-weight: 800; font-size: 1.3rem; margin-right: 0.5rem;">1.</span>
+        <span class="badge">1</span>
         <a href="/posts/axios-javascript/">Axios - HTTP Client cho JavaScript</a>
         <span class="post-date">20/10/2025</span>
       </li>
     
       <li class="post-card" style="--index:2">
-        <span style="color: #0ea5e9; font-weight: 800; font-size: 1.3rem; margin-right: 0.5rem;">2.</span>
+        <span class="badge">2</span>
         <a href="/posts/udp-socket-java/">UDP Socket Programming trong Java</a>
         <span class="post-date">20/10/2025</span>
       </li>
     
       <li class="post-card" style="--index:3">
-        <span style="color: #0ea5e9; font-weight: 800; font-size: 1.3rem; margin-right: 0.5rem;">3.</span>
+        <span class="badge">3</span>
         <a href="/posts/tcp-socket-java/">TCP Socket Programming trong Java</a>
         <span class="post-date">20/10/2025</span>
       </li>
     
       <li class="post-card" style="--index:4">
-        <span style="color: #0ea5e9; font-weight: 800; font-size: 1.3rem; margin-right: 0.5rem;">4.</span>
+        <span class="badge">4</span>
         <a href="/posts/mqtt-iot/">MQTT trong IoT - Giao thức Messaging nhẹ</a>
         <span class="post-date">18/10/2025</span>
       </li>
     
       <li class="post-card" style="--index:5">
-        <span style="color: #0ea5e9; font-weight: 800; font-size: 1.3rem; margin-right: 0.5rem;">5.</span>
+        <span class="badge">5</span>
         <a href="/posts/json-programming/">JSON trong lập trình mạng</a>
         <span class="post-date">18/10/2025</span>
       </li>
     
       <li class="post-card" style="--index:6">
-        <span style="color: #0ea5e9; font-weight: 800; font-size: 1.3rem; margin-right: 0.5rem;">6.</span>
+        <span class="badge">6</span>
         <a href="/posts/java-vs-javascript/">So sánh Java và JavaScript</a>
         <span class="post-date">18/10/2025</span>
       </li>
     
       <li class="post-card" style="--index:7">
-        <span style="color: #0ea5e9; font-weight: 800; font-size: 1.3rem; margin-right: 0.5rem;">7.</span>
+        <span class="badge">7</span>
         <a href="/posts/websocket-javascript/">WebSocket trong JavaScript</a>
         <span class="post-date">18/10/2025</span>
       </li>
     
       <li class="post-card" style="--index:8">
-        <span style="color: #0ea5e9; font-weight: 800; font-size: 1.3rem; margin-right: 0.5rem;">8.</span>
+        <span class="badge">8</span>
         <a href="/posts/fetch-api-javascript/">Fetch API trong JavaScript</a>
         <span class="post-date">18/10/2025</span>
       </li>
     
       <li class="post-card" style="--index:9">
-        <span style="color: #0ea5e9; font-weight: 800; font-size: 1.3rem; margin-right: 0.5rem;">9.</span>
+        <span class="badge">9</span>
         <a href="/posts/rest-api-spring-boot/">REST API với Spring Boot</a>
         <span class="post-date">18/10/2025</span>
       </li>
     
       <li class="post-card" style="--index:10">
-        <span style="color: #0ea5e9; font-weight: 800; font-size: 1.3rem; margin-right: 0.5rem;">10.</span>
+        <span class="badge">10</span>
         <a href="/posts/http-request-java/">HTTP Request trong Java</a>
         <span class="post-date">18/10/2025</span>
       </li>
