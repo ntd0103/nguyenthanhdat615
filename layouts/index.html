@@ -298,11 +298,8 @@ header nav li { list-style: none; }
     {{ range $index, $post := first 10 (where .Site.RegularPages "Section" "posts") }}
       <li class="post-card" style="--index:{{ add $index 1 }}">
         <span class="badge">{{ add $index 1 }}</span>
-        {{ with $post.Params.cover }}
-          <img class="post-thumb" src="{{ . }}" alt="cover" loading="lazy" />
-        {{ else }}
-          <img class="post-thumb" src="/images/default-cover.jpg" alt="cover" loading="lazy" />
-        {{ end }}
+        {{ $icons := slice "📘" "📝" "💡" "🚀" "🔑" "🌐" "⚡" "🔬" "🎯" "🧩" }}
+        <span class="post-icon" style="font-size:2rem; margin-bottom:0.5rem; display:inline-block;">{{ index $icons (mod $index (len $icons)) }}</span>
         <a href="{{ $post.RelPermalink }}">{{ $post.Title }}</a>
         <span class="post-date">{{ $post.Date.Format "02/01/2006" }}</span>
       </li>
