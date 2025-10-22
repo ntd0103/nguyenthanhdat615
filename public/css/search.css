@@ -1,3 +1,54 @@
+/* Nổi bật box kết quả tìm kiếm */
+.search-results.active-search {
+	position: absolute;
+	z-index: 1000;
+	background: #181c2f;
+	color: #fff;
+	border-radius: 8px;
+	box-shadow: 0 8px 32px 0 rgba(31,38,135,0.37);
+	width: 100%;
+	max-width: 480px;
+	left: 0;
+	margin-top: 4px;
+	padding: 8px 0;
+	border: 1px solid #3a3a5a;
+}
+.search-results .search-item {
+	padding: 8px 16px;
+	border-bottom: 1px solid #23234a;
+	transition: background 0.2s;
+}
+.search-results .search-item:last-child {
+	border-bottom: none;
+}
+.search-results .search-item:hover {
+	background: #23234a;
+}
+.search-results .result-link {
+	color: #7fd7ff;
+	text-decoration: none;
+}
+.search-results .title {
+	font-size: 1.1rem;
+	margin: 0 0 2px 0;
+}
+.search-results .meta {
+	font-size: 0.85rem;
+	color: #b0b0d0;
+	margin-bottom: 2px;
+}
+.search-results .tag {
+	background: #2a2a4a;
+	color: #7fd7ff;
+	border-radius: 4px;
+	padding: 2px 6px;
+	margin-right: 4px;
+	font-size: 0.8em;
+}
+.search-results .no-results {
+	color: #ffb3b3;
+	padding: 8px 16px;
+}
 .search-page .container{max-width:900px;margin:0 auto;padding:1rem}
 .search-box{margin:1rem 0}
 #search-input{width:100%;padding:.8rem 1rem;border:1px solid #ddd;border-radius:6px;font-size:1rem}
