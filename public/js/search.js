@@ -53,7 +53,9 @@
       const li = document.createElement('li');
       li.className = 'search-item';
       const title = highlight(item.title, q);
-      const summary = highlight(item.summary || '', q);
+      // Rút ngắn summary chỉ còn 150 ký tự
+      const shortSummary = (item.summary || '').substring(0, 150) + (item.summary && item.summary.length > 150 ? '...' : '');
+      const summary = highlight(shortSummary, q);
       const date = item.date || '';
       const tags = (item.tags || []).map(t=>`<span class="tag">#${t}</span>`).join(' ');
       li.innerHTML = `
