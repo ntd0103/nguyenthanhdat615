@@ -7,26 +7,28 @@
   padding: 0;
   background: none;
   box-shadow: none;
+  position: relative; /* anchor results overlay */
 }
 #nav .search-bar-nav {
   margin-bottom: 0;
 }
-#search-input {
-  width: 140px;
-  padding: 0.5rem 1rem;
+/* Navbar input sizing */
+.search-bar-nav #search-input {
+  width: 240px;
+  padding: 0.55rem 1rem;
   border-radius: 999px;
   border: 1.5px solid #6366f1;
   font-size: 1rem;
   outline: none;
-  background: rgba(255,255,255,0.95);
-  color: #22223b;
+  background: rgba(255,255,255,0.98);
+  color: #0b1020;
   box-shadow: 0 2px 12px rgba(99,102,241,0.07);
-  transition: border 0.2s;
+  transition: border 0.2s, box-shadow 0.2s;
 }
 #search-input:focus {
   border: 2px solid #0ea5e9;
 }
-#search-btn {
+.search-bar-nav #search-btn {
   background: linear-gradient(135deg, #6366f1, #0ea5e9);
   border: none;
   border-radius: 50%;
@@ -41,36 +43,39 @@
   transition: background 0.2s;
   margin-left: 2px;
 }
-#search-btn:hover {
+.search-bar-nav #search-btn:hover {
   background: linear-gradient(135deg, #0ea5e9, #6366f1);
 }
-#search-input {
-  width: 100%;
-  padding: 0.7rem 1.2rem;
-  border-radius: 999px;
-  border: 1.5px solid #6366f1;
-  font-size: 1.1rem;
-  outline: none;
-  margin-bottom: 0.5rem;
-  background: rgba(255,255,255,0.95);
-  color: #22223b;
-  box-shadow: 0 2px 12px rgba(99,102,241,0.07);
-  transition: border 0.2s;
-}
-#search-input:focus {
+.search-bar-nav #search-input:focus {
   border: 2px solid #0ea5e9;
 }
-.search-results {
-  width: 100%;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  background: rgba(255,255,255,0.98);
-  border-radius: 12px;
-  box-shadow: 0 4px 24px rgba(99,102,241,0.08);
-  max-height: 340px;
-  overflow-y: auto;
+.search-bar-nav #search-input::placeholder { color:#6b7280; }
+
+/* Inline stats on the same row, tidy and non-wrapping */
+.search-bar-nav .search-stats{
+  margin-left: .4rem;
+  color: #cbd5e1;
+  font-size: .9rem;
+  white-space: nowrap;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+.search-bar-nav .search-stats::before{ content: "• "; color:#64748b; }
+
+/* Make the results list anchor under the input, not push layout */
+.search-bar-nav .search-results{ position: static; }
+
+/* Responsive: shrink input and hide stats if space is tight */
+@media (max-width: 900px){
+  .search-bar-nav #search-input{ width: 200px; }
+  .search-bar-nav .search-stats{ display:none; }
+}
+@media (max-width: 600px){
+  .search-bar-nav #search-input{ width: 160px; }
+}
+/* Generic list styling for non-overlay contexts is handled elsewhere; 
+   keep navbar rules minimal to avoid conflicts with overlay styles. */
 .search-item {
   padding: 0.9rem 1.2rem 0.7rem 1.2rem;
   border-bottom: 1px solid #e0e7ff;
