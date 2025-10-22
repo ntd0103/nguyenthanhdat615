@@ -16,14 +16,16 @@
   background: radial-gradient(ellipse 800px 400px at 50% -5%, rgba(99,102,241,0.15), transparent),
               linear-gradient(180deg, #0a0f1c 0%, #050a14 100%);
   padding: 80px 20px 60px;
-  text-align: center;
-  position: relative; 
-  overflow: hidden;
-}
-.home-hero::before {
-  content: "";
-  position: absolute;
-  top: 0;
+  <section class="home-hero glass-bg">
+    <div id="particles-js"></div>
+    <div class="avatar-wrapper premium-avatar">
+      <span class="avatar-border"></span>
+      <img src="/images/avatar.jpg" alt="NguyenThanhDat" class="avatar-img" onerror="this.style.display='none'">
+    </div>
+    <h1 class="home-title premium-title">Xin chào, mình là <span class="gradient-text">NguyenThanhDat</span> 👋</h1>
+    <p class="home-desc">Mình đang học và nghiên cứu về <strong>lập trình mạng</strong>, đặc biệt là <strong>Java</strong> và <strong>JavaScript</strong>. Đây là blog cá nhân nơi mình chia sẻ các bài học, kinh nghiệm và ví dụ thực tế trong quá trình học tập.</p>
+    <p class="home-contact">Liên hệ: <a href="mailto:email@example.com">email@example.com</a></p>
+  </section>
   left: 0;
   right: 0;
   height: 1px;
@@ -192,6 +194,83 @@ body[data-theme="light"] .post-date {
   color: #64748b;
 }
 </style>
+
+  <style>
+  /* Glassmorphism and premium avatar/title */
+  .glass-bg {
+    background: rgba(30, 41, 59, 0.55);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+    backdrop-filter: blur(8px);
+    border-radius: 32px;
+    border: 1.5px solid rgba(255,255,255,0.18);
+    position: relative;
+    overflow: hidden;
+  }
+  #particles-js {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .premium-avatar {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 1.5rem;
+  }
+  .avatar-border {
+    position: absolute;
+    top: -10px; left: -10px; right: -10px; bottom: -10px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #6366f1, #0ea5e9, #a855f7, #6366f1 100%);
+    filter: blur(2px);
+    z-index: 0;
+    animation: spin 6s linear infinite;
+  }
+  @keyframes spin {
+    100% { transform: rotate(360deg); }
+  }
+  .premium-title {
+    font-size: 3.2rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 1.2rem;
+    z-index: 1;
+    position: relative;
+    animation: fadeInUp 1.2s cubic-bezier(0.4,0,0.2,1);
+  }
+  .gradient-text {
+    background: linear-gradient(90deg, #6366f1, #0ea5e9, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+  }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    if (window.particlesJS) {
+      particlesJS('particles-js', {
+        particles: {
+          number: { value: 40, density: { enable: true, value_area: 800 } },
+          color: { value: ["#6366f1", "#0ea5e9", "#a855f7"] },
+          shape: { type: "circle" },
+          opacity: { value: 0.25, random: true },
+          size: { value: 4, random: true },
+          line_linked: { enable: true, distance: 120, color: "#818cf8", opacity: 0.15, width: 1 },
+          move: { enable: true, speed: 1.2, direction: "none", random: false, straight: false, out_mode: "out" }
+        },
+        interactivity: {
+          detect_on: "canvas",
+          events: { onhover: { enable: true, mode: "repulse" }, onclick: { enable: true, mode: "push" } },
+          modes: { repulse: { distance: 80 }, push: { particles_nb: 4 } }
+        },
+        retina_detect: true
+      });
+    }
+  });
+  </script>
 
 <section class="home-hero">
   <div class="avatar-wrapper">
