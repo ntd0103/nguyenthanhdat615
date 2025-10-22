@@ -21,21 +21,19 @@
   <body class="ma0 avenir bg-near-white" data-theme="light">
     {{ block "header" . }}
     <header>
-      <nav class="pv3 ph3 ph4-ns modern-nav" role="navigation">
-        <div class="main-navbar">
-          <div class="navbar-brand">
-            <a href="/" class="brand-link">{{ .Site.Title }}</a>
-          </div>
-          <nav class="navbar-menu">
-            <a class="navbar-link{{ if eq .RelPermalink "/" }} active{{ end }}" href="/">Home</a>
-            <a class="navbar-link{{ if in .RelPermalink "/posts/" }} active{{ end }}" href="/posts/">Blog</a>
-            <a class="navbar-link{{ if in .RelPermalink "/about/" }} active{{ end }}" href="/about/">Giới thiệu</a>
-            <div class="navbar-search">{{ partial "search-bar.html" . }}</div>
-            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
-              <span class="sun-icon">☀️</span>
-              <span class="moon-icon">🌙</span>
-            </button>
-          </nav>
+      <nav class="main-navbar" role="navigation">
+        <div class="navbar-brand">
+          <a href="/" class="brand-link">{{ .Site.Title }}</a>
+        </div>
+        <div class="navbar-menu">
+          <a class="navbar-link{{ if eq .RelPermalink "/" }} active{{ end }}" href="/">Home</a>
+          <a class="navbar-link{{ if in .RelPermalink "/posts/" }} active{{ end }}" href="/posts/">Blog</a>
+          <a class="navbar-link{{ if in .RelPermalink "/about/" }} active{{ end }}" href="/about/">Giới thiệu</a>
+          <div class="navbar-search">{{ partial "search-bar.html" . }}</div>
+          <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+            <span class="sun-icon">☀️</span>
+            <span class="moon-icon">🌙</span>
+          </button>
         </div>
       </nav>
     </header>
