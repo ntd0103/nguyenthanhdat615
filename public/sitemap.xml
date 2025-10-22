@@ -2,161 +2,161 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://example.org/tags/api/</loc>
+    <loc>https://ntd0103.github.io/tags/api/</loc>
     <lastmod>2025-10-20T11:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/axios/</loc>
+    <loc>https://ntd0103.github.io/tags/axios/</loc>
     <lastmod>2025-10-20T11:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/posts/axios-javascript/</loc>
+    <loc>https://ntd0103.github.io/posts/axios-javascript/</loc>
     <lastmod>2025-10-20T11:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/categories/blog/</loc>
+    <loc>https://ntd0103.github.io/categories/blog/</loc>
     <lastmod>2025-10-20T11:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/categories/</loc>
+    <loc>https://ntd0103.github.io/categories/</loc>
     <lastmod>2025-10-20T11:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/http/</loc>
+    <loc>https://ntd0103.github.io/tags/http/</loc>
     <lastmod>2025-10-20T11:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/javascript/</loc>
+    <loc>https://ntd0103.github.io/tags/javascript/</loc>
     <lastmod>2025-10-20T11:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/categories/javascript/</loc>
+    <loc>https://ntd0103.github.io/categories/javascript/</loc>
     <lastmod>2025-10-20T11:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/posts/</loc>
+    <loc>https://ntd0103.github.io/posts/</loc>
     <lastmod>2025-10-20T11:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/promise/</loc>
+    <loc>https://ntd0103.github.io/tags/promise/</loc>
     <lastmod>2025-10-20T11:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/</loc>
+    <loc>https://ntd0103.github.io/tags/</loc>
     <lastmod>2025-10-20T11:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/</loc>
+    <loc>https://ntd0103.github.io/</loc>
     <lastmod>2025-10-20T11:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/datagram/</loc>
+    <loc>https://ntd0103.github.io/tags/datagram/</loc>
     <lastmod>2025-10-20T10:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/categories/java/</loc>
+    <loc>https://ntd0103.github.io/categories/java/</loc>
     <lastmod>2025-10-20T10:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/java/</loc>
+    <loc>https://ntd0103.github.io/tags/java/</loc>
     <lastmod>2025-10-20T10:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/categories/network/</loc>
+    <loc>https://ntd0103.github.io/categories/network/</loc>
     <lastmod>2025-10-20T10:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/networking/</loc>
+    <loc>https://ntd0103.github.io/tags/networking/</loc>
     <lastmod>2025-10-20T10:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/socket/</loc>
+    <loc>https://ntd0103.github.io/tags/socket/</loc>
     <lastmod>2025-10-20T10:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/udp/</loc>
+    <loc>https://ntd0103.github.io/tags/udp/</loc>
     <lastmod>2025-10-20T10:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/posts/udp-socket-java/</loc>
+    <loc>https://ntd0103.github.io/posts/udp-socket-java/</loc>
     <lastmod>2025-10-20T10:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/tcp/</loc>
+    <loc>https://ntd0103.github.io/tags/tcp/</loc>
     <lastmod>2025-10-20T09:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/posts/tcp-socket-java/</loc>
+    <loc>https://ntd0103.github.io/posts/tcp-socket-java/</loc>
     <lastmod>2025-10-20T09:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/iot/</loc>
+    <loc>https://ntd0103.github.io/tags/iot/</loc>
     <lastmod>2025-10-18T15:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/categories/iot/</loc>
+    <loc>https://ntd0103.github.io/categories/iot/</loc>
     <lastmod>2025-10-18T15:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/messaging/</loc>
+    <loc>https://ntd0103.github.io/tags/messaging/</loc>
     <lastmod>2025-10-18T15:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/mqtt/</loc>
+    <loc>https://ntd0103.github.io/tags/mqtt/</loc>
     <lastmod>2025-10-18T15:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/posts/mqtt-iot/</loc>
+    <loc>https://ntd0103.github.io/posts/mqtt-iot/</loc>
     <lastmod>2025-10-18T15:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/protocol/</loc>
+    <loc>https://ntd0103.github.io/tags/protocol/</loc>
     <lastmod>2025-10-18T15:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/data/</loc>
+    <loc>https://ntd0103.github.io/tags/data/</loc>
     <lastmod>2025-10-18T14:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/categories/data-format/</loc>
+    <loc>https://ntd0103.github.io/categories/data-format/</loc>
     <lastmod>2025-10-18T14:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/json/</loc>
+    <loc>https://ntd0103.github.io/tags/json/</loc>
     <lastmod>2025-10-18T14:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/posts/json-programming/</loc>
+    <loc>https://ntd0103.github.io/posts/json-programming/</loc>
     <lastmod>2025-10-18T14:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/categories/programming/</loc>
+    <loc>https://ntd0103.github.io/categories/programming/</loc>
     <lastmod>2025-10-18T14:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/comparison/</loc>
+    <loc>https://ntd0103.github.io/tags/comparison/</loc>
     <lastmod>2025-10-18T13:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/programming/</loc>
+    <loc>https://ntd0103.github.io/tags/programming/</loc>
     <lastmod>2025-10-18T13:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/posts/java-vs-javascript/</loc>
+    <loc>https://ntd0103.github.io/posts/java-vs-javascript/</loc>
     <lastmod>2025-10-18T13:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/communication/</loc>
+    <loc>https://ntd0103.github.io/tags/communication/</loc>
     <lastmod>2025-10-18T12:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/real-time/</loc>
+    <loc>https://ntd0103.github.io/tags/real-time/</loc>
     <lastmod>2025-10-18T12:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/websocket/</loc>
+    <loc>https://ntd0103.github.io/tags/websocket/</loc>
     <lastmod>2025-10-18T12:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/posts/websocket-javascript/</loc>
+    <loc>https://ntd0103.github.io/posts/websocket-javascript/</loc>
     <lastmod>2025-10-18T12:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/async/</loc>
+    <loc>https://ntd0103.github.io/tags/async/</loc>
     <lastmod>2025-10-18T11:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/fetch/</loc>
+    <loc>https://ntd0103.github.io/tags/fetch/</loc>
     <lastmod>2025-10-18T11:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/posts/fetch-api-javascript/</loc>
+    <loc>https://ntd0103.github.io/posts/fetch-api-javascript/</loc>
     <lastmod>2025-10-18T11:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/posts/rest-api-spring-boot/</loc>
+    <loc>https://ntd0103.github.io/posts/rest-api-spring-boot/</loc>
     <lastmod>2025-10-18T10:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/rest-api/</loc>
+    <loc>https://ntd0103.github.io/tags/rest-api/</loc>
     <lastmod>2025-10-18T10:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/categories/spring-boot/</loc>
+    <loc>https://ntd0103.github.io/categories/spring-boot/</loc>
     <lastmod>2025-10-18T10:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/tags/spring-boot/</loc>
+    <loc>https://ntd0103.github.io/tags/spring-boot/</loc>
     <lastmod>2025-10-18T10:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/posts/http-request-java/</loc>
+    <loc>https://ntd0103.github.io/posts/http-request-java/</loc>
     <lastmod>2025-10-18T09:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/blog/</loc>
+    <loc>https://ntd0103.github.io/blog/</loc>
     <lastmod>2025-10-18T08:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/java-socket-guide/</loc>
+    <loc>https://ntd0103.github.io/java-socket-guide/</loc>
     <lastmod>2025-10-18T08:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/about/</loc>
+    <loc>https://ntd0103.github.io/about/</loc>
     <lastmod>2025-10-17T00:00:00+07:00</lastmod>
   </url><url>
-    <loc>http://example.org/search-index/index.json</loc>
+    <loc>https://ntd0103.github.io/search-index/index.json</loc>
   </url><url>
-    <loc>http://example.org/search/</loc>
+    <loc>https://ntd0103.github.io/search/</loc>
   </url>
 </urlset>
