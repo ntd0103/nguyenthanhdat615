@@ -1,5 +1,5 @@
-baseURL = 'http://example.org/'
-languageCode = 'en-us'
+baseURL = 'https://ntd0103.github.io/'
+languageCode = 'vi'
 title = 'Thành Đạt blog'
 theme = 'ananke'
 
@@ -31,3 +31,11 @@ theme = 'ananke'
 
 [params]
 	github = "https://github.com/hphuc2302/your-repo"
+
+[markup]
+	[markup.goldmark]
+		[markup.goldmark.renderer]
+			unsafe = true
+	[markup.highlight]
+		noClasses = false
+		lineNos = false
