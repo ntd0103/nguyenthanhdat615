@@ -39,10 +39,10 @@
     resultsEl.innerHTML = '';
     resultsEl.classList.remove('active-search');
     if (!q){
-      statsEl.textContent = 'Gõ từ khóa để bắt đầu tìm kiếm.';
+      if (statsEl) statsEl.textContent = 'Gõ từ khóa để bắt đầu tìm kiếm.';
       return;
     }
-    statsEl.textContent = `${results.length} kết quả cho "${q}"`;
+    if (statsEl) statsEl.textContent = `${results.length} kết quả cho "${q}"`;
     if (results.length === 0){
       resultsEl.innerHTML = '<li class="no-results">Không tìm thấy kết quả.</li>';
       resultsEl.classList.add('active-search');
@@ -78,7 +78,7 @@
 
   function search(q){
     if (!READY){
-      statsEl.textContent = 'Đang tải dữ liệu...';
+      if (statsEl) statsEl.textContent = 'Đang tải dữ liệu...';
       return;
     }
     const nq = removeDiacritics(q);
