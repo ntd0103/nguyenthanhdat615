@@ -104,116 +104,42 @@
 }
 .posts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
   list-style: none;
   padding: 0;
 }
 .post-card {
-  position: relative;
   background: linear-gradient(135deg, rgba(99,102,241,0.05) 0%, rgba(14,165,233,0.03) 100%);
   border: 1px solid rgba(99,102,241,0.2);
-  border-radius: 16px;
-  padding: 0;
-  overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   animation: fadeInUp 0.6s ease-out backwards;
   animation-delay: calc(var(--index) * 0.1s);
 }
-.post-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: linear-gradient(90deg, #6366f1, #0ea5e9, #a855f7);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.4s ease;
-}
-.post-card:hover::before {
-  transform: scaleX(1);
-}
 .post-card:hover {
-  transform: translateY(-8px);
+  transform: translateY(-6px) scale(1.02);
   border-color: #0ea5e9;
-  box-shadow: 0 20px 60px rgba(99,102,241,0.3);
-  background: linear-gradient(135deg, rgba(99,102,241,0.1) 0%, rgba(14,165,233,0.08) 100%);
-}
-.post-icon {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  font-size: 2.5rem;
-  opacity: 0.15;
-  transition: all 0.4s ease;
-  filter: grayscale(0.3);
-}
-.post-card:hover .post-icon {
-  opacity: 0.3;
-  transform: scale(1.15) rotate(5deg);
-  filter: grayscale(0);
-}
-.post-content {
-  padding: 1.5rem;
-  position: relative;
-  z-index: 1;
-}
-.post-number {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  background: linear-gradient(135deg, #6366f1, #0ea5e9);
-  color: white;
-  font-weight: 800;
-  font-size: 1rem;
-  border-radius: 8px;
-  margin-bottom: 0.75rem;
-  box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+  box-shadow: 0 12px 40px rgba(99,102,241,0.2);
+  background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(14,165,233,0.05) 100%);
 }
 .post-card a {
-  display: block;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: #818cf8;
   text-decoration: none;
   transition: color 0.3s;
-  line-height: 1.4;
-  margin-bottom: 0.75rem;
 }
 .post-card a:hover {
   color: #a5b4fc;
 }
-.post-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 0.75rem;
-}
-.post-category {
-  display: inline-block;
-  padding: 0.25rem 0.75rem;
-  background: rgba(99,102,241,0.1);
-  color: #818cf8;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
 .post-date {
-  display: inline-flex;
-  align-items: center;
+  display: block;
   color: #64748b;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
   font-weight: 500;
-}
-.post-date::before {
-  content: "📅";
-  margin-right: 0.4rem;
 }
 
 /* Dark mode styles for home page */
@@ -249,13 +175,13 @@ body[data-theme="light"] .section-title {
 }
 
 body[data-theme="light"] .post-card {
-  background: rgba(255, 255, 255, 0.95);
-  border-color: rgba(99, 102, 241, 0.15);
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(99, 102, 241, 0.2);
 }
 
 body[data-theme="light"] .post-card:hover {
   background: white;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
 }
 
 body[data-theme="light"] .post-card a {
@@ -264,19 +190,6 @@ body[data-theme="light"] .post-card a {
 
 body[data-theme="light"] .post-date {
   color: #64748b;
-}
-
-body[data-theme="light"] .post-category {
-  background: rgba(79, 70, 229, 0.1);
-  color: #4f46e5;
-}
-
-body[data-theme="light"] .post-icon {
-  opacity: 0.1;
-}
-
-body[data-theme="light"] .post-card:hover .post-icon {
-  opacity: 0.25;
 }
 </style>
 
@@ -294,50 +207,10 @@ body[data-theme="light"] .post-card:hover .post-icon {
   <h2 class="section-title">Các bài đã học</h2>
   <ul class="posts-grid">
     {{ range $index, $post := first 10 (where .Site.RegularPages "Section" "posts") }}
-      {{ $icon := "📚" }}
-      {{ $category := "Programming" }}
-      {{ if in .Title "Java" }}
-        {{ $icon = "☕" }}
-        {{ $category = "Java" }}
-      {{ else if in .Title "JavaScript" }}
-        {{ $icon = "🟨" }}
-        {{ $category = "JavaScript" }}
-      {{ else if in .Title "Socket" }}
-        {{ $icon = "🔌" }}
-        {{ $category = "Network" }}
-      {{ else if in .Title "HTTP" }}
-        {{ $icon = "🌐" }}
-        {{ $category = "HTTP" }}
-      {{ else if in .Title "WebSocket" }}
-        {{ $icon = "⚡" }}
-        {{ $category = "WebSocket" }}
-      {{ else if in .Title "MQTT" }}
-        {{ $icon = "📡" }}
-        {{ $category = "IoT" }}
-      {{ else if in .Title "JSON" }}
-        {{ $icon = "📋" }}
-        {{ $category = "Data" }}
-      {{ else if in .Title "REST" }}
-        {{ $icon = "🔗" }}
-        {{ $category = "API" }}
-      {{ else if in .Title "Axios" }}
-        {{ $icon = "🚀" }}
-        {{ $category = "HTTP Client" }}
-      {{ else if in .Title "Fetch" }}
-        {{ $icon = "🎯" }}
-        {{ $category = "API" }}
-      {{ end }}
-      
       <li class="post-card" style="--index:{{ add $index 1 }}">
-        <span class="post-icon">{{ $icon }}</span>
-        <div class="post-content">
-          <span class="post-number">{{ add $index 1 }}</span>
-          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-          <div class="post-meta">
-            <span class="post-category">{{ $category }}</span>
-            <span class="post-date">{{ .Date.Format "02/01/2006" }}</span>
-          </div>
-        </div>
+        <span style="color: #0ea5e9; font-weight: 800; font-size: 1.3rem; margin-right: 0.5rem;">{{ add $index 1 }}.</span>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <span class="post-date">{{ .Date.Format "02/01/2006" }}</span>
       </li>
     {{ end }}
   </ul>
