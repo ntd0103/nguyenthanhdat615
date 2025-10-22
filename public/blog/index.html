@@ -24,6 +24,13 @@
     <main class="pb7" role="main">
       
 <section class="blog-landing">
+  <form class="search-bar-nav" onsubmit="return false;">
+  <input type="text" id="search-input" placeholder="Tìm bài viết..." autocomplete="off" />
+  <button id="search-btn" type="submit" aria-label="Tìm kiếm"><span>🔍</span></button>
+  <ul id="search-results" class="search-results"></ul>
+</form>
+<script src="/js/search.js"></script>
+
   <div class="hero">
     <div class="hero-inner">
       <h1>Java Socket cơ bản</h1>

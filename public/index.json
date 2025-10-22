@@ -78,4 +78,36 @@
     "date": "2025-10-18",
     "tags": ["java","http","networking","api"],
     "categories": ["Java","Network"]
+  },
+  {
+    "title": "Lập trình mạng Java \u0026 JavaScript",
+    "summary": "\r🚀 Lập trình mạng Java \u0026 JavaScript\rSeries học tập toàn diện về Network Programming - Từ cơ bản đến thực chiến\n",
+    "url": "/java-socket-guide/",
+    "date": "2025-10-18",
+    "tags": null,
+    "categories": null
+  },
+  {
+    "title": "Giới thiệu",
+    "summary": "\rXin chào! 👋\rMình là Nguyễn Thành Đạt (Đạt Thức) — một developer trẻ đam mê công nghệ và chia sẻ kiến thức. Hiện tại mình đang là sinh viên, mình đang tập trung và rất đam mê đối với lĩnh vực lập trình web.\n🚀 Về mình\rMình là Nguyễn Thành Đạt (Đạt Thức) — một developer trẻ đam mê công nghệ và chia sẻ kiến thức. Hiện tại mình đang là sinh viên, mình đang tập trung và rất đam mê đối với lĩnh vực lập trình web.\n",
+    "url": "/about/",
+    "date": "2025-10-17",
+    "tags": null,
+    "categories": null
+  },
+  {
+    "title": "Search Index",
+    "summary": "",
+    "url": "/search-index/index.json",
+    "date": "0001-01-01",
+    "tags": null,
+    "categories": null
+  },
+  {
+    "title": "Tìm kiếm bài viết",
+    "summary": "Bạn có thể gõ từ khóa để tìm các bài viết trong mục Posts.\n",
+    "url": "/search/",
+    "date": "0001-01-01",
+    "tags": null,
+    "categories": null
   }]

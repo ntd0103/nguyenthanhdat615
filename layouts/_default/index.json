@@ -1,4 +1,4 @@
-{{- $pages := where .Site.RegularPages "Section" "posts" -}}
+{{- $pages := .Site.RegularPages -}}
 [
 {{- range $i, $p := $pages -}}
   {{- if gt $i 0 }},{{ end }}
