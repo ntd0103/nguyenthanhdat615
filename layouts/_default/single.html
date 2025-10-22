@@ -1,15 +1,20 @@
 {{ define "main" }}
-<article class="flex-l mw8 center ph3 flex-wrap justify-between">
-  <header class="mt4 w-100">
-    <aside class="instapaper_ignoref b helvetica tracked ttu">
-      {{ .Site.Title }}
-    </aside>
-    <div id="sharing" class="mt3 ananke-socials"></div>
-    <h1 class="f1 athelas mt3 mb1">{{ .Title }}</h1>
+<article class="post-article">
+  <header class="post-header">
+    <div class="post-category">{{ .Site.Title }}</div>
+    <h1 class="post-title">{{ .Title }}</h1>
+    <div class="post-meta">
+      <span class="post-meta-item">📅 {{ .Date.Format "02/01/2006" }}</span>
+      {{ with .Params.categories }}
+        <span class="post-meta-item">📂 {{ delimit . ", " }}</span>
+      {{ end }}
+      {{ with .Params.tags }}
+        <span class="post-meta-item">🏷️ {{ delimit . ", " }}</span>
+      {{ end }}
+    </div>
   </header>
-  <div class="nested-copy-line-height lh-copy serif f4 nested-links mid-gray pr4-l w-two-thirds-l">
+  <div class="post-content">
     {{ .Content }}
   </div>
-  <aside class="w-30-l mt6-l"></aside>
 </article>
 {{ end }}
