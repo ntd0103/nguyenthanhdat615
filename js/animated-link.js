@@ -11,10 +11,10 @@ document.addEventListener('DOMContentLoaded', function() {
       link.classList.add('running-text');
       let i = 0;
       function animate() {
-        link.textContent = text.slice(0, i) + '_';
+        link.textContent = text.slice(0, i);
         i++;
         if (i <= text.length) {
-          setTimeout(animate, 40);
+          setTimeout(animate, 32);
         } else {
           link.textContent = text;
           window.location = link.href;
