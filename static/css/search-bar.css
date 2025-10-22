@@ -1,3 +1,133 @@
+/* --- Modern flat navbar like sample image --- */
+.main-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2.5rem;
+  width: 100%;
+  padding: 0.2rem 0 0.2rem 0.2rem;
+}
+.navbar-brand {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+.brand-link {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #2d1a6c;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+  font-family: 'Segoe UI', 'Inter', Arial, sans-serif;
+  margin-right: 1.5rem;
+}
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex: 1 1 auto;
+}
+.navbar-link {
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: #23243a;
+  text-decoration: none;
+  padding: 0.2em 0.7em;
+  border-radius: 6px;
+  transition: background 0.15s, color 0.15s;
+  position: relative;
+  font-family: 'Segoe UI', 'Inter', Arial, sans-serif;
+}
+.navbar-link:hover, .navbar-link:focus {
+  background: #f1f5ff;
+  color: #0ea5e9;
+  outline: none;
+}
+.navbar-link.active {
+  color: #2563eb;
+  font-weight: 700;
+  background: #e0e7ff;
+}
+.navbar-search {
+  margin-left: 1.2rem;
+  margin-right: 0.7rem;
+  min-width: 210px;
+  max-width: 350px;
+  display: flex;
+  align-items: center;
+}
+.navbar-search .search-bar-nav {
+  box-shadow: none;
+  background: #fff;
+  border: 1.5px solid #e0e7ff;
+  padding: 0.5rem 0.7rem 0.5rem 0.7rem;
+  border-radius: 14px;
+  min-width: 0;
+  max-width: 340px;
+}
+.navbar-search #search-input {
+  background: #fff;
+  border: 1.2px solid #e0e7ff;
+  color: #23243a;
+  font-size: 1.01rem;
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 0.5rem 0.9rem;
+}
+.navbar-search #search-input:focus {
+  border: 1.5px solid #0ea5e9;
+  background: #f0f9ff;
+}
+.navbar-search #search-btn {
+  background: linear-gradient(90deg, #6366f1 0%, #0ea5e9 100%);
+  color: #fff;
+  border-radius: 8px;
+  font-size: 1.01rem;
+  font-weight: 600;
+  border: none;
+  box-shadow: none;
+  margin-left: 0.5rem;
+  padding: 0.5em 1.1em;
+  transition: background 0.15s;
+}
+.navbar-search #search-btn:hover {
+  background: linear-gradient(90deg, #0ea5e9 0%, #6366f1 100%);
+}
+.navbar-search .search-stats {
+  color: #64748b;
+  font-size: 0.93rem;
+  margin-left: 0.7rem;
+  min-width: 60px;
+  max-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.theme-toggle {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  margin-left: 1.1rem;
+  cursor: pointer;
+  color: #6366f1;
+  padding: 0.2em 0.4em;
+  border-radius: 50%;
+  transition: background 0.13s;
+}
+.theme-toggle:hover {
+  background: #e0e7ff;
+}
+@media (max-width: 900px) {
+  .main-navbar { gap: 1.1rem; }
+  .navbar-brand .brand-link { font-size: 1.3rem; margin-right: 0.7rem; }
+  .navbar-menu { gap: 0.5rem; }
+  .navbar-search { min-width: 100px; max-width: 98vw; margin-left: 0.3rem; margin-right: 0.2rem; }
+}
+@media (max-width: 600px) {
+  .main-navbar { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .navbar-menu { flex-wrap: wrap; gap: 0.2rem; }
+  .navbar-search { min-width: 60px; }
+}
 /* Modern pill-style nav menu */
 .modern-nav-list {
   display: flex;

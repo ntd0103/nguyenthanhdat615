@@ -22,24 +22,20 @@
     {{ block "header" . }}
     <header>
       <nav class="pv3 ph3 ph4-ns modern-nav" role="navigation">
-        <div class="flex-l center items-center justify-between">
-          <a href="/" class="f3 fw2 hover-white white-90 dib no-underline nav-brand">
-            {{ .Site.Title }}
-          </a>
-          <div class="flex-l items-center">
-            <ul class="nav-list modern-nav-list">
-              <li><a class="nav-pill{{ if eq .RelPermalink "/" }} active{{ end }}" href="/" title="Home page">Home</a></li>
-              <li><a class="nav-pill{{ if in .RelPermalink "/posts/" }} active{{ end }}" href="/posts/" title="Blog page">Blog</a></li>
-              <li><a class="nav-pill{{ if in .RelPermalink "/about/" }} active{{ end }}" href="/about/" title="Giới thiệu page">Giới thiệu</a></li>
-              <li class="nav-searchbar"><div>{{ partial "search-bar.html" . }}</div></li>
-              <li class="nav-theme-toggle">
-                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
-                  <span class="sun-icon">☀️</span>
-                  <span class="moon-icon">🌙</span>
-                </button>
-              </li>
-            </ul>
+        <div class="main-navbar">
+          <div class="navbar-brand">
+            <a href="/" class="brand-link">{{ .Site.Title }}</a>
           </div>
+          <nav class="navbar-menu">
+            <a class="navbar-link{{ if eq .RelPermalink "/" }} active{{ end }}" href="/">Home</a>
+            <a class="navbar-link{{ if in .RelPermalink "/posts/" }} active{{ end }}" href="/posts/">Blog</a>
+            <a class="navbar-link{{ if in .RelPermalink "/about/" }} active{{ end }}" href="/about/">Giới thiệu</a>
+            <div class="navbar-search">{{ partial "search-bar.html" . }}</div>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+              <span class="sun-icon">☀️</span>
+              <span class="moon-icon">🌙</span>
+            </button>
+          </nav>
         </div>
       </nav>
     </header>
