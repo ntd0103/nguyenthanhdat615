@@ -18,21 +18,21 @@
   <body class="ma0 avenir bg-near-white" data-theme="light">
     {{ block "header" . }}
     <header>
-      <nav class="pv3 ph3 ph4-ns bg-black" role="navigation">
+      <nav class="pv3 ph3 ph4-ns modern-nav" role="navigation">
         <div class="flex-l center items-center justify-between">
-          <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
+          <a href="/" class="f3 fw2 hover-white white-90 dib no-underline nav-brand">
             {{ .Site.Title }}
           </a>
           <div class="flex-l items-center">
-            <ul class="pl0 mr3 flex list">
+            <ul class="pl0 mr3 flex list nav-list">
               <li class="f5 f4-ns fw4 dib pr3">
-                <a class="hover-white white-90 no-underline" href="/" title="Home page">Home</a>
+                <a class="hover-white white-90 no-underline nav-link" href="/" title="Home page">Home</a>
               </li>
               <li class="f5 f4-ns fw4 dib pr3">
-                <a class="hover-white white-90 no-underline" href="/posts/" title="Blog page">Blog</a>
+                <a class="hover-white white-90 no-underline nav-link" href="/posts/" title="Blog page">Blog</a>
               </li>
               <li class="f5 f4-ns fw4 dib pr3">
-                <a class="hover-white white-90 no-underline" href="/about/" title="Giới thiệu page">Giới thiệu</a>
+                <a class="hover-white white-90 no-underline nav-link" href="/about/" title="Giới thiệu page">Giới thiệu</a>
               </li>
               <li class="f5 f4-ns fw4 dib">
                 <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
