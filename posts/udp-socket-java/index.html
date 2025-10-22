@@ -1,749 +1,64 @@
 <!DOCTYPE html>
-<html lang="en-us">
+<html lang="vi">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     
-    <title>UDP Socket Programming trong Java | Thành Đạt blog</title>
+    <title>Thành Đạt blog</title>
     <meta name="viewport" content="width=device-width,minimum-scale=1">
-    <meta name="description" content="Giới thiệu về UDP
-UDP (User Datagram Protocol) là giao thức truyền thông không hướng kết nối, không đảm bảo dữ liệu đến đích. Tuy nhiên, UDP nhanh hơn TCP và phù hợp cho các ứng dụng cần tốc độ cao như streaming, gaming, VoIP.
-So sánh TCP vs UDP
-
-  
-      
-          Đặc điểm
-          TCP
-          UDP
-      
-  
-  
-      
-          Kết nối
-          Hướng kết nối
-          Không kết nối
-      
-      
-          Độ tin cậy
-          Đảm bảo
-          Không đảm bảo
-      
-      
-          Thứ tự
-          Đúng thứ tự
-          Không đảm bảo
-      
-      
-          Tốc độ
-          Chậm hơn
-          Nhanh hơn
-      
-      
-          Overhead
-          Cao
-          Thấp
-      
-      
-          Use cases
-          HTTP, FTP, Email
-          Streaming, Gaming, DNS
-      
-  
-
-Đặc điểm của UDP
-
-Connectionless: Không cần thiết lập kết nối
-Fast: Tốc độ cao, độ trễ thấp
-No guarantee: Không đảm bảo gói tin đến đích
-No ordering: Gói tin có thể đến không đúng thứ tự
-Lightweight: Header nhỏ (8 bytes)
-Broadcasting: Hỗ trợ broadcast và multicast
-
-Cấu trúc UDP Datagram
-UDP Header (8 bytes):
-&#43;-------------------&#43;-------------------&#43;
-| Source Port (2)   | Dest Port (2)     |
-&#43;-------------------&#43;-------------------&#43;
-| Length (2)        | Checksum (2)      |
-&#43;-------------------&#43;-------------------&#43;
-| Data (variable length)                |
-&#43;---------------------------------------&#43;
-UDP Server cơ bản
-Server nhận datagram
-import java.net.*;
-import java.io.*;
-
-public class UDPServer {
-    public static void main(String[] args) {
-        int port = 9876;
-        
-        try (DatagramSocket socket = new DatagramSocket(port)) {
-            System.out.println(&#34;UDP Server đang lắng nghe trên port &#34; &#43; port);
-            
-            byte[] receiveBuffer = new byte[1024];
-            
-            while (true) {
-                // Tạo datagram packet để nhận dữ liệu
-                DatagramPacket receivePacket = new DatagramPacket(
-                    receiveBuffer, 
-                    receiveBuffer.length
-                );
-                
-                // Nhận datagram từ client
-                socket.receive(receivePacket);
-                
-                // Lấy thông tin
-                String message = new String(
-                    receivePacket.getData(), 
-                    0, 
-                    receivePacket.getLength()
-                );
-                InetAddress clientAddress = receivePacket.getAddress();
-                int clientPort = receivePacket.getPort();
-                
-                System.out.println(&#34;Nhận từ &#34; &#43; clientAddress &#43; &#34;:&#34; &#43; clientPort);
-                System.out.println(&#34;Nội dung: &#34; &#43; message);
-                
-                // Gửi phản hồi
-                String response = &#34;Server nhận được: &#34; &#43; message;
-                byte[] sendData = response.getBytes();
-                
-                DatagramPacket sendPacket = new DatagramPacket(
-                    sendData,
-                    sendData.length,
-                    clientAddress,
-                    clientPort
-                );
-                
-                socket.send(sendPacket);
-                System.out.println(&#34;Đã gửi phản hồi&#34;);
-            }
-            
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-}
-UDP Client cơ bản
-Client gửi datagram
-import java.net.*;
-import java.io.*;
-
-public class UDPClient {
-    public static void main(String[] args) {
-        String hostname = &#34;localhost&#34;;
-        int port = 9876;
-        
-        try (DatagramSocket socket = new DatagramSocket()) {
-            
-            InetAddress serverAddress = InetAddress.getByName(hostname);
-            
-            // Chuẩn bị dữ liệu gửi
-            String message = &#34;Hello UDP Server!&#34;;
-            byte[] sendData = message.getBytes();
-            
-            // Tạo datagram packet
-            DatagramPacket sendPacket = new DatagramPacket(
-                sendData,
-                sendData.length,
-                serverAddress,
-                port
-            );
-            
-            // Gửi datagram
-            socket.send(sendPacket);
-            System.out.println(&#34;Đã gửi: &#34; &#43; message);
-            
-            // Nhận phản hồi
-            byte[] receiveBuffer = new byte[1024];
-            DatagramPacket receivePacket = new DatagramPacket(
-                receiveBuffer,
-                receiveBuffer.length
-            );
-            
-            // Timeout 5 giây
-            socket.setSoTimeout(5000);
-            
-            socket.receive(receivePacket);
-            
-            String response = new String(
-                receivePacket.getData(),
-                0,
-                receivePacket.getLength()
-            );
-            
-            System.out.println(&#34;Nhận phản hồi: &#34; &#43; response);
-            
-        } catch (SocketTimeoutException e) {
-            System.err.println(&#34;Timeout: Không nhận được phản hồi&#34;);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-}
-Echo Server/Client
-Echo Server xử lý nhiều client
-import java.net.*;
-import java.io.*;
-import java.util.concurrent.*;
-
-public class UDPEchoServer {
-    private static final int PORT = 9876;
-    private static final int BUFFER_SIZE = 1024;
-    
-    public static void main(String[] args) {
-        ExecutorService executor = Executors.newFixedThreadPool(10);
-        
-        try (DatagramSocket socket = new DatagramSocket(PORT)) {
-            System.out.println(&#34;UDP Echo Server đang chạy trên port &#34; &#43; PORT);
-            
-            while (true) {
-                byte[] buffer = new byte[BUFFER_SIZE];
-                DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
-                
-                socket.receive(packet);
-                
-                // Xử lý trong thread riêng
-                executor.submit(() -&gt; handlePacket(socket, packet));
-            }
-            
-        } catch (IOException e) {
-            e.printStackTrace();
-        } finally {
-            executor.shutdown();
-        }
-    }
-    
-    private static void handlePacket(DatagramSocket socket, DatagramPacket packet) {
-        try {
-            String message = new String(packet.getData(), 0, packet.getLength());
-            System.out.println(&#34;Echo: &#34; &#43; message);
-            
-            // Echo back
-            socket.send(new DatagramPacket(
-                packet.getData(),
-                packet.getLength(),
-                packet.getAddress(),
-                packet.getPort()
-            ));
-            
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-}
-Chat Application với UDP
-UDP Chat Client
-import java.net.*;
-import java.io.*;
-import java.util.Scanner;
-
-public class UDPChatClient {
-    private DatagramSocket socket;
-    private InetAddress serverAddress;
-    private int serverPort;
-    private String username;
-    
-    public UDPChatClient(String hostname, int port, String username) throws IOException {
-        this.socket = new DatagramSocket();
-        this.serverAddress = InetAddress.getByName(hostname);
-        this.serverPort = port;
-        this.username = username;
-        
-        System.out.println(&#34;Chat client đã khởi động&#34;);
-    }
-    
-    public void startChat() {
-        // Thread nhận tin nhắn
-        Thread receiveThread = new Thread(() -&gt; {
-            byte[] buffer = new byte[1024];
-            
-            while (true) {
-                try {
-                    DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
-                    socket.receive(packet);
-                    
-                    String message = new String(packet.getData(), 0, packet.getLength());
-                    System.out.println(&#34;\n&#34; &#43; message);
-                    System.out.print(username &#43; &#34;: &#34;);
-                    
-                } catch (IOException e) {
-                    break;
-                }
-            }
-        });
-        receiveThread.start();
-        
-        // Thread gửi tin nhắn
-        Scanner scanner = new Scanner(System.in);
-        
-        while (true) {
-            System.out.print(username &#43; &#34;: &#34;);
-            String message = scanner.nextLine();
-            
-            if (&#34;quit&#34;.equalsIgnoreCase(message)) {
-                break;
-            }
-            
-            sendMessage(username &#43; &#34;: &#34; &#43; message);
-        }
-        
-        socket.close();
-    }
-    
-    private void sendMessage(String message) {
-        try {
-            byte[] data = message.getBytes();
-            DatagramPacket packet = new DatagramPacket(
-                data, 
-                data.length, 
-                serverAddress, 
-                serverPort
-            );
-            socket.send(packet);
-            
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-    
-    public static void main(String[] args) {
-        try {
-            UDPChatClient client = new UDPChatClient(&#34;localhost&#34;, 9876, &#34;User1&#34;);
-            client.startChat();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-}
-UDP Chat Server (broadcast)
-import java.net.*;
-import java.io.*;
-import java.util.*;
-import java.util.concurrent.*;
-
-public class UDPChatServer {
-    private static final int PORT = 9876;
-    private static Set&lt;ClientInfo&gt; clients = ConcurrentHashMap.newKeySet();
-    
-    static class ClientInfo {
-        InetAddress address;
-        int port;
-        
-        ClientInfo(InetAddress address, int port) {
-            this.address = address;
-            this.port = port;
-        }
-        
-        @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
-            if (o == null || getClass() != o.getClass()) return false;
-            ClientInfo that = (ClientInfo) o;
-            return port == that.port &amp;&amp; address.equals(that.address);
-        }
-        
-        @Override
-        public int hashCode() {
-            return Objects.hash(address, port);
-        }
-    }
-    
-    public static void main(String[] args) {
-        try (DatagramSocket socket = new DatagramSocket(PORT)) {
-            System.out.println(&#34;UDP Chat Server đang chạy trên port &#34; &#43; PORT);
-            
-            byte[] buffer = new byte[1024];
-            
-            while (true) {
-                DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
-                socket.receive(packet);
-                
-                ClientInfo client = new ClientInfo(
-                    packet.getAddress(),
-                    packet.getPort()
-                );
-                
-                // Thêm client mới
-                clients.add(client);
-                
-                String message = new String(packet.getData(), 0, packet.getLength());
-                System.out.println(&#34;Nhận: &#34; &#43; message);
-                
-                // Broadcast đến tất cả client
-                broadcast(socket, message, client);
-            }
-            
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-    
-    private static void broadcast(DatagramSocket socket, String message, ClientInfo sender) {
-        byte[] data = message.getBytes();
-        
-        for (ClientInfo client : clients) {
-            // Không gửi lại cho người gửi
-            if (client.equals(sender)) {
-                continue;
-            }
-            
-            try {
-                DatagramPacket packet = new DatagramPacket(
-                    data,
-                    data.length,
-                    client.address,
-                    client.port
-                );
-                socket.send(packet);
-                
-            } catch (IOException e) {
-                System.err.println(&#34;Không gửi được đến &#34; &#43; client.address);
-            }
-        }
-    }
-}
-File Transfer qua UDP
-Reliable UDP File Transfer
-import java.net.*;
-import java.io.*;
-
-public class ReliableUDPFileSender {
-    private static final int PACKET_SIZE = 1024;
-    private static final int TIMEOUT = 1000; // 1 giây
-    private static final int MAX_RETRIES = 3;
-    
-    public static void sendFile(String filename, String hostname, int port) {
-        try {
-            DatagramSocket socket = new DatagramSocket();
-            socket.setSoTimeout(TIMEOUT);
-            
-            InetAddress address = InetAddress.getByName(hostname);
-            File file = new File(filename);
-            FileInputStream fis = new FileInputStream(file);
-            
-            System.out.println(&#34;Đang gửi file: &#34; &#43; filename);
-            System.out.println(&#34;Kích thước: &#34; &#43; file.length() &#43; &#34; bytes&#34;);
-            
-            byte[] buffer = new byte[PACKET_SIZE];
-            int sequenceNumber = 0;
-            int bytesRead;
-            
-            while ((bytesRead = fis.read(buffer)) != -1) {
-                boolean acked = false;
-                int retries = 0;
-                
-                while (!acked &amp;&amp; retries &lt; MAX_RETRIES) {
-                    // Tạo packet với sequence number
-                    ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                    DataOutputStream dos = new DataOutputStream(baos);
-                    
-                    dos.writeInt(sequenceNumber);
-                    dos.write(buffer, 0, bytesRead);
-                    
-                    byte[] data = baos.toByteArray();
-                    DatagramPacket sendPacket = new DatagramPacket(
-                        data, 
-                        data.length, 
-                        address, 
-                        port
-                    );
-                    
-                    socket.send(sendPacket);
-                    System.out.println(&#34;Gửi packet #&#34; &#43; sequenceNumber);
-                    
-                    // Chờ ACK
-                    try {
-                        byte[] ackBuffer = new byte[4];
-                        DatagramPacket ackPacket = new DatagramPacket(
-                            ackBuffer, 
-                            ackBuffer.length
-                        );
-                        
-                        socket.receive(ackPacket);
-                        
-                        ByteArrayInputStream bais = new ByteArrayInputStream(ackBuffer);
-                        DataInputStream dis = new DataInputStream(bais);
-                        int ackNumber = dis.readInt();
-                        
-                        if (ackNumber == sequenceNumber) {
-                            System.out.println(&#34;Nhận ACK #&#34; &#43; ackNumber);
-                            acked = true;
-                        }
-                        
-                    } catch (SocketTimeoutException e) {
-                        retries&#43;&#43;;
-                        System.out.println(&#34;Timeout, gửi lại lần &#34; &#43; retries);
-                    }
-                }
-                
-                if (!acked) {
-                    System.err.println(&#34;Gửi packet #&#34; &#43; sequenceNumber &#43; &#34; thất bại&#34;);
-                    break;
-                }
-                
-                sequenceNumber&#43;&#43;;
-            }
-            
-            // Gửi packet kết thúc
-            ByteArrayOutputStream baos = new ByteArrayOutputStream();
-            DataOutputStream dos = new DataOutputStream(baos);
-            dos.writeInt(-1); // Sequence number -1 = end
-            
-            byte[] endData = baos.toByteArray();
-            DatagramPacket endPacket = new DatagramPacket(
-                endData, 
-                endData.length, 
-                address, 
-                port
-            );
-            socket.send(endPacket);
-            
-            fis.close();
-            socket.close();
-            
-            System.out.println(&#34;Gửi file hoàn tất!&#34;);
-            
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-    
-    public static void main(String[] args) {
-        sendFile(&#34;test.txt&#34;, &#34;localhost&#34;, 9876);
-    }
-}
-Broadcast và Multicast
-Broadcast message
-import java.net.*;
-import java.io.*;
-
-public class UDPBroadcaster {
-    public static void main(String[] args) {
-        int port = 9876;
-        
-        try (DatagramSocket socket = new DatagramSocket()) {
-            socket.setBroadcast(true);
-            
-            String message = &#34;Broadcast message!&#34;;
-            byte[] data = message.getBytes();
-            
-            // Broadcast address
-            InetAddress broadcastAddress = InetAddress.getByName(&#34;255.255.255.255&#34;);
-            
-            DatagramPacket packet = new DatagramPacket(
-                data,
-                data.length,
-                broadcastAddress,
-                port
-            );
-            
-            socket.send(packet);
-            System.out.println(&#34;Đã broadcast: &#34; &#43; message);
-            
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-}
-Multicast group
-import java.net.*;
-import java.io.*;
-
-public class MulticastReceiver {
-    public static void main(String[] args) {
-        String multicastAddress = &#34;230.0.0.1&#34;;
-        int port = 9876;
-        
-        try {
-            InetAddress group = InetAddress.getByName(multicastAddress);
-            MulticastSocket socket = new MulticastSocket(port);
-            
-            // Join multicast group
-            socket.joinGroup(group);
-            System.out.println(&#34;Đã join group: &#34; &#43; multicastAddress);
-            
-            byte[] buffer = new byte[1024];
-            
-            while (true) {
-                DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
-                socket.receive(packet);
-                
-                String message = new String(packet.getData(), 0, packet.getLength());
-                System.out.println(&#34;Nhận multicast: &#34; &#43; message);
-            }
-            
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-}
-Best Practices
-1. Xử lý packet loss
-// Implement ACK/NACK mechanism
-// Sequence numbers
-// Timeout and retransmission
-2. Kiểm tra kích thước packet
-// MTU thường là 1500 bytes
-// UDP header: 8 bytes
-// IP header: 20 bytes
-// Safe size: 1472 bytes
-private static final int SAFE_PACKET_SIZE = 1472;
-3. Timeout hợp lý
-socket.setSoTimeout(5000); // 5 giây
-4. Buffer size
-socket.setReceiveBufferSize(65536); // 64KB
-socket.setSendBufferSize(65536);
-5. Close socket
-try (DatagramSocket socket = new DatagramSocket()) {
-    // Code
-}
-Kết luận
-UDP Socket Programming phù hợp cho các ứng dụng cần tốc độ cao và có thể chấp nhận mất gói tin như streaming, gaming, VoIP. Hiểu rõ sự khác biệt giữa TCP và UDP giúp bạn chọn giao thức phù hợp cho từng tình huống.">
+    <meta name="description" content="">
     <meta name="generator" content="Hugo 0.151.2">
     
+    <link rel="stylesheet" href="/ananke/css/main.min.35b2896b31743d661fd733de1ee2155d455ab40db1eab0652f3e9f3140728b69.css">
+    <link rel="stylesheet" href="/css/dark-mode.css">
     
     
-      <meta name="robots" content="index, follow">
+  </head>
+
+  <body class="ma0 avenir bg-near-white" data-theme="light">
     
+    <header>
+      <nav class="pv3 ph3 ph4-ns bg-black" role="navigation">
+        <div class="flex-l center items-center justify-between">
+          <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
+            Thành Đạt blog
+          </a>
+          <div class="flex-l items-center">
+            <ul class="pl0 mr3 flex list">
+              <li class="f5 f4-ns fw4 dib pr3">
+                <a class="hover-white white-90 no-underline" href="/" title="Home page">Home</a>
+              </li>
+              <li class="f5 f4-ns fw4 dib pr3">
+                <a class="hover-white white-90 no-underline" href="/posts/" title="Blog page">Blog</a>
+              </li>
+              <li class="f5 f4-ns fw4 dib pr3">
+                <a class="hover-white white-90 no-underline" href="/about/" title="Giới thiệu page">Giới thiệu</a>
+              </li>
+              <li class="f5 f4-ns fw4 dib">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+                  <span class="sun-icon">☀️</span>
+                  <span class="moon-icon">🌙</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
     
-
-    
-<link rel="stylesheet" href="/ananke/css/main.min.35b2896b31743d661fd733de1ee2155d455ab40db1eab0652f3e9f3140728b69.css" >
-
-
-
-
-    
-
-
-    
-      
-
-    
-
-    
-
-    
-      <link rel="canonical" href="http://example.org/posts/udp-socket-java/">
-    
-
-    <meta property="og:url" content="http://example.org/posts/udp-socket-java/">
-  <meta property="og:site_name" content="Thành Đạt blog">
-  <meta property="og:title" content="UDP Socket Programming trong Java">
-  <meta property="og:description" content="Giới thiệu về UDP UDP (User Datagram Protocol) là giao thức truyền thông không hướng kết nối, không đảm bảo dữ liệu đến đích. Tuy nhiên, UDP nhanh hơn TCP và phù hợp cho các ứng dụng cần tốc độ cao như streaming, gaming, VoIP.
-So sánh TCP vs UDP Đặc điểm TCP UDP Kết nối Hướng kết nối Không kết nối Độ tin cậy Đảm bảo Không đảm bảo Thứ tự Đúng thứ tự Không đảm bảo Tốc độ Chậm hơn Nhanh hơn Overhead Cao Thấp Use cases HTTP, FTP, Email Streaming, Gaming, DNS Đặc điểm của UDP Connectionless: Không cần thiết lập kết nối Fast: Tốc độ cao, độ trễ thấp No guarantee: Không đảm bảo gói tin đến đích No ordering: Gói tin có thể đến không đúng thứ tự Lightweight: Header nhỏ (8 bytes) Broadcasting: Hỗ trợ broadcast và multicast Cấu trúc UDP Datagram UDP Header (8 bytes):&#43;-------------------&#43;-------------------&#43;| Source Port (2) | Dest Port (2) |&#43;-------------------&#43;-------------------&#43;| Length (2) | Checksum (2) |&#43;-------------------&#43;-------------------&#43;| Data (variable length) |&#43;---------------------------------------&#43; UDP Server cơ bản Server nhận datagram import java.net.*; import java.io.*; public class UDPServer { public static void main(String[] args) { int port = 9876; try (DatagramSocket socket = new DatagramSocket(port)) { System.out.println(&#34;UDP Server đang lắng nghe trên port &#34; &#43; port); byte[] receiveBuffer = new byte[1024]; while (true) { // Tạo datagram packet để nhận dữ liệu DatagramPacket receivePacket = new DatagramPacket( receiveBuffer, receiveBuffer.length ); // Nhận datagram từ client socket.receive(receivePacket); // Lấy thông tin String message = new String( receivePacket.getData(), 0, receivePacket.getLength() ); InetAddress clientAddress = receivePacket.getAddress(); int clientPort = receivePacket.getPort(); System.out.println(&#34;Nhận từ &#34; &#43; clientAddress &#43; &#34;:&#34; &#43; clientPort); System.out.println(&#34;Nội dung: &#34; &#43; message); // Gửi phản hồi String response = &#34;Server nhận được: &#34; &#43; message; byte[] sendData = response.getBytes(); DatagramPacket sendPacket = new DatagramPacket( sendData, sendData.length, clientAddress, clientPort ); socket.send(sendPacket); System.out.println(&#34;Đã gửi phản hồi&#34;); } } catch (IOException e) { e.printStackTrace(); } } } UDP Client cơ bản Client gửi datagram import java.net.*; import java.io.*; public class UDPClient { public static void main(String[] args) { String hostname = &#34;localhost&#34;; int port = 9876; try (DatagramSocket socket = new DatagramSocket()) { InetAddress serverAddress = InetAddress.getByName(hostname); // Chuẩn bị dữ liệu gửi String message = &#34;Hello UDP Server!&#34;; byte[] sendData = message.getBytes(); // Tạo datagram packet DatagramPacket sendPacket = new DatagramPacket( sendData, sendData.length, serverAddress, port ); // Gửi datagram socket.send(sendPacket); System.out.println(&#34;Đã gửi: &#34; &#43; message); // Nhận phản hồi byte[] receiveBuffer = new byte[1024]; DatagramPacket receivePacket = new DatagramPacket( receiveBuffer, receiveBuffer.length ); // Timeout 5 giây socket.setSoTimeout(5000); socket.receive(receivePacket); String response = new String( receivePacket.getData(), 0, receivePacket.getLength() ); System.out.println(&#34;Nhận phản hồi: &#34; &#43; response); } catch (SocketTimeoutException e) { System.err.println(&#34;Timeout: Không nhận được phản hồi&#34;); } catch (IOException e) { e.printStackTrace(); } } } Echo Server/Client Echo Server xử lý nhiều client import java.net.*; import java.io.*; import java.util.concurrent.*; public class UDPEchoServer { private static final int PORT = 9876; private static final int BUFFER_SIZE = 1024; public static void main(String[] args) { ExecutorService executor = Executors.newFixedThreadPool(10); try (DatagramSocket socket = new DatagramSocket(PORT)) { System.out.println(&#34;UDP Echo Server đang chạy trên port &#34; &#43; PORT); while (true) { byte[] buffer = new byte[BUFFER_SIZE]; DatagramPacket packet = new DatagramPacket(buffer, buffer.length); socket.receive(packet); // Xử lý trong thread riêng executor.submit(() -&gt; handlePacket(socket, packet)); } } catch (IOException e) { e.printStackTrace(); } finally { executor.shutdown(); } } private static void handlePacket(DatagramSocket socket, DatagramPacket packet) { try { String message = new String(packet.getData(), 0, packet.getLength()); System.out.println(&#34;Echo: &#34; &#43; message); // Echo back socket.send(new DatagramPacket( packet.getData(), packet.getLength(), packet.getAddress(), packet.getPort() )); } catch (IOException e) { e.printStackTrace(); } } } Chat Application với UDP UDP Chat Client import java.net.*; import java.io.*; import java.util.Scanner; public class UDPChatClient { private DatagramSocket socket; private InetAddress serverAddress; private int serverPort; private String username; public UDPChatClient(String hostname, int port, String username) throws IOException { this.socket = new DatagramSocket(); this.serverAddress = InetAddress.getByName(hostname); this.serverPort = port; this.username = username; System.out.println(&#34;Chat client đã khởi động&#34;); } public void startChat() { // Thread nhận tin nhắn Thread receiveThread = new Thread(() -&gt; { byte[] buffer = new byte[1024]; while (true) { try { DatagramPacket packet = new DatagramPacket(buffer, buffer.length); socket.receive(packet); String message = new String(packet.getData(), 0, packet.getLength()); System.out.println(&#34;\n&#34; &#43; message); System.out.print(username &#43; &#34;: &#34;); } catch (IOException e) { break; } } }); receiveThread.start(); // Thread gửi tin nhắn Scanner scanner = new Scanner(System.in); while (true) { System.out.print(username &#43; &#34;: &#34;); String message = scanner.nextLine(); if (&#34;quit&#34;.equalsIgnoreCase(message)) { break; } sendMessage(username &#43; &#34;: &#34; &#43; message); } socket.close(); } private void sendMessage(String message) { try { byte[] data = message.getBytes(); DatagramPacket packet = new DatagramPacket( data, data.length, serverAddress, serverPort ); socket.send(packet); } catch (IOException e) { e.printStackTrace(); } } public static void main(String[] args) { try { UDPChatClient client = new UDPChatClient(&#34;localhost&#34;, 9876, &#34;User1&#34;); client.startChat(); } catch (IOException e) { e.printStackTrace(); } } } UDP Chat Server (broadcast) import java.net.*; import java.io.*; import java.util.*; import java.util.concurrent.*; public class UDPChatServer { private static final int PORT = 9876; private static Set&lt;ClientInfo&gt; clients = ConcurrentHashMap.newKeySet(); static class ClientInfo { InetAddress address; int port; ClientInfo(InetAddress address, int port) { this.address = address; this.port = port; } @Override public boolean equals(Object o) { if (this == o) return true; if (o == null || getClass() != o.getClass()) return false; ClientInfo that = (ClientInfo) o; return port == that.port &amp;&amp; address.equals(that.address); } @Override public int hashCode() { return Objects.hash(address, port); } } public static void main(String[] args) { try (DatagramSocket socket = new DatagramSocket(PORT)) { System.out.println(&#34;UDP Chat Server đang chạy trên port &#34; &#43; PORT); byte[] buffer = new byte[1024]; while (true) { DatagramPacket packet = new DatagramPacket(buffer, buffer.length); socket.receive(packet); ClientInfo client = new ClientInfo( packet.getAddress(), packet.getPort() ); // Thêm client mới clients.add(client); String message = new String(packet.getData(), 0, packet.getLength()); System.out.println(&#34;Nhận: &#34; &#43; message); // Broadcast đến tất cả client broadcast(socket, message, client); } } catch (IOException e) { e.printStackTrace(); } } private static void broadcast(DatagramSocket socket, String message, ClientInfo sender) { byte[] data = message.getBytes(); for (ClientInfo client : clients) { // Không gửi lại cho người gửi if (client.equals(sender)) { continue; } try { DatagramPacket packet = new DatagramPacket( data, data.length, client.address, client.port ); socket.send(packet); } catch (IOException e) { System.err.println(&#34;Không gửi được đến &#34; &#43; client.address); } } } } File Transfer qua UDP Reliable UDP File Transfer import java.net.*; import java.io.*; public class ReliableUDPFileSender { private static final int PACKET_SIZE = 1024; private static final int TIMEOUT = 1000; // 1 giây private static final int MAX_RETRIES = 3; public static void sendFile(String filename, String hostname, int port) { try { DatagramSocket socket = new DatagramSocket(); socket.setSoTimeout(TIMEOUT); InetAddress address = InetAddress.getByName(hostname); File file = new File(filename); FileInputStream fis = new FileInputStream(file); System.out.println(&#34;Đang gửi file: &#34; &#43; filename); System.out.println(&#34;Kích thước: &#34; &#43; file.length() &#43; &#34; bytes&#34;); byte[] buffer = new byte[PACKET_SIZE]; int sequenceNumber = 0; int bytesRead; while ((bytesRead = fis.read(buffer)) != -1) { boolean acked = false; int retries = 0; while (!acked &amp;&amp; retries &lt; MAX_RETRIES) { // Tạo packet với sequence number ByteArrayOutputStream baos = new ByteArrayOutputStream(); DataOutputStream dos = new DataOutputStream(baos); dos.writeInt(sequenceNumber); dos.write(buffer, 0, bytesRead); byte[] data = baos.toByteArray(); DatagramPacket sendPacket = new DatagramPacket( data, data.length, address, port ); socket.send(sendPacket); System.out.println(&#34;Gửi packet #&#34; &#43; sequenceNumber); // Chờ ACK try { byte[] ackBuffer = new byte[4]; DatagramPacket ackPacket = new DatagramPacket( ackBuffer, ackBuffer.length ); socket.receive(ackPacket); ByteArrayInputStream bais = new ByteArrayInputStream(ackBuffer); DataInputStream dis = new DataInputStream(bais); int ackNumber = dis.readInt(); if (ackNumber == sequenceNumber) { System.out.println(&#34;Nhận ACK #&#34; &#43; ackNumber); acked = true; } } catch (SocketTimeoutException e) { retries&#43;&#43;; System.out.println(&#34;Timeout, gửi lại lần &#34; &#43; retries); } } if (!acked) { System.err.println(&#34;Gửi packet #&#34; &#43; sequenceNumber &#43; &#34; thất bại&#34;); break; } sequenceNumber&#43;&#43;; } // Gửi packet kết thúc ByteArrayOutputStream baos = new ByteArrayOutputStream(); DataOutputStream dos = new DataOutputStream(baos); dos.writeInt(-1); // Sequence number -1 = end byte[] endData = baos.toByteArray(); DatagramPacket endPacket = new DatagramPacket( endData, endData.length, address, port ); socket.send(endPacket); fis.close(); socket.close(); System.out.println(&#34;Gửi file hoàn tất!&#34;); } catch (IOException e) { e.printStackTrace(); } } public static void main(String[] args) { sendFile(&#34;test.txt&#34;, &#34;localhost&#34;, 9876); } } Broadcast và Multicast Broadcast message import java.net.*; import java.io.*; public class UDPBroadcaster { public static void main(String[] args) { int port = 9876; try (DatagramSocket socket = new DatagramSocket()) { socket.setBroadcast(true); String message = &#34;Broadcast message!&#34;; byte[] data = message.getBytes(); // Broadcast address InetAddress broadcastAddress = InetAddress.getByName(&#34;255.255.255.255&#34;); DatagramPacket packet = new DatagramPacket( data, data.length, broadcastAddress, port ); socket.send(packet); System.out.println(&#34;Đã broadcast: &#34; &#43; message); } catch (IOException e) { e.printStackTrace(); } } } Multicast group import java.net.*; import java.io.*; public class MulticastReceiver { public static void main(String[] args) { String multicastAddress = &#34;230.0.0.1&#34;; int port = 9876; try { InetAddress group = InetAddress.getByName(multicastAddress); MulticastSocket socket = new MulticastSocket(port); // Join multicast group socket.joinGroup(group); System.out.println(&#34;Đã join group: &#34; &#43; multicastAddress); byte[] buffer = new byte[1024]; while (true) { DatagramPacket packet = new DatagramPacket(buffer, buffer.length); socket.receive(packet); String message = new String(packet.getData(), 0, packet.getLength()); System.out.println(&#34;Nhận multicast: &#34; &#43; message); } } catch (IOException e) { e.printStackTrace(); } } } Best Practices 1. Xử lý packet loss // Implement ACK/NACK mechanism // Sequence numbers // Timeout and retransmission 2. Kiểm tra kích thước packet // MTU thường là 1500 bytes // UDP header: 8 bytes // IP header: 20 bytes // Safe size: 1472 bytes private static final int SAFE_PACKET_SIZE = 1472; 3. Timeout hợp lý socket.setSoTimeout(5000); // 5 giây 4. Buffer size socket.setReceiveBufferSize(65536); // 64KB socket.setSendBufferSize(65536); 5. Close socket try (DatagramSocket socket = new DatagramSocket()) { // Code } Kết luận UDP Socket Programming phù hợp cho các ứng dụng cần tốc độ cao và có thể chấp nhận mất gói tin như streaming, gaming, VoIP. Hiểu rõ sự khác biệt giữa TCP và UDP giúp bạn chọn giao thức phù hợp cho từng tình huống.">
-  <meta property="og:locale" content="en_us">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2025-10-20T10:00:00+07:00">
-    <meta property="article:modified_time" content="2025-10-20T10:00:00+07:00">
-    <meta property="article:tag" content="Java">
-    <meta property="article:tag" content="Udp">
-    <meta property="article:tag" content="Socket">
-    <meta property="article:tag" content="Networking">
-    <meta property="article:tag" content="Datagram">
-
-  <meta itemprop="name" content="UDP Socket Programming trong Java">
-  <meta itemprop="description" content="Giới thiệu về UDP UDP (User Datagram Protocol) là giao thức truyền thông không hướng kết nối, không đảm bảo dữ liệu đến đích. Tuy nhiên, UDP nhanh hơn TCP và phù hợp cho các ứng dụng cần tốc độ cao như streaming, gaming, VoIP.
-So sánh TCP vs UDP Đặc điểm TCP UDP Kết nối Hướng kết nối Không kết nối Độ tin cậy Đảm bảo Không đảm bảo Thứ tự Đúng thứ tự Không đảm bảo Tốc độ Chậm hơn Nhanh hơn Overhead Cao Thấp Use cases HTTP, FTP, Email Streaming, Gaming, DNS Đặc điểm của UDP Connectionless: Không cần thiết lập kết nối Fast: Tốc độ cao, độ trễ thấp No guarantee: Không đảm bảo gói tin đến đích No ordering: Gói tin có thể đến không đúng thứ tự Lightweight: Header nhỏ (8 bytes) Broadcasting: Hỗ trợ broadcast và multicast Cấu trúc UDP Datagram UDP Header (8 bytes):&#43;-------------------&#43;-------------------&#43;| Source Port (2) | Dest Port (2) |&#43;-------------------&#43;-------------------&#43;| Length (2) | Checksum (2) |&#43;-------------------&#43;-------------------&#43;| Data (variable length) |&#43;---------------------------------------&#43; UDP Server cơ bản Server nhận datagram import java.net.*; import java.io.*; public class UDPServer { public static void main(String[] args) { int port = 9876; try (DatagramSocket socket = new DatagramSocket(port)) { System.out.println(&#34;UDP Server đang lắng nghe trên port &#34; &#43; port); byte[] receiveBuffer = new byte[1024]; while (true) { // Tạo datagram packet để nhận dữ liệu DatagramPacket receivePacket = new DatagramPacket( receiveBuffer, receiveBuffer.length ); // Nhận datagram từ client socket.receive(receivePacket); // Lấy thông tin String message = new String( receivePacket.getData(), 0, receivePacket.getLength() ); InetAddress clientAddress = receivePacket.getAddress(); int clientPort = receivePacket.getPort(); System.out.println(&#34;Nhận từ &#34; &#43; clientAddress &#43; &#34;:&#34; &#43; clientPort); System.out.println(&#34;Nội dung: &#34; &#43; message); // Gửi phản hồi String response = &#34;Server nhận được: &#34; &#43; message; byte[] sendData = response.getBytes(); DatagramPacket sendPacket = new DatagramPacket( sendData, sendData.length, clientAddress, clientPort ); socket.send(sendPacket); System.out.println(&#34;Đã gửi phản hồi&#34;); } } catch (IOException e) { e.printStackTrace(); } } } UDP Client cơ bản Client gửi datagram import java.net.*; import java.io.*; public class UDPClient { public static void main(String[] args) { String hostname = &#34;localhost&#34;; int port = 9876; try (DatagramSocket socket = new DatagramSocket()) { InetAddress serverAddress = InetAddress.getByName(hostname); // Chuẩn bị dữ liệu gửi String message = &#34;Hello UDP Server!&#34;; byte[] sendData = message.getBytes(); // Tạo datagram packet DatagramPacket sendPacket = new DatagramPacket( sendData, sendData.length, serverAddress, port ); // Gửi datagram socket.send(sendPacket); System.out.println(&#34;Đã gửi: &#34; &#43; message); // Nhận phản hồi byte[] receiveBuffer = new byte[1024]; DatagramPacket receivePacket = new DatagramPacket( receiveBuffer, receiveBuffer.length ); // Timeout 5 giây socket.setSoTimeout(5000); socket.receive(receivePacket); String response = new String( receivePacket.getData(), 0, receivePacket.getLength() ); System.out.println(&#34;Nhận phản hồi: &#34; &#43; response); } catch (SocketTimeoutException e) { System.err.println(&#34;Timeout: Không nhận được phản hồi&#34;); } catch (IOException e) { e.printStackTrace(); } } } Echo Server/Client Echo Server xử lý nhiều client import java.net.*; import java.io.*; import java.util.concurrent.*; public class UDPEchoServer { private static final int PORT = 9876; private static final int BUFFER_SIZE = 1024; public static void main(String[] args) { ExecutorService executor = Executors.newFixedThreadPool(10); try (DatagramSocket socket = new DatagramSocket(PORT)) { System.out.println(&#34;UDP Echo Server đang chạy trên port &#34; &#43; PORT); while (true) { byte[] buffer = new byte[BUFFER_SIZE]; DatagramPacket packet = new DatagramPacket(buffer, buffer.length); socket.receive(packet); // Xử lý trong thread riêng executor.submit(() -&gt; handlePacket(socket, packet)); } } catch (IOException e) { e.printStackTrace(); } finally { executor.shutdown(); } } private static void handlePacket(DatagramSocket socket, DatagramPacket packet) { try { String message = new String(packet.getData(), 0, packet.getLength()); System.out.println(&#34;Echo: &#34; &#43; message); // Echo back socket.send(new DatagramPacket( packet.getData(), packet.getLength(), packet.getAddress(), packet.getPort() )); } catch (IOException e) { e.printStackTrace(); } } } Chat Application với UDP UDP Chat Client import java.net.*; import java.io.*; import java.util.Scanner; public class UDPChatClient { private DatagramSocket socket; private InetAddress serverAddress; private int serverPort; private String username; public UDPChatClient(String hostname, int port, String username) throws IOException { this.socket = new DatagramSocket(); this.serverAddress = InetAddress.getByName(hostname); this.serverPort = port; this.username = username; System.out.println(&#34;Chat client đã khởi động&#34;); } public void startChat() { // Thread nhận tin nhắn Thread receiveThread = new Thread(() -&gt; { byte[] buffer = new byte[1024]; while (true) { try { DatagramPacket packet = new DatagramPacket(buffer, buffer.length); socket.receive(packet); String message = new String(packet.getData(), 0, packet.getLength()); System.out.println(&#34;\n&#34; &#43; message); System.out.print(username &#43; &#34;: &#34;); } catch (IOException e) { break; } } }); receiveThread.start(); // Thread gửi tin nhắn Scanner scanner = new Scanner(System.in); while (true) { System.out.print(username &#43; &#34;: &#34;); String message = scanner.nextLine(); if (&#34;quit&#34;.equalsIgnoreCase(message)) { break; } sendMessage(username &#43; &#34;: &#34; &#43; message); } socket.close(); } private void sendMessage(String message) { try { byte[] data = message.getBytes(); DatagramPacket packet = new DatagramPacket( data, data.length, serverAddress, serverPort ); socket.send(packet); } catch (IOException e) { e.printStackTrace(); } } public static void main(String[] args) { try { UDPChatClient client = new UDPChatClient(&#34;localhost&#34;, 9876, &#34;User1&#34;); client.startChat(); } catch (IOException e) { e.printStackTrace(); } } } UDP Chat Server (broadcast) import java.net.*; import java.io.*; import java.util.*; import java.util.concurrent.*; public class UDPChatServer { private static final int PORT = 9876; private static Set&lt;ClientInfo&gt; clients = ConcurrentHashMap.newKeySet(); static class ClientInfo { InetAddress address; int port; ClientInfo(InetAddress address, int port) { this.address = address; this.port = port; } @Override public boolean equals(Object o) { if (this == o) return true; if (o == null || getClass() != o.getClass()) return false; ClientInfo that = (ClientInfo) o; return port == that.port &amp;&amp; address.equals(that.address); } @Override public int hashCode() { return Objects.hash(address, port); } } public static void main(String[] args) { try (DatagramSocket socket = new DatagramSocket(PORT)) { System.out.println(&#34;UDP Chat Server đang chạy trên port &#34; &#43; PORT); byte[] buffer = new byte[1024]; while (true) { DatagramPacket packet = new DatagramPacket(buffer, buffer.length); socket.receive(packet); ClientInfo client = new ClientInfo( packet.getAddress(), packet.getPort() ); // Thêm client mới clients.add(client); String message = new String(packet.getData(), 0, packet.getLength()); System.out.println(&#34;Nhận: &#34; &#43; message); // Broadcast đến tất cả client broadcast(socket, message, client); } } catch (IOException e) { e.printStackTrace(); } } private static void broadcast(DatagramSocket socket, String message, ClientInfo sender) { byte[] data = message.getBytes(); for (ClientInfo client : clients) { // Không gửi lại cho người gửi if (client.equals(sender)) { continue; } try { DatagramPacket packet = new DatagramPacket( data, data.length, client.address, client.port ); socket.send(packet); } catch (IOException e) { System.err.println(&#34;Không gửi được đến &#34; &#43; client.address); } } } } File Transfer qua UDP Reliable UDP File Transfer import java.net.*; import java.io.*; public class ReliableUDPFileSender { private static final int PACKET_SIZE = 1024; private static final int TIMEOUT = 1000; // 1 giây private static final int MAX_RETRIES = 3; public static void sendFile(String filename, String hostname, int port) { try { DatagramSocket socket = new DatagramSocket(); socket.setSoTimeout(TIMEOUT); InetAddress address = InetAddress.getByName(hostname); File file = new File(filename); FileInputStream fis = new FileInputStream(file); System.out.println(&#34;Đang gửi file: &#34; &#43; filename); System.out.println(&#34;Kích thước: &#34; &#43; file.length() &#43; &#34; bytes&#34;); byte[] buffer = new byte[PACKET_SIZE]; int sequenceNumber = 0; int bytesRead; while ((bytesRead = fis.read(buffer)) != -1) { boolean acked = false; int retries = 0; while (!acked &amp;&amp; retries &lt; MAX_RETRIES) { // Tạo packet với sequence number ByteArrayOutputStream baos = new ByteArrayOutputStream(); DataOutputStream dos = new DataOutputStream(baos); dos.writeInt(sequenceNumber); dos.write(buffer, 0, bytesRead); byte[] data = baos.toByteArray(); DatagramPacket sendPacket = new DatagramPacket( data, data.length, address, port ); socket.send(sendPacket); System.out.println(&#34;Gửi packet #&#34; &#43; sequenceNumber); // Chờ ACK try { byte[] ackBuffer = new byte[4]; DatagramPacket ackPacket = new DatagramPacket( ackBuffer, ackBuffer.length ); socket.receive(ackPacket); ByteArrayInputStream bais = new ByteArrayInputStream(ackBuffer); DataInputStream dis = new DataInputStream(bais); int ackNumber = dis.readInt(); if (ackNumber == sequenceNumber) { System.out.println(&#34;Nhận ACK #&#34; &#43; ackNumber); acked = true; } } catch (SocketTimeoutException e) { retries&#43;&#43;; System.out.println(&#34;Timeout, gửi lại lần &#34; &#43; retries); } } if (!acked) { System.err.println(&#34;Gửi packet #&#34; &#43; sequenceNumber &#43; &#34; thất bại&#34;); break; } sequenceNumber&#43;&#43;; } // Gửi packet kết thúc ByteArrayOutputStream baos = new ByteArrayOutputStream(); DataOutputStream dos = new DataOutputStream(baos); dos.writeInt(-1); // Sequence number -1 = end byte[] endData = baos.toByteArray(); DatagramPacket endPacket = new DatagramPacket( endData, endData.length, address, port ); socket.send(endPacket); fis.close(); socket.close(); System.out.println(&#34;Gửi file hoàn tất!&#34;); } catch (IOException e) { e.printStackTrace(); } } public static void main(String[] args) { sendFile(&#34;test.txt&#34;, &#34;localhost&#34;, 9876); } } Broadcast và Multicast Broadcast message import java.net.*; import java.io.*; public class UDPBroadcaster { public static void main(String[] args) { int port = 9876; try (DatagramSocket socket = new DatagramSocket()) { socket.setBroadcast(true); String message = &#34;Broadcast message!&#34;; byte[] data = message.getBytes(); // Broadcast address InetAddress broadcastAddress = InetAddress.getByName(&#34;255.255.255.255&#34;); DatagramPacket packet = new DatagramPacket( data, data.length, broadcastAddress, port ); socket.send(packet); System.out.println(&#34;Đã broadcast: &#34; &#43; message); } catch (IOException e) { e.printStackTrace(); } } } Multicast group import java.net.*; import java.io.*; public class MulticastReceiver { public static void main(String[] args) { String multicastAddress = &#34;230.0.0.1&#34;; int port = 9876; try { InetAddress group = InetAddress.getByName(multicastAddress); MulticastSocket socket = new MulticastSocket(port); // Join multicast group socket.joinGroup(group); System.out.println(&#34;Đã join group: &#34; &#43; multicastAddress); byte[] buffer = new byte[1024]; while (true) { DatagramPacket packet = new DatagramPacket(buffer, buffer.length); socket.receive(packet); String message = new String(packet.getData(), 0, packet.getLength()); System.out.println(&#34;Nhận multicast: &#34; &#43; message); } } catch (IOException e) { e.printStackTrace(); } } } Best Practices 1. Xử lý packet loss // Implement ACK/NACK mechanism // Sequence numbers // Timeout and retransmission 2. Kiểm tra kích thước packet // MTU thường là 1500 bytes // UDP header: 8 bytes // IP header: 20 bytes // Safe size: 1472 bytes private static final int SAFE_PACKET_SIZE = 1472; 3. Timeout hợp lý socket.setSoTimeout(5000); // 5 giây 4. Buffer size socket.setReceiveBufferSize(65536); // 64KB socket.setSendBufferSize(65536); 5. Close socket try (DatagramSocket socket = new DatagramSocket()) { // Code } Kết luận UDP Socket Programming phù hợp cho các ứng dụng cần tốc độ cao và có thể chấp nhận mất gói tin như streaming, gaming, VoIP. Hiểu rõ sự khác biệt giữa TCP và UDP giúp bạn chọn giao thức phù hợp cho từng tình huống.">
-  <meta itemprop="datePublished" content="2025-10-20T10:00:00+07:00">
-  <meta itemprop="dateModified" content="2025-10-20T10:00:00+07:00">
-  <meta itemprop="wordCount" content="1634">
-  <meta itemprop="keywords" content="Java,Udp,Socket,Networking,Datagram">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="UDP Socket Programming trong Java">
-  <meta name="twitter:description" content="Giới thiệu về UDP UDP (User Datagram Protocol) là giao thức truyền thông không hướng kết nối, không đảm bảo dữ liệu đến đích. Tuy nhiên, UDP nhanh hơn TCP và phù hợp cho các ứng dụng cần tốc độ cao như streaming, gaming, VoIP.
-So sánh TCP vs UDP Đặc điểm TCP UDP Kết nối Hướng kết nối Không kết nối Độ tin cậy Đảm bảo Không đảm bảo Thứ tự Đúng thứ tự Không đảm bảo Tốc độ Chậm hơn Nhanh hơn Overhead Cao Thấp Use cases HTTP, FTP, Email Streaming, Gaming, DNS Đặc điểm của UDP Connectionless: Không cần thiết lập kết nối Fast: Tốc độ cao, độ trễ thấp No guarantee: Không đảm bảo gói tin đến đích No ordering: Gói tin có thể đến không đúng thứ tự Lightweight: Header nhỏ (8 bytes) Broadcasting: Hỗ trợ broadcast và multicast Cấu trúc UDP Datagram UDP Header (8 bytes):&#43;-------------------&#43;-------------------&#43;| Source Port (2) | Dest Port (2) |&#43;-------------------&#43;-------------------&#43;| Length (2) | Checksum (2) |&#43;-------------------&#43;-------------------&#43;| Data (variable length) |&#43;---------------------------------------&#43; UDP Server cơ bản Server nhận datagram import java.net.*; import java.io.*; public class UDPServer { public static void main(String[] args) { int port = 9876; try (DatagramSocket socket = new DatagramSocket(port)) { System.out.println(&#34;UDP Server đang lắng nghe trên port &#34; &#43; port); byte[] receiveBuffer = new byte[1024]; while (true) { // Tạo datagram packet để nhận dữ liệu DatagramPacket receivePacket = new DatagramPacket( receiveBuffer, receiveBuffer.length ); // Nhận datagram từ client socket.receive(receivePacket); // Lấy thông tin String message = new String( receivePacket.getData(), 0, receivePacket.getLength() ); InetAddress clientAddress = receivePacket.getAddress(); int clientPort = receivePacket.getPort(); System.out.println(&#34;Nhận từ &#34; &#43; clientAddress &#43; &#34;:&#34; &#43; clientPort); System.out.println(&#34;Nội dung: &#34; &#43; message); // Gửi phản hồi String response = &#34;Server nhận được: &#34; &#43; message; byte[] sendData = response.getBytes(); DatagramPacket sendPacket = new DatagramPacket( sendData, sendData.length, clientAddress, clientPort ); socket.send(sendPacket); System.out.println(&#34;Đã gửi phản hồi&#34;); } } catch (IOException e) { e.printStackTrace(); } } } UDP Client cơ bản Client gửi datagram import java.net.*; import java.io.*; public class UDPClient { public static void main(String[] args) { String hostname = &#34;localhost&#34;; int port = 9876; try (DatagramSocket socket = new DatagramSocket()) { InetAddress serverAddress = InetAddress.getByName(hostname); // Chuẩn bị dữ liệu gửi String message = &#34;Hello UDP Server!&#34;; byte[] sendData = message.getBytes(); // Tạo datagram packet DatagramPacket sendPacket = new DatagramPacket( sendData, sendData.length, serverAddress, port ); // Gửi datagram socket.send(sendPacket); System.out.println(&#34;Đã gửi: &#34; &#43; message); // Nhận phản hồi byte[] receiveBuffer = new byte[1024]; DatagramPacket receivePacket = new DatagramPacket( receiveBuffer, receiveBuffer.length ); // Timeout 5 giây socket.setSoTimeout(5000); socket.receive(receivePacket); String response = new String( receivePacket.getData(), 0, receivePacket.getLength() ); System.out.println(&#34;Nhận phản hồi: &#34; &#43; response); } catch (SocketTimeoutException e) { System.err.println(&#34;Timeout: Không nhận được phản hồi&#34;); } catch (IOException e) { e.printStackTrace(); } } } Echo Server/Client Echo Server xử lý nhiều client import java.net.*; import java.io.*; import java.util.concurrent.*; public class UDPEchoServer { private static final int PORT = 9876; private static final int BUFFER_SIZE = 1024; public static void main(String[] args) { ExecutorService executor = Executors.newFixedThreadPool(10); try (DatagramSocket socket = new DatagramSocket(PORT)) { System.out.println(&#34;UDP Echo Server đang chạy trên port &#34; &#43; PORT); while (true) { byte[] buffer = new byte[BUFFER_SIZE]; DatagramPacket packet = new DatagramPacket(buffer, buffer.length); socket.receive(packet); // Xử lý trong thread riêng executor.submit(() -&gt; handlePacket(socket, packet)); } } catch (IOException e) { e.printStackTrace(); } finally { executor.shutdown(); } } private static void handlePacket(DatagramSocket socket, DatagramPacket packet) { try { String message = new String(packet.getData(), 0, packet.getLength()); System.out.println(&#34;Echo: &#34; &#43; message); // Echo back socket.send(new DatagramPacket( packet.getData(), packet.getLength(), packet.getAddress(), packet.getPort() )); } catch (IOException e) { e.printStackTrace(); } } } Chat Application với UDP UDP Chat Client import java.net.*; import java.io.*; import java.util.Scanner; public class UDPChatClient { private DatagramSocket socket; private InetAddress serverAddress; private int serverPort; private String username; public UDPChatClient(String hostname, int port, String username) throws IOException { this.socket = new DatagramSocket(); this.serverAddress = InetAddress.getByName(hostname); this.serverPort = port; this.username = username; System.out.println(&#34;Chat client đã khởi động&#34;); } public void startChat() { // Thread nhận tin nhắn Thread receiveThread = new Thread(() -&gt; { byte[] buffer = new byte[1024]; while (true) { try { DatagramPacket packet = new DatagramPacket(buffer, buffer.length); socket.receive(packet); String message = new String(packet.getData(), 0, packet.getLength()); System.out.println(&#34;\n&#34; &#43; message); System.out.print(username &#43; &#34;: &#34;); } catch (IOException e) { break; } } }); receiveThread.start(); // Thread gửi tin nhắn Scanner scanner = new Scanner(System.in); while (true) { System.out.print(username &#43; &#34;: &#34;); String message = scanner.nextLine(); if (&#34;quit&#34;.equalsIgnoreCase(message)) { break; } sendMessage(username &#43; &#34;: &#34; &#43; message); } socket.close(); } private void sendMessage(String message) { try { byte[] data = message.getBytes(); DatagramPacket packet = new DatagramPacket( data, data.length, serverAddress, serverPort ); socket.send(packet); } catch (IOException e) { e.printStackTrace(); } } public static void main(String[] args) { try { UDPChatClient client = new UDPChatClient(&#34;localhost&#34;, 9876, &#34;User1&#34;); client.startChat(); } catch (IOException e) { e.printStackTrace(); } } } UDP Chat Server (broadcast) import java.net.*; import java.io.*; import java.util.*; import java.util.concurrent.*; public class UDPChatServer { private static final int PORT = 9876; private static Set&lt;ClientInfo&gt; clients = ConcurrentHashMap.newKeySet(); static class ClientInfo { InetAddress address; int port; ClientInfo(InetAddress address, int port) { this.address = address; this.port = port; } @Override public boolean equals(Object o) { if (this == o) return true; if (o == null || getClass() != o.getClass()) return false; ClientInfo that = (ClientInfo) o; return port == that.port &amp;&amp; address.equals(that.address); } @Override public int hashCode() { return Objects.hash(address, port); } } public static void main(String[] args) { try (DatagramSocket socket = new DatagramSocket(PORT)) { System.out.println(&#34;UDP Chat Server đang chạy trên port &#34; &#43; PORT); byte[] buffer = new byte[1024]; while (true) { DatagramPacket packet = new DatagramPacket(buffer, buffer.length); socket.receive(packet); ClientInfo client = new ClientInfo( packet.getAddress(), packet.getPort() ); // Thêm client mới clients.add(client); String message = new String(packet.getData(), 0, packet.getLength()); System.out.println(&#34;Nhận: &#34; &#43; message); // Broadcast đến tất cả client broadcast(socket, message, client); } } catch (IOException e) { e.printStackTrace(); } } private static void broadcast(DatagramSocket socket, String message, ClientInfo sender) { byte[] data = message.getBytes(); for (ClientInfo client : clients) { // Không gửi lại cho người gửi if (client.equals(sender)) { continue; } try { DatagramPacket packet = new DatagramPacket( data, data.length, client.address, client.port ); socket.send(packet); } catch (IOException e) { System.err.println(&#34;Không gửi được đến &#34; &#43; client.address); } } } } File Transfer qua UDP Reliable UDP File Transfer import java.net.*; import java.io.*; public class ReliableUDPFileSender { private static final int PACKET_SIZE = 1024; private static final int TIMEOUT = 1000; // 1 giây private static final int MAX_RETRIES = 3; public static void sendFile(String filename, String hostname, int port) { try { DatagramSocket socket = new DatagramSocket(); socket.setSoTimeout(TIMEOUT); InetAddress address = InetAddress.getByName(hostname); File file = new File(filename); FileInputStream fis = new FileInputStream(file); System.out.println(&#34;Đang gửi file: &#34; &#43; filename); System.out.println(&#34;Kích thước: &#34; &#43; file.length() &#43; &#34; bytes&#34;); byte[] buffer = new byte[PACKET_SIZE]; int sequenceNumber = 0; int bytesRead; while ((bytesRead = fis.read(buffer)) != -1) { boolean acked = false; int retries = 0; while (!acked &amp;&amp; retries &lt; MAX_RETRIES) { // Tạo packet với sequence number ByteArrayOutputStream baos = new ByteArrayOutputStream(); DataOutputStream dos = new DataOutputStream(baos); dos.writeInt(sequenceNumber); dos.write(buffer, 0, bytesRead); byte[] data = baos.toByteArray(); DatagramPacket sendPacket = new DatagramPacket( data, data.length, address, port ); socket.send(sendPacket); System.out.println(&#34;Gửi packet #&#34; &#43; sequenceNumber); // Chờ ACK try { byte[] ackBuffer = new byte[4]; DatagramPacket ackPacket = new DatagramPacket( ackBuffer, ackBuffer.length ); socket.receive(ackPacket); ByteArrayInputStream bais = new ByteArrayInputStream(ackBuffer); DataInputStream dis = new DataInputStream(bais); int ackNumber = dis.readInt(); if (ackNumber == sequenceNumber) { System.out.println(&#34;Nhận ACK #&#34; &#43; ackNumber); acked = true; } } catch (SocketTimeoutException e) { retries&#43;&#43;; System.out.println(&#34;Timeout, gửi lại lần &#34; &#43; retries); } } if (!acked) { System.err.println(&#34;Gửi packet #&#34; &#43; sequenceNumber &#43; &#34; thất bại&#34;); break; } sequenceNumber&#43;&#43;; } // Gửi packet kết thúc ByteArrayOutputStream baos = new ByteArrayOutputStream(); DataOutputStream dos = new DataOutputStream(baos); dos.writeInt(-1); // Sequence number -1 = end byte[] endData = baos.toByteArray(); DatagramPacket endPacket = new DatagramPacket( endData, endData.length, address, port ); socket.send(endPacket); fis.close(); socket.close(); System.out.println(&#34;Gửi file hoàn tất!&#34;); } catch (IOException e) { e.printStackTrace(); } } public static void main(String[] args) { sendFile(&#34;test.txt&#34;, &#34;localhost&#34;, 9876); } } Broadcast và Multicast Broadcast message import java.net.*; import java.io.*; public class UDPBroadcaster { public static void main(String[] args) { int port = 9876; try (DatagramSocket socket = new DatagramSocket()) { socket.setBroadcast(true); String message = &#34;Broadcast message!&#34;; byte[] data = message.getBytes(); // Broadcast address InetAddress broadcastAddress = InetAddress.getByName(&#34;255.255.255.255&#34;); DatagramPacket packet = new DatagramPacket( data, data.length, broadcastAddress, port ); socket.send(packet); System.out.println(&#34;Đã broadcast: &#34; &#43; message); } catch (IOException e) { e.printStackTrace(); } } } Multicast group import java.net.*; import java.io.*; public class MulticastReceiver { public static void main(String[] args) { String multicastAddress = &#34;230.0.0.1&#34;; int port = 9876; try { InetAddress group = InetAddress.getByName(multicastAddress); MulticastSocket socket = new MulticastSocket(port); // Join multicast group socket.joinGroup(group); System.out.println(&#34;Đã join group: &#34; &#43; multicastAddress); byte[] buffer = new byte[1024]; while (true) { DatagramPacket packet = new DatagramPacket(buffer, buffer.length); socket.receive(packet); String message = new String(packet.getData(), 0, packet.getLength()); System.out.println(&#34;Nhận multicast: &#34; &#43; message); } } catch (IOException e) { e.printStackTrace(); } } } Best Practices 1. Xử lý packet loss // Implement ACK/NACK mechanism // Sequence numbers // Timeout and retransmission 2. Kiểm tra kích thước packet // MTU thường là 1500 bytes // UDP header: 8 bytes // IP header: 20 bytes // Safe size: 1472 bytes private static final int SAFE_PACKET_SIZE = 1472; 3. Timeout hợp lý socket.setSoTimeout(5000); // 5 giây 4. Buffer size socket.setReceiveBufferSize(65536); // 64KB socket.setSendBufferSize(65536); 5. Close socket try (DatagramSocket socket = new DatagramSocket()) { // Code } Kết luận UDP Socket Programming phù hợp cho các ứng dụng cần tốc độ cao và có thể chấp nhận mất gói tin như streaming, gaming, VoIP. Hiểu rõ sự khác biệt giữa TCP và UDP giúp bạn chọn giao thức phù hợp cho từng tình huống.">
-
-      
-    
-	
-  </head><body class="ma0 avenir bg-near-white production">
-
-    
-   
-  
-
-  <header>
-    <div class="bg-black">
-      <nav class="pv3 ph3 ph4-ns" role="navigation">
-  <div class="flex-l center items-center justify-between">
-    <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
-      
-        Thành Đạt blog
-      
-    </a>
-    <div class="flex-l items-center">
-      
-
-      
-        <ul class="pl0 mr3">
-          
-          <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="/" title="Home page">
-              Home
-            </a>
-          </li>
-          
-          <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="/posts/" title="Blog page">
-              Blog
-            </a>
-          </li>
-          
-          <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="/about/" title="Giới thiệu page">
-              Giới thiệu
-            </a>
-          </li>
-          
-        </ul>
-      
-
-      
-      <form action="/search/" method="get" class="dn db-ns ml2 mr2">
-        <label for="nav-search" class="clip">Search</label>
-        <input id="nav-search" name="q" type="search"
-               class="input-reset ba b--white-40 bg-transparent white-90 ph2 pv1 br2 w5"
-               placeholder="Tìm kiếm..." autocomplete="off" />
-      </form>
-
-      <div class="ananke-socials"></div>
-
-      
-        <a class="ml3 f6 white-80 no-underline" href="https://github.com/hphuc2302/your-repo" target="_blank" rel="noopener">GitHub</a>
-      
-    </div>
-  </div>
-</nav>
-
-    </div>
-  </header>
-
-
 
     <main class="pb7" role="main">
       
-  
-  
-  <article class="flex-l mw8 center ph3 flex-wrap justify-between">
-    <header class="mt4 w-100">
-      <aside class="instapaper_ignoref b helvetica tracked ttu">
-          
-        Posts
-      </aside><div id="sharing" class="mt3 ananke-socials"></div>
-<h1 class="f1 athelas mt3 mb1">UDP Socket Programming trong Java</h1>
-      
-      
-      
-      <time class="f6 mv4 dib tracked" datetime="2025-10-20T10:00:00+07:00">October 20, 2025</time>
-      
-
-      
-      
-    </header>
-    <div class="nested-copy-line-height lh-copy serif f4 nested-links mid-gray pr4-l w-two-thirds-l"><h2 id="giới-thiệu-về-udp">Giới thiệu về UDP</h2>
+<article class="flex-l mw8 center ph3 flex-wrap justify-between">
+  <header class="mt4 w-100">
+    <aside class="instapaper_ignoref b helvetica tracked ttu">
+      Thành Đạt blog
+    </aside>
+    <div id="sharing" class="mt3 ananke-socials"></div>
+    <h1 class="f1 athelas mt3 mb1">UDP Socket Programming trong Java</h1>
+  </header>
+  <div class="nested-copy-line-height lh-copy serif f4 nested-links mid-gray pr4-l w-two-thirds-l">
+    <h2 id="giới-thiệu-về-udp">Giới thiệu về UDP</h2>
 <p>UDP (User Datagram Protocol) là giao thức truyền thông không hướng kết nối, không đảm bảo dữ liệu đến đích. Tuy nhiên, UDP nhanh hơn TCP và phù hợp cho các ứng dụng cần tốc độ cao như streaming, gaming, VoIP.</p>
 <h2 id="so-sánh-tcp-vs-udp">So sánh TCP vs UDP</h2>
 <table>
@@ -1343,81 +658,23 @@ So sánh TCP vs UDP Đặc điểm TCP UDP Kết nối Hướng kết nối Khô
 <li><a href="https://tools.ietf.org/html/rfc768">UDP Protocol RFC 768</a></li>
 <li><a href="https://tools.ietf.org/html/rfc1112">Multicast RFC 1112</a></li>
 </ul>
-<ul class="pa0">
-  
-   <li class="list di">
-     <a href="/tags/java/" class="tag-badge">Java</a>
-   </li>
-  
-   <li class="list di">
-     <a href="/tags/udp/" class="tag-badge">Udp</a>
-   </li>
-  
-   <li class="list di">
-     <a href="/tags/socket/" class="tag-badge">Socket</a>
-   </li>
-  
-   <li class="list di">
-     <a href="/tags/networking/" class="tag-badge">Networking</a>
-   </li>
-  
-   <li class="list di">
-     <a href="/tags/datagram/" class="tag-badge">Datagram</a>
-   </li>
-  
-</ul>
-<div class="mt6 instapaper_ignoref">
-      
-      
-      </div>
-    </div>
 
-    <aside class="w-30-l mt6-l">
-
-
-
-
-  <div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links">
-    <p class="f5 b mb3">Related</p>
-    <ul class="pa0 list">
-	   
-	     <li  class="mb2">
-          <a href="/posts/tcp-socket-java/">TCP Socket Programming trong Java</a>
-        </li>
-	    
-	     <li  class="mb2">
-          <a href="/posts/http-request-java/">HTTP Request trong Java</a>
-        </li>
-	    
-	     <li  class="mb2">
-          <a href="/posts/json-programming/">JSON trong lập trình mạng</a>
-        </li>
-	    
-	     <li  class="mb2">
-          <a href="/posts/java-vs-javascript/">So sánh Java và JavaScript</a>
-        </li>
-	    
-	     <li  class="mb2">
-          <a href="/posts/rest-api-spring-boot/">REST API với Spring Boot</a>
-        </li>
-	    
-    </ul>
-</div>
-
-</aside>
-
-  </article>
+  </div>
+  <aside class="w-30-l mt6-l"></aside>
+</article>
 
     </main>
-    <footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
-  <div class="flex justify-between">
-  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="http://example.org/" >
-    &copy;  Thành Đạt blog 2025 
-  </a>
-    <div><div class="ananke-socials"></div>
-</div>
-  </div>
-</footer>
 
+    
+    <footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
+      <div class="flex justify-between">
+        <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="http://example.org/">
+          &copy; Thành Đạt blog 2025
+        </a>
+      </div>
+    </footer>
+    
+
+    <script src="/js/dark-mode.js"></script>
   </body>
 </html>

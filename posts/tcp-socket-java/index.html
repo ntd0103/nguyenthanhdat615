@@ -1,544 +1,64 @@
 <!DOCTYPE html>
-<html lang="en-us">
+<html lang="vi">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     
-    <title>TCP Socket Programming trong Java | Thành Đạt blog</title>
+    <title>Thành Đạt blog</title>
     <meta name="viewport" content="width=device-width,minimum-scale=1">
-    <meta name="description" content="Giới thiệu về TCP Socket
-TCP (Transmission Control Protocol) là giao thức truyền thông hướng kết nối, đảm bảo dữ liệu được truyền đầy đủ và theo đúng thứ tự. Java cung cấp các class Socket và ServerSocket để lập trình TCP socket.
-Đặc điểm của TCP
-
-Connection-oriented: Thiết lập kết nối trước khi truyền dữ liệu
-Reliable: Đảm bảo dữ liệu đến đích đầy đủ
-Ordered: Dữ liệu đến theo đúng thứ tự gửi
-Error checking: Kiểm tra lỗi và tự động gửi lại
-Flow control: Điều khiển tốc độ truyền
-
-Kiến trúc Client-Server
-Client                    Server
-  |                         |
-  |---- Connect --------&gt;   | (Listening on port)
-  |&lt;--- Accept ----------   |
-  |                         |
-  |---- Send Data ------&gt;   |
-  |&lt;--- Send Data -------   |
-  |                         |
-  |---- Close ----------&gt;   |
-  |&lt;--- Close -----------   |
-Tạo TCP Server đơn giản
-Server lắng nghe trên port 8080
-import java.io.*;
-import java.net.*;
-
-public class SimpleTCPServer {
-    public static void main(String[] args) {
-        int port = 8080;
-        
-        try (ServerSocket serverSocket = new ServerSocket(port)) {
-            System.out.println(&#34;Server đang lắng nghe trên port &#34; &#43; port);
-            
-            // Chấp nhận kết nối từ client
-            Socket clientSocket = serverSocket.accept();
-            System.out.println(&#34;Client đã kết nối: &#34; &#43; clientSocket.getInetAddress());
-            
-            // Tạo input/output stream
-            BufferedReader in = new BufferedReader(
-                new InputStreamReader(clientSocket.getInputStream())
-            );
-            PrintWriter out = new PrintWriter(
-                clientSocket.getOutputStream(), true
-            );
-            
-            // Đọc dữ liệu từ client
-            String message = in.readLine();
-            System.out.println(&#34;Nhận từ client: &#34; &#43; message);
-            
-            // Gửi phản hồi
-            out.println(&#34;Server nhận được: &#34; &#43; message);
-            
-            // Đóng kết nối
-            clientSocket.close();
-            
-        } catch (IOException e) {
-            System.err.println(&#34;Lỗi server: &#34; &#43; e.getMessage());
-            e.printStackTrace();
-        }
-    }
-}
-Tạo TCP Client
-Client kết nối đến server
-import java.io.*;
-import java.net.*;
-
-public class SimpleTCPClient {
-    public static void main(String[] args) {
-        String hostname = &#34;localhost&#34;;
-        int port = 8080;
-        
-        try (Socket socket = new Socket(hostname, port)) {
-            System.out.println(&#34;Đã kết nối đến server&#34;);
-            
-            // Tạo input/output stream
-            PrintWriter out = new PrintWriter(
-                socket.getOutputStream(), true
-            );
-            BufferedReader in = new BufferedReader(
-                new InputStreamReader(socket.getInputStream())
-            );
-            
-            // Gửi dữ liệu đến server
-            String message = &#34;Xin chào server!&#34;;
-            out.println(message);
-            System.out.println(&#34;Đã gửi: &#34; &#43; message);
-            
-            // Nhận phản hồi từ server
-            String response = in.readLine();
-            System.out.println(&#34;Nhận từ server: &#34; &#43; response);
-            
-        } catch (UnknownHostException e) {
-            System.err.println(&#34;Không tìm thấy host: &#34; &#43; hostname);
-        } catch (IOException e) {
-            System.err.println(&#34;Lỗi I/O: &#34; &#43; e.getMessage());
-        }
-    }
-}
-Server xử lý nhiều client (Multi-threaded)
-Server với thread pool
-import java.io.*;
-import java.net.*;
-import java.util.concurrent.*;
-
-public class MultiThreadedServer {
-    private static final int PORT = 8080;
-    private static final int MAX_CLIENTS = 10;
-    
-    public static void main(String[] args) {
-        ExecutorService executor = Executors.newFixedThreadPool(MAX_CLIENTS);
-        
-        try (ServerSocket serverSocket = new ServerSocket(PORT)) {
-            System.out.println(&#34;Server đang chạy trên port &#34; &#43; PORT);
-            
-            while (true) {
-                Socket clientSocket = serverSocket.accept();
-                System.out.println(&#34;Client mới: &#34; &#43; clientSocket.getInetAddress());
-                
-                // Xử lý client trong thread riêng
-                executor.submit(new ClientHandler(clientSocket));
-            }
-            
-        } catch (IOException e) {
-            System.err.println(&#34;Lỗi server: &#34; &#43; e.getMessage());
-        } finally {
-            executor.shutdown();
-        }
-    }
-}
-
-class ClientHandler implements Runnable {
-    private Socket socket;
-    
-    public ClientHandler(Socket socket) {
-        this.socket = socket;
-    }
-    
-    @Override
-    public void run() {
-        try (
-            BufferedReader in = new BufferedReader(
-                new InputStreamReader(socket.getInputStream())
-            );
-            PrintWriter out = new PrintWriter(
-                socket.getOutputStream(), true
-            )
-        ) {
-            String message;
-            while ((message = in.readLine()) != null) {
-                System.out.println(&#34;Nhận: &#34; &#43; message);
-                
-                // Echo back
-                out.println(&#34;Echo: &#34; &#43; message);
-                
-                // Thoát nếu nhận &#34;bye&#34;
-                if (&#34;bye&#34;.equalsIgnoreCase(message.trim())) {
-                    break;
-                }
-            }
-            
-        } catch (IOException e) {
-            System.err.println(&#34;Lỗi xử lý client: &#34; &#43; e.getMessage());
-        } finally {
-            try {
-                socket.close();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
-    }
-}
-Chat Client với GUI đơn giản
-import java.io.*;
-import java.net.*;
-import java.util.Scanner;
-
-public class ChatClient {
-    private Socket socket;
-    private BufferedReader in;
-    private PrintWriter out;
-    
-    public ChatClient(String hostname, int port) throws IOException {
-        socket = new Socket(hostname, port);
-        in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-        out = new PrintWriter(socket.getOutputStream(), true);
-        
-        System.out.println(&#34;Kết nối thành công đến &#34; &#43; hostname &#43; &#34;:&#34; &#43; port);
-    }
-    
-    public void startChat() {
-        // Thread đọc tin nhắn từ server
-        Thread readerThread = new Thread(() -&gt; {
-            try {
-                String message;
-                while ((message = in.readLine()) != null) {
-                    System.out.println(&#34;Server: &#34; &#43; message);
-                }
-            } catch (IOException e) {
-                System.err.println(&#34;Mất kết nối server&#34;);
-            }
-        });
-        readerThread.start();
-        
-        // Thread gửi tin nhắn đến server
-        Scanner scanner = new Scanner(System.in);
-        while (true) {
-            System.out.print(&#34;Bạn: &#34;);
-            String message = scanner.nextLine();
-            out.println(message);
-            
-            if (&#34;quit&#34;.equalsIgnoreCase(message)) {
-                break;
-            }
-        }
-        
-        close();
-    }
-    
-    public void close() {
-        try {
-            socket.close();
-            System.out.println(&#34;Đã đóng kết nối&#34;);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-    
-    public static void main(String[] args) {
-        try {
-            ChatClient client = new ChatClient(&#34;localhost&#34;, 8080);
-            client.startChat();
-        } catch (IOException e) {
-            System.err.println(&#34;Không thể kết nối: &#34; &#43; e.getMessage());
-        }
-    }
-}
-Xử lý Exception và Timeout
-Thiết lập timeout cho socket
-import java.io.*;
-import java.net.*;
-
-public class SocketWithTimeout {
-    public static void main(String[] args) {
-        try {
-            Socket socket = new Socket();
-            
-            // Timeout 5 giây cho việc kết nối
-            socket.connect(new InetSocketAddress(&#34;localhost&#34;, 8080), 5000);
-            
-            // Timeout 3 giây cho việc đọc dữ liệu
-            socket.setSoTimeout(3000);
-            
-            BufferedReader in = new BufferedReader(
-                new InputStreamReader(socket.getInputStream())
-            );
-            
-            try {
-                String data = in.readLine();
-                System.out.println(&#34;Nhận: &#34; &#43; data);
-            } catch (SocketTimeoutException e) {
-                System.err.println(&#34;Timeout khi đọc dữ liệu&#34;);
-            }
-            
-            socket.close();
-            
-        } catch (SocketTimeoutException e) {
-            System.err.println(&#34;Timeout khi kết nối&#34;);
-        } catch (IOException e) {
-            System.err.println(&#34;Lỗi I/O: &#34; &#43; e.getMessage());
-        }
-    }
-}
-File Transfer qua TCP Socket
-Server nhận file
-import java.io.*;
-import java.net.*;
-
-public class FileServer {
-    public static void main(String[] args) {
-        int port = 8080;
-        
-        try (ServerSocket serverSocket = new ServerSocket(port)) {
-            System.out.println(&#34;File server đang chạy...&#34;);
-            
-            Socket socket = serverSocket.accept();
-            System.out.println(&#34;Client đã kết nối&#34;);
-            
-            // Nhận tên file
-            DataInputStream dis = new DataInputStream(socket.getInputStream());
-            String fileName = dis.readUTF();
-            long fileSize = dis.readLong();
-            
-            System.out.println(&#34;Nhận file: &#34; &#43; fileName &#43; &#34; (&#34; &#43; fileSize &#43; &#34; bytes)&#34;);
-            
-            // Nhận nội dung file
-            FileOutputStream fos = new FileOutputStream(&#34;received_&#34; &#43; fileName);
-            byte[] buffer = new byte[4096];
-            int bytesRead;
-            long totalRead = 0;
-            
-            while (totalRead &lt; fileSize &amp;&amp; (bytesRead = dis.read(buffer)) != -1) {
-                fos.write(buffer, 0, bytesRead);
-                totalRead &#43;= bytesRead;
-                System.out.printf(&#34;Đã nhận: %.2f%%\n&#34;, (totalRead * 100.0 / fileSize));
-            }
-            
-            fos.close();
-            socket.close();
-            
-            System.out.println(&#34;Nhận file hoàn tất!&#34;);
-            
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-}
-Client gửi file
-import java.io.*;
-import java.net.*;
-
-public class FileClient {
-    public static void main(String[] args) {
-        String hostname = &#34;localhost&#34;;
-        int port = 8080;
-        String filePath = &#34;test.txt&#34;;
-        
-        try {
-            Socket socket = new Socket(hostname, port);
-            File file = new File(filePath);
-            
-            if (!file.exists()) {
-                System.err.println(&#34;File không tồn tại!&#34;);
-                return;
-            }
-            
-            DataOutputStream dos = new DataOutputStream(socket.getOutputStream());
-            FileInputStream fis = new FileInputStream(file);
-            
-            // Gửi tên file và kích thước
-            dos.writeUTF(file.getName());
-            dos.writeLong(file.length());
-            
-            System.out.println(&#34;Đang gửi file: &#34; &#43; file.getName());
-            
-            // Gửi nội dung file
-            byte[] buffer = new byte[4096];
-            int bytesRead;
-            long totalSent = 0;
-            
-            while ((bytesRead = fis.read(buffer)) != -1) {
-                dos.write(buffer, 0, bytesRead);
-                totalSent &#43;= bytesRead;
-                System.out.printf(&#34;Đã gửi: %.2f%%\n&#34;, (totalSent * 100.0 / file.length()));
-            }
-            
-            fis.close();
-            dos.flush();
-            socket.close();
-            
-            System.out.println(&#34;Gửi file hoàn tất!&#34;);
-            
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-}
-Best Practices
-1. Luôn đóng resource
-try (Socket socket = new Socket(hostname, port)) {
-    // Code xử lý
-} catch (IOException e) {
-    e.printStackTrace();
-}
-2. Xử lý timeout
-socket.setSoTimeout(5000); // 5 giây
-socket.connect(address, 3000); // 3 giây
-3. Buffer size hợp lý
-// Đọc/ghi file
-byte[] buffer = new byte[4096];
-
-// Text data
-BufferedReader/BufferedWriter
-4. Thread pool cho server
-ExecutorService executor = Executors.newFixedThreadPool(10);
-5. Graceful shutdown
-socket.shutdownInput();  // Đóng input stream
-socket.shutdownOutput(); // Đóng output stream
-socket.close();          // Đóng socket
-Kết luận
-TCP Socket Programming là nền tảng cho hầu hết các ứng dụng mạng. Java cung cấp API đơn giản và mạnh mẽ để xây dựng các ứng dụng client-server. Hiểu rõ cách hoạt động của TCP socket sẽ giúp bạn xây dựng các ứng dụng mạng hiệu quả và đáng tin cậy.">
+    <meta name="description" content="">
     <meta name="generator" content="Hugo 0.151.2">
     
+    <link rel="stylesheet" href="/ananke/css/main.min.35b2896b31743d661fd733de1ee2155d455ab40db1eab0652f3e9f3140728b69.css">
+    <link rel="stylesheet" href="/css/dark-mode.css">
     
     
-      <meta name="robots" content="index, follow">
+  </head>
+
+  <body class="ma0 avenir bg-near-white" data-theme="light">
     
+    <header>
+      <nav class="pv3 ph3 ph4-ns bg-black" role="navigation">
+        <div class="flex-l center items-center justify-between">
+          <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
+            Thành Đạt blog
+          </a>
+          <div class="flex-l items-center">
+            <ul class="pl0 mr3 flex list">
+              <li class="f5 f4-ns fw4 dib pr3">
+                <a class="hover-white white-90 no-underline" href="/" title="Home page">Home</a>
+              </li>
+              <li class="f5 f4-ns fw4 dib pr3">
+                <a class="hover-white white-90 no-underline" href="/posts/" title="Blog page">Blog</a>
+              </li>
+              <li class="f5 f4-ns fw4 dib pr3">
+                <a class="hover-white white-90 no-underline" href="/about/" title="Giới thiệu page">Giới thiệu</a>
+              </li>
+              <li class="f5 f4-ns fw4 dib">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+                  <span class="sun-icon">☀️</span>
+                  <span class="moon-icon">🌙</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
     
-
-    
-<link rel="stylesheet" href="/ananke/css/main.min.35b2896b31743d661fd733de1ee2155d455ab40db1eab0652f3e9f3140728b69.css" >
-
-
-
-
-    
-
-
-    
-      
-
-    
-
-    
-
-    
-      <link rel="canonical" href="http://example.org/posts/tcp-socket-java/">
-    
-
-    <meta property="og:url" content="http://example.org/posts/tcp-socket-java/">
-  <meta property="og:site_name" content="Thành Đạt blog">
-  <meta property="og:title" content="TCP Socket Programming trong Java">
-  <meta property="og:description" content="Giới thiệu về TCP Socket TCP (Transmission Control Protocol) là giao thức truyền thông hướng kết nối, đảm bảo dữ liệu được truyền đầy đủ và theo đúng thứ tự. Java cung cấp các class Socket và ServerSocket để lập trình TCP socket.
-Đặc điểm của TCP Connection-oriented: Thiết lập kết nối trước khi truyền dữ liệu Reliable: Đảm bảo dữ liệu đến đích đầy đủ Ordered: Dữ liệu đến theo đúng thứ tự gửi Error checking: Kiểm tra lỗi và tự động gửi lại Flow control: Điều khiển tốc độ truyền Kiến trúc Client-Server Client Server| ||---- Connect --------&gt; | (Listening on port)|&lt;--- Accept ---------- || ||---- Send Data ------&gt; ||&lt;--- Send Data ------- || ||---- Close ----------&gt; ||&lt;--- Close ----------- | Tạo TCP Server đơn giản Server lắng nghe trên port 8080 import java.io.*; import java.net.*; public class SimpleTCPServer { public static void main(String[] args) { int port = 8080; try (ServerSocket serverSocket = new ServerSocket(port)) { System.out.println(&#34;Server đang lắng nghe trên port &#34; &#43; port); // Chấp nhận kết nối từ client Socket clientSocket = serverSocket.accept(); System.out.println(&#34;Client đã kết nối: &#34; &#43; clientSocket.getInetAddress()); // Tạo input/output stream BufferedReader in = new BufferedReader( new InputStreamReader(clientSocket.getInputStream()) ); PrintWriter out = new PrintWriter( clientSocket.getOutputStream(), true ); // Đọc dữ liệu từ client String message = in.readLine(); System.out.println(&#34;Nhận từ client: &#34; &#43; message); // Gửi phản hồi out.println(&#34;Server nhận được: &#34; &#43; message); // Đóng kết nối clientSocket.close(); } catch (IOException e) { System.err.println(&#34;Lỗi server: &#34; &#43; e.getMessage()); e.printStackTrace(); } } } Tạo TCP Client Client kết nối đến server import java.io.*; import java.net.*; public class SimpleTCPClient { public static void main(String[] args) { String hostname = &#34;localhost&#34;; int port = 8080; try (Socket socket = new Socket(hostname, port)) { System.out.println(&#34;Đã kết nối đến server&#34;); // Tạo input/output stream PrintWriter out = new PrintWriter( socket.getOutputStream(), true ); BufferedReader in = new BufferedReader( new InputStreamReader(socket.getInputStream()) ); // Gửi dữ liệu đến server String message = &#34;Xin chào server!&#34;; out.println(message); System.out.println(&#34;Đã gửi: &#34; &#43; message); // Nhận phản hồi từ server String response = in.readLine(); System.out.println(&#34;Nhận từ server: &#34; &#43; response); } catch (UnknownHostException e) { System.err.println(&#34;Không tìm thấy host: &#34; &#43; hostname); } catch (IOException e) { System.err.println(&#34;Lỗi I/O: &#34; &#43; e.getMessage()); } } } Server xử lý nhiều client (Multi-threaded) Server với thread pool import java.io.*; import java.net.*; import java.util.concurrent.*; public class MultiThreadedServer { private static final int PORT = 8080; private static final int MAX_CLIENTS = 10; public static void main(String[] args) { ExecutorService executor = Executors.newFixedThreadPool(MAX_CLIENTS); try (ServerSocket serverSocket = new ServerSocket(PORT)) { System.out.println(&#34;Server đang chạy trên port &#34; &#43; PORT); while (true) { Socket clientSocket = serverSocket.accept(); System.out.println(&#34;Client mới: &#34; &#43; clientSocket.getInetAddress()); // Xử lý client trong thread riêng executor.submit(new ClientHandler(clientSocket)); } } catch (IOException e) { System.err.println(&#34;Lỗi server: &#34; &#43; e.getMessage()); } finally { executor.shutdown(); } } } class ClientHandler implements Runnable { private Socket socket; public ClientHandler(Socket socket) { this.socket = socket; } @Override public void run() { try ( BufferedReader in = new BufferedReader( new InputStreamReader(socket.getInputStream()) ); PrintWriter out = new PrintWriter( socket.getOutputStream(), true ) ) { String message; while ((message = in.readLine()) != null) { System.out.println(&#34;Nhận: &#34; &#43; message); // Echo back out.println(&#34;Echo: &#34; &#43; message); // Thoát nếu nhận &#34;bye&#34; if (&#34;bye&#34;.equalsIgnoreCase(message.trim())) { break; } } } catch (IOException e) { System.err.println(&#34;Lỗi xử lý client: &#34; &#43; e.getMessage()); } finally { try { socket.close(); } catch (IOException e) { e.printStackTrace(); } } } } Chat Client với GUI đơn giản import java.io.*; import java.net.*; import java.util.Scanner; public class ChatClient { private Socket socket; private BufferedReader in; private PrintWriter out; public ChatClient(String hostname, int port) throws IOException { socket = new Socket(hostname, port); in = new BufferedReader(new InputStreamReader(socket.getInputStream())); out = new PrintWriter(socket.getOutputStream(), true); System.out.println(&#34;Kết nối thành công đến &#34; &#43; hostname &#43; &#34;:&#34; &#43; port); } public void startChat() { // Thread đọc tin nhắn từ server Thread readerThread = new Thread(() -&gt; { try { String message; while ((message = in.readLine()) != null) { System.out.println(&#34;Server: &#34; &#43; message); } } catch (IOException e) { System.err.println(&#34;Mất kết nối server&#34;); } }); readerThread.start(); // Thread gửi tin nhắn đến server Scanner scanner = new Scanner(System.in); while (true) { System.out.print(&#34;Bạn: &#34;); String message = scanner.nextLine(); out.println(message); if (&#34;quit&#34;.equalsIgnoreCase(message)) { break; } } close(); } public void close() { try { socket.close(); System.out.println(&#34;Đã đóng kết nối&#34;); } catch (IOException e) { e.printStackTrace(); } } public static void main(String[] args) { try { ChatClient client = new ChatClient(&#34;localhost&#34;, 8080); client.startChat(); } catch (IOException e) { System.err.println(&#34;Không thể kết nối: &#34; &#43; e.getMessage()); } } } Xử lý Exception và Timeout Thiết lập timeout cho socket import java.io.*; import java.net.*; public class SocketWithTimeout { public static void main(String[] args) { try { Socket socket = new Socket(); // Timeout 5 giây cho việc kết nối socket.connect(new InetSocketAddress(&#34;localhost&#34;, 8080), 5000); // Timeout 3 giây cho việc đọc dữ liệu socket.setSoTimeout(3000); BufferedReader in = new BufferedReader( new InputStreamReader(socket.getInputStream()) ); try { String data = in.readLine(); System.out.println(&#34;Nhận: &#34; &#43; data); } catch (SocketTimeoutException e) { System.err.println(&#34;Timeout khi đọc dữ liệu&#34;); } socket.close(); } catch (SocketTimeoutException e) { System.err.println(&#34;Timeout khi kết nối&#34;); } catch (IOException e) { System.err.println(&#34;Lỗi I/O: &#34; &#43; e.getMessage()); } } } File Transfer qua TCP Socket Server nhận file import java.io.*; import java.net.*; public class FileServer { public static void main(String[] args) { int port = 8080; try (ServerSocket serverSocket = new ServerSocket(port)) { System.out.println(&#34;File server đang chạy...&#34;); Socket socket = serverSocket.accept(); System.out.println(&#34;Client đã kết nối&#34;); // Nhận tên file DataInputStream dis = new DataInputStream(socket.getInputStream()); String fileName = dis.readUTF(); long fileSize = dis.readLong(); System.out.println(&#34;Nhận file: &#34; &#43; fileName &#43; &#34; (&#34; &#43; fileSize &#43; &#34; bytes)&#34;); // Nhận nội dung file FileOutputStream fos = new FileOutputStream(&#34;received_&#34; &#43; fileName); byte[] buffer = new byte[4096]; int bytesRead; long totalRead = 0; while (totalRead &lt; fileSize &amp;&amp; (bytesRead = dis.read(buffer)) != -1) { fos.write(buffer, 0, bytesRead); totalRead &#43;= bytesRead; System.out.printf(&#34;Đã nhận: %.2f%%\n&#34;, (totalRead * 100.0 / fileSize)); } fos.close(); socket.close(); System.out.println(&#34;Nhận file hoàn tất!&#34;); } catch (IOException e) { e.printStackTrace(); } } } Client gửi file import java.io.*; import java.net.*; public class FileClient { public static void main(String[] args) { String hostname = &#34;localhost&#34;; int port = 8080; String filePath = &#34;test.txt&#34;; try { Socket socket = new Socket(hostname, port); File file = new File(filePath); if (!file.exists()) { System.err.println(&#34;File không tồn tại!&#34;); return; } DataOutputStream dos = new DataOutputStream(socket.getOutputStream()); FileInputStream fis = new FileInputStream(file); // Gửi tên file và kích thước dos.writeUTF(file.getName()); dos.writeLong(file.length()); System.out.println(&#34;Đang gửi file: &#34; &#43; file.getName()); // Gửi nội dung file byte[] buffer = new byte[4096]; int bytesRead; long totalSent = 0; while ((bytesRead = fis.read(buffer)) != -1) { dos.write(buffer, 0, bytesRead); totalSent &#43;= bytesRead; System.out.printf(&#34;Đã gửi: %.2f%%\n&#34;, (totalSent * 100.0 / file.length())); } fis.close(); dos.flush(); socket.close(); System.out.println(&#34;Gửi file hoàn tất!&#34;); } catch (IOException e) { e.printStackTrace(); } } } Best Practices 1. Luôn đóng resource try (Socket socket = new Socket(hostname, port)) { // Code xử lý } catch (IOException e) { e.printStackTrace(); } 2. Xử lý timeout socket.setSoTimeout(5000); // 5 giây socket.connect(address, 3000); // 3 giây 3. Buffer size hợp lý // Đọc/ghi file byte[] buffer = new byte[4096]; // Text data BufferedReader/BufferedWriter 4. Thread pool cho server ExecutorService executor = Executors.newFixedThreadPool(10); 5. Graceful shutdown socket.shutdownInput(); // Đóng input stream socket.shutdownOutput(); // Đóng output stream socket.close(); // Đóng socket Kết luận TCP Socket Programming là nền tảng cho hầu hết các ứng dụng mạng. Java cung cấp API đơn giản và mạnh mẽ để xây dựng các ứng dụng client-server. Hiểu rõ cách hoạt động của TCP socket sẽ giúp bạn xây dựng các ứng dụng mạng hiệu quả và đáng tin cậy.">
-  <meta property="og:locale" content="en_us">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2025-10-20T09:00:00+07:00">
-    <meta property="article:modified_time" content="2025-10-20T09:00:00+07:00">
-    <meta property="article:tag" content="Java">
-    <meta property="article:tag" content="Tcp">
-    <meta property="article:tag" content="Socket">
-    <meta property="article:tag" content="Networking">
-
-  <meta itemprop="name" content="TCP Socket Programming trong Java">
-  <meta itemprop="description" content="Giới thiệu về TCP Socket TCP (Transmission Control Protocol) là giao thức truyền thông hướng kết nối, đảm bảo dữ liệu được truyền đầy đủ và theo đúng thứ tự. Java cung cấp các class Socket và ServerSocket để lập trình TCP socket.
-Đặc điểm của TCP Connection-oriented: Thiết lập kết nối trước khi truyền dữ liệu Reliable: Đảm bảo dữ liệu đến đích đầy đủ Ordered: Dữ liệu đến theo đúng thứ tự gửi Error checking: Kiểm tra lỗi và tự động gửi lại Flow control: Điều khiển tốc độ truyền Kiến trúc Client-Server Client Server| ||---- Connect --------&gt; | (Listening on port)|&lt;--- Accept ---------- || ||---- Send Data ------&gt; ||&lt;--- Send Data ------- || ||---- Close ----------&gt; ||&lt;--- Close ----------- | Tạo TCP Server đơn giản Server lắng nghe trên port 8080 import java.io.*; import java.net.*; public class SimpleTCPServer { public static void main(String[] args) { int port = 8080; try (ServerSocket serverSocket = new ServerSocket(port)) { System.out.println(&#34;Server đang lắng nghe trên port &#34; &#43; port); // Chấp nhận kết nối từ client Socket clientSocket = serverSocket.accept(); System.out.println(&#34;Client đã kết nối: &#34; &#43; clientSocket.getInetAddress()); // Tạo input/output stream BufferedReader in = new BufferedReader( new InputStreamReader(clientSocket.getInputStream()) ); PrintWriter out = new PrintWriter( clientSocket.getOutputStream(), true ); // Đọc dữ liệu từ client String message = in.readLine(); System.out.println(&#34;Nhận từ client: &#34; &#43; message); // Gửi phản hồi out.println(&#34;Server nhận được: &#34; &#43; message); // Đóng kết nối clientSocket.close(); } catch (IOException e) { System.err.println(&#34;Lỗi server: &#34; &#43; e.getMessage()); e.printStackTrace(); } } } Tạo TCP Client Client kết nối đến server import java.io.*; import java.net.*; public class SimpleTCPClient { public static void main(String[] args) { String hostname = &#34;localhost&#34;; int port = 8080; try (Socket socket = new Socket(hostname, port)) { System.out.println(&#34;Đã kết nối đến server&#34;); // Tạo input/output stream PrintWriter out = new PrintWriter( socket.getOutputStream(), true ); BufferedReader in = new BufferedReader( new InputStreamReader(socket.getInputStream()) ); // Gửi dữ liệu đến server String message = &#34;Xin chào server!&#34;; out.println(message); System.out.println(&#34;Đã gửi: &#34; &#43; message); // Nhận phản hồi từ server String response = in.readLine(); System.out.println(&#34;Nhận từ server: &#34; &#43; response); } catch (UnknownHostException e) { System.err.println(&#34;Không tìm thấy host: &#34; &#43; hostname); } catch (IOException e) { System.err.println(&#34;Lỗi I/O: &#34; &#43; e.getMessage()); } } } Server xử lý nhiều client (Multi-threaded) Server với thread pool import java.io.*; import java.net.*; import java.util.concurrent.*; public class MultiThreadedServer { private static final int PORT = 8080; private static final int MAX_CLIENTS = 10; public static void main(String[] args) { ExecutorService executor = Executors.newFixedThreadPool(MAX_CLIENTS); try (ServerSocket serverSocket = new ServerSocket(PORT)) { System.out.println(&#34;Server đang chạy trên port &#34; &#43; PORT); while (true) { Socket clientSocket = serverSocket.accept(); System.out.println(&#34;Client mới: &#34; &#43; clientSocket.getInetAddress()); // Xử lý client trong thread riêng executor.submit(new ClientHandler(clientSocket)); } } catch (IOException e) { System.err.println(&#34;Lỗi server: &#34; &#43; e.getMessage()); } finally { executor.shutdown(); } } } class ClientHandler implements Runnable { private Socket socket; public ClientHandler(Socket socket) { this.socket = socket; } @Override public void run() { try ( BufferedReader in = new BufferedReader( new InputStreamReader(socket.getInputStream()) ); PrintWriter out = new PrintWriter( socket.getOutputStream(), true ) ) { String message; while ((message = in.readLine()) != null) { System.out.println(&#34;Nhận: &#34; &#43; message); // Echo back out.println(&#34;Echo: &#34; &#43; message); // Thoát nếu nhận &#34;bye&#34; if (&#34;bye&#34;.equalsIgnoreCase(message.trim())) { break; } } } catch (IOException e) { System.err.println(&#34;Lỗi xử lý client: &#34; &#43; e.getMessage()); } finally { try { socket.close(); } catch (IOException e) { e.printStackTrace(); } } } } Chat Client với GUI đơn giản import java.io.*; import java.net.*; import java.util.Scanner; public class ChatClient { private Socket socket; private BufferedReader in; private PrintWriter out; public ChatClient(String hostname, int port) throws IOException { socket = new Socket(hostname, port); in = new BufferedReader(new InputStreamReader(socket.getInputStream())); out = new PrintWriter(socket.getOutputStream(), true); System.out.println(&#34;Kết nối thành công đến &#34; &#43; hostname &#43; &#34;:&#34; &#43; port); } public void startChat() { // Thread đọc tin nhắn từ server Thread readerThread = new Thread(() -&gt; { try { String message; while ((message = in.readLine()) != null) { System.out.println(&#34;Server: &#34; &#43; message); } } catch (IOException e) { System.err.println(&#34;Mất kết nối server&#34;); } }); readerThread.start(); // Thread gửi tin nhắn đến server Scanner scanner = new Scanner(System.in); while (true) { System.out.print(&#34;Bạn: &#34;); String message = scanner.nextLine(); out.println(message); if (&#34;quit&#34;.equalsIgnoreCase(message)) { break; } } close(); } public void close() { try { socket.close(); System.out.println(&#34;Đã đóng kết nối&#34;); } catch (IOException e) { e.printStackTrace(); } } public static void main(String[] args) { try { ChatClient client = new ChatClient(&#34;localhost&#34;, 8080); client.startChat(); } catch (IOException e) { System.err.println(&#34;Không thể kết nối: &#34; &#43; e.getMessage()); } } } Xử lý Exception và Timeout Thiết lập timeout cho socket import java.io.*; import java.net.*; public class SocketWithTimeout { public static void main(String[] args) { try { Socket socket = new Socket(); // Timeout 5 giây cho việc kết nối socket.connect(new InetSocketAddress(&#34;localhost&#34;, 8080), 5000); // Timeout 3 giây cho việc đọc dữ liệu socket.setSoTimeout(3000); BufferedReader in = new BufferedReader( new InputStreamReader(socket.getInputStream()) ); try { String data = in.readLine(); System.out.println(&#34;Nhận: &#34; &#43; data); } catch (SocketTimeoutException e) { System.err.println(&#34;Timeout khi đọc dữ liệu&#34;); } socket.close(); } catch (SocketTimeoutException e) { System.err.println(&#34;Timeout khi kết nối&#34;); } catch (IOException e) { System.err.println(&#34;Lỗi I/O: &#34; &#43; e.getMessage()); } } } File Transfer qua TCP Socket Server nhận file import java.io.*; import java.net.*; public class FileServer { public static void main(String[] args) { int port = 8080; try (ServerSocket serverSocket = new ServerSocket(port)) { System.out.println(&#34;File server đang chạy...&#34;); Socket socket = serverSocket.accept(); System.out.println(&#34;Client đã kết nối&#34;); // Nhận tên file DataInputStream dis = new DataInputStream(socket.getInputStream()); String fileName = dis.readUTF(); long fileSize = dis.readLong(); System.out.println(&#34;Nhận file: &#34; &#43; fileName &#43; &#34; (&#34; &#43; fileSize &#43; &#34; bytes)&#34;); // Nhận nội dung file FileOutputStream fos = new FileOutputStream(&#34;received_&#34; &#43; fileName); byte[] buffer = new byte[4096]; int bytesRead; long totalRead = 0; while (totalRead &lt; fileSize &amp;&amp; (bytesRead = dis.read(buffer)) != -1) { fos.write(buffer, 0, bytesRead); totalRead &#43;= bytesRead; System.out.printf(&#34;Đã nhận: %.2f%%\n&#34;, (totalRead * 100.0 / fileSize)); } fos.close(); socket.close(); System.out.println(&#34;Nhận file hoàn tất!&#34;); } catch (IOException e) { e.printStackTrace(); } } } Client gửi file import java.io.*; import java.net.*; public class FileClient { public static void main(String[] args) { String hostname = &#34;localhost&#34;; int port = 8080; String filePath = &#34;test.txt&#34;; try { Socket socket = new Socket(hostname, port); File file = new File(filePath); if (!file.exists()) { System.err.println(&#34;File không tồn tại!&#34;); return; } DataOutputStream dos = new DataOutputStream(socket.getOutputStream()); FileInputStream fis = new FileInputStream(file); // Gửi tên file và kích thước dos.writeUTF(file.getName()); dos.writeLong(file.length()); System.out.println(&#34;Đang gửi file: &#34; &#43; file.getName()); // Gửi nội dung file byte[] buffer = new byte[4096]; int bytesRead; long totalSent = 0; while ((bytesRead = fis.read(buffer)) != -1) { dos.write(buffer, 0, bytesRead); totalSent &#43;= bytesRead; System.out.printf(&#34;Đã gửi: %.2f%%\n&#34;, (totalSent * 100.0 / file.length())); } fis.close(); dos.flush(); socket.close(); System.out.println(&#34;Gửi file hoàn tất!&#34;); } catch (IOException e) { e.printStackTrace(); } } } Best Practices 1. Luôn đóng resource try (Socket socket = new Socket(hostname, port)) { // Code xử lý } catch (IOException e) { e.printStackTrace(); } 2. Xử lý timeout socket.setSoTimeout(5000); // 5 giây socket.connect(address, 3000); // 3 giây 3. Buffer size hợp lý // Đọc/ghi file byte[] buffer = new byte[4096]; // Text data BufferedReader/BufferedWriter 4. Thread pool cho server ExecutorService executor = Executors.newFixedThreadPool(10); 5. Graceful shutdown socket.shutdownInput(); // Đóng input stream socket.shutdownOutput(); // Đóng output stream socket.close(); // Đóng socket Kết luận TCP Socket Programming là nền tảng cho hầu hết các ứng dụng mạng. Java cung cấp API đơn giản và mạnh mẽ để xây dựng các ứng dụng client-server. Hiểu rõ cách hoạt động của TCP socket sẽ giúp bạn xây dựng các ứng dụng mạng hiệu quả và đáng tin cậy.">
-  <meta itemprop="datePublished" content="2025-10-20T09:00:00+07:00">
-  <meta itemprop="dateModified" content="2025-10-20T09:00:00+07:00">
-  <meta itemprop="wordCount" content="1289">
-  <meta itemprop="keywords" content="Java,Tcp,Socket,Networking">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="TCP Socket Programming trong Java">
-  <meta name="twitter:description" content="Giới thiệu về TCP Socket TCP (Transmission Control Protocol) là giao thức truyền thông hướng kết nối, đảm bảo dữ liệu được truyền đầy đủ và theo đúng thứ tự. Java cung cấp các class Socket và ServerSocket để lập trình TCP socket.
-Đặc điểm của TCP Connection-oriented: Thiết lập kết nối trước khi truyền dữ liệu Reliable: Đảm bảo dữ liệu đến đích đầy đủ Ordered: Dữ liệu đến theo đúng thứ tự gửi Error checking: Kiểm tra lỗi và tự động gửi lại Flow control: Điều khiển tốc độ truyền Kiến trúc Client-Server Client Server| ||---- Connect --------&gt; | (Listening on port)|&lt;--- Accept ---------- || ||---- Send Data ------&gt; ||&lt;--- Send Data ------- || ||---- Close ----------&gt; ||&lt;--- Close ----------- | Tạo TCP Server đơn giản Server lắng nghe trên port 8080 import java.io.*; import java.net.*; public class SimpleTCPServer { public static void main(String[] args) { int port = 8080; try (ServerSocket serverSocket = new ServerSocket(port)) { System.out.println(&#34;Server đang lắng nghe trên port &#34; &#43; port); // Chấp nhận kết nối từ client Socket clientSocket = serverSocket.accept(); System.out.println(&#34;Client đã kết nối: &#34; &#43; clientSocket.getInetAddress()); // Tạo input/output stream BufferedReader in = new BufferedReader( new InputStreamReader(clientSocket.getInputStream()) ); PrintWriter out = new PrintWriter( clientSocket.getOutputStream(), true ); // Đọc dữ liệu từ client String message = in.readLine(); System.out.println(&#34;Nhận từ client: &#34; &#43; message); // Gửi phản hồi out.println(&#34;Server nhận được: &#34; &#43; message); // Đóng kết nối clientSocket.close(); } catch (IOException e) { System.err.println(&#34;Lỗi server: &#34; &#43; e.getMessage()); e.printStackTrace(); } } } Tạo TCP Client Client kết nối đến server import java.io.*; import java.net.*; public class SimpleTCPClient { public static void main(String[] args) { String hostname = &#34;localhost&#34;; int port = 8080; try (Socket socket = new Socket(hostname, port)) { System.out.println(&#34;Đã kết nối đến server&#34;); // Tạo input/output stream PrintWriter out = new PrintWriter( socket.getOutputStream(), true ); BufferedReader in = new BufferedReader( new InputStreamReader(socket.getInputStream()) ); // Gửi dữ liệu đến server String message = &#34;Xin chào server!&#34;; out.println(message); System.out.println(&#34;Đã gửi: &#34; &#43; message); // Nhận phản hồi từ server String response = in.readLine(); System.out.println(&#34;Nhận từ server: &#34; &#43; response); } catch (UnknownHostException e) { System.err.println(&#34;Không tìm thấy host: &#34; &#43; hostname); } catch (IOException e) { System.err.println(&#34;Lỗi I/O: &#34; &#43; e.getMessage()); } } } Server xử lý nhiều client (Multi-threaded) Server với thread pool import java.io.*; import java.net.*; import java.util.concurrent.*; public class MultiThreadedServer { private static final int PORT = 8080; private static final int MAX_CLIENTS = 10; public static void main(String[] args) { ExecutorService executor = Executors.newFixedThreadPool(MAX_CLIENTS); try (ServerSocket serverSocket = new ServerSocket(PORT)) { System.out.println(&#34;Server đang chạy trên port &#34; &#43; PORT); while (true) { Socket clientSocket = serverSocket.accept(); System.out.println(&#34;Client mới: &#34; &#43; clientSocket.getInetAddress()); // Xử lý client trong thread riêng executor.submit(new ClientHandler(clientSocket)); } } catch (IOException e) { System.err.println(&#34;Lỗi server: &#34; &#43; e.getMessage()); } finally { executor.shutdown(); } } } class ClientHandler implements Runnable { private Socket socket; public ClientHandler(Socket socket) { this.socket = socket; } @Override public void run() { try ( BufferedReader in = new BufferedReader( new InputStreamReader(socket.getInputStream()) ); PrintWriter out = new PrintWriter( socket.getOutputStream(), true ) ) { String message; while ((message = in.readLine()) != null) { System.out.println(&#34;Nhận: &#34; &#43; message); // Echo back out.println(&#34;Echo: &#34; &#43; message); // Thoát nếu nhận &#34;bye&#34; if (&#34;bye&#34;.equalsIgnoreCase(message.trim())) { break; } } } catch (IOException e) { System.err.println(&#34;Lỗi xử lý client: &#34; &#43; e.getMessage()); } finally { try { socket.close(); } catch (IOException e) { e.printStackTrace(); } } } } Chat Client với GUI đơn giản import java.io.*; import java.net.*; import java.util.Scanner; public class ChatClient { private Socket socket; private BufferedReader in; private PrintWriter out; public ChatClient(String hostname, int port) throws IOException { socket = new Socket(hostname, port); in = new BufferedReader(new InputStreamReader(socket.getInputStream())); out = new PrintWriter(socket.getOutputStream(), true); System.out.println(&#34;Kết nối thành công đến &#34; &#43; hostname &#43; &#34;:&#34; &#43; port); } public void startChat() { // Thread đọc tin nhắn từ server Thread readerThread = new Thread(() -&gt; { try { String message; while ((message = in.readLine()) != null) { System.out.println(&#34;Server: &#34; &#43; message); } } catch (IOException e) { System.err.println(&#34;Mất kết nối server&#34;); } }); readerThread.start(); // Thread gửi tin nhắn đến server Scanner scanner = new Scanner(System.in); while (true) { System.out.print(&#34;Bạn: &#34;); String message = scanner.nextLine(); out.println(message); if (&#34;quit&#34;.equalsIgnoreCase(message)) { break; } } close(); } public void close() { try { socket.close(); System.out.println(&#34;Đã đóng kết nối&#34;); } catch (IOException e) { e.printStackTrace(); } } public static void main(String[] args) { try { ChatClient client = new ChatClient(&#34;localhost&#34;, 8080); client.startChat(); } catch (IOException e) { System.err.println(&#34;Không thể kết nối: &#34; &#43; e.getMessage()); } } } Xử lý Exception và Timeout Thiết lập timeout cho socket import java.io.*; import java.net.*; public class SocketWithTimeout { public static void main(String[] args) { try { Socket socket = new Socket(); // Timeout 5 giây cho việc kết nối socket.connect(new InetSocketAddress(&#34;localhost&#34;, 8080), 5000); // Timeout 3 giây cho việc đọc dữ liệu socket.setSoTimeout(3000); BufferedReader in = new BufferedReader( new InputStreamReader(socket.getInputStream()) ); try { String data = in.readLine(); System.out.println(&#34;Nhận: &#34; &#43; data); } catch (SocketTimeoutException e) { System.err.println(&#34;Timeout khi đọc dữ liệu&#34;); } socket.close(); } catch (SocketTimeoutException e) { System.err.println(&#34;Timeout khi kết nối&#34;); } catch (IOException e) { System.err.println(&#34;Lỗi I/O: &#34; &#43; e.getMessage()); } } } File Transfer qua TCP Socket Server nhận file import java.io.*; import java.net.*; public class FileServer { public static void main(String[] args) { int port = 8080; try (ServerSocket serverSocket = new ServerSocket(port)) { System.out.println(&#34;File server đang chạy...&#34;); Socket socket = serverSocket.accept(); System.out.println(&#34;Client đã kết nối&#34;); // Nhận tên file DataInputStream dis = new DataInputStream(socket.getInputStream()); String fileName = dis.readUTF(); long fileSize = dis.readLong(); System.out.println(&#34;Nhận file: &#34; &#43; fileName &#43; &#34; (&#34; &#43; fileSize &#43; &#34; bytes)&#34;); // Nhận nội dung file FileOutputStream fos = new FileOutputStream(&#34;received_&#34; &#43; fileName); byte[] buffer = new byte[4096]; int bytesRead; long totalRead = 0; while (totalRead &lt; fileSize &amp;&amp; (bytesRead = dis.read(buffer)) != -1) { fos.write(buffer, 0, bytesRead); totalRead &#43;= bytesRead; System.out.printf(&#34;Đã nhận: %.2f%%\n&#34;, (totalRead * 100.0 / fileSize)); } fos.close(); socket.close(); System.out.println(&#34;Nhận file hoàn tất!&#34;); } catch (IOException e) { e.printStackTrace(); } } } Client gửi file import java.io.*; import java.net.*; public class FileClient { public static void main(String[] args) { String hostname = &#34;localhost&#34;; int port = 8080; String filePath = &#34;test.txt&#34;; try { Socket socket = new Socket(hostname, port); File file = new File(filePath); if (!file.exists()) { System.err.println(&#34;File không tồn tại!&#34;); return; } DataOutputStream dos = new DataOutputStream(socket.getOutputStream()); FileInputStream fis = new FileInputStream(file); // Gửi tên file và kích thước dos.writeUTF(file.getName()); dos.writeLong(file.length()); System.out.println(&#34;Đang gửi file: &#34; &#43; file.getName()); // Gửi nội dung file byte[] buffer = new byte[4096]; int bytesRead; long totalSent = 0; while ((bytesRead = fis.read(buffer)) != -1) { dos.write(buffer, 0, bytesRead); totalSent &#43;= bytesRead; System.out.printf(&#34;Đã gửi: %.2f%%\n&#34;, (totalSent * 100.0 / file.length())); } fis.close(); dos.flush(); socket.close(); System.out.println(&#34;Gửi file hoàn tất!&#34;); } catch (IOException e) { e.printStackTrace(); } } } Best Practices 1. Luôn đóng resource try (Socket socket = new Socket(hostname, port)) { // Code xử lý } catch (IOException e) { e.printStackTrace(); } 2. Xử lý timeout socket.setSoTimeout(5000); // 5 giây socket.connect(address, 3000); // 3 giây 3. Buffer size hợp lý // Đọc/ghi file byte[] buffer = new byte[4096]; // Text data BufferedReader/BufferedWriter 4. Thread pool cho server ExecutorService executor = Executors.newFixedThreadPool(10); 5. Graceful shutdown socket.shutdownInput(); // Đóng input stream socket.shutdownOutput(); // Đóng output stream socket.close(); // Đóng socket Kết luận TCP Socket Programming là nền tảng cho hầu hết các ứng dụng mạng. Java cung cấp API đơn giản và mạnh mẽ để xây dựng các ứng dụng client-server. Hiểu rõ cách hoạt động của TCP socket sẽ giúp bạn xây dựng các ứng dụng mạng hiệu quả và đáng tin cậy.">
-
-      
-    
-	
-  </head><body class="ma0 avenir bg-near-white production">
-
-    
-   
-  
-
-  <header>
-    <div class="bg-black">
-      <nav class="pv3 ph3 ph4-ns" role="navigation">
-  <div class="flex-l center items-center justify-between">
-    <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
-      
-        Thành Đạt blog
-      
-    </a>
-    <div class="flex-l items-center">
-      
-
-      
-        <ul class="pl0 mr3">
-          
-          <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="/" title="Home page">
-              Home
-            </a>
-          </li>
-          
-          <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="/posts/" title="Blog page">
-              Blog
-            </a>
-          </li>
-          
-          <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="/about/" title="Giới thiệu page">
-              Giới thiệu
-            </a>
-          </li>
-          
-        </ul>
-      
-
-      
-      <form action="/search/" method="get" class="dn db-ns ml2 mr2">
-        <label for="nav-search" class="clip">Search</label>
-        <input id="nav-search" name="q" type="search"
-               class="input-reset ba b--white-40 bg-transparent white-90 ph2 pv1 br2 w5"
-               placeholder="Tìm kiếm..." autocomplete="off" />
-      </form>
-
-      <div class="ananke-socials"></div>
-
-      
-        <a class="ml3 f6 white-80 no-underline" href="https://github.com/hphuc2302/your-repo" target="_blank" rel="noopener">GitHub</a>
-      
-    </div>
-  </div>
-</nav>
-
-    </div>
-  </header>
-
-
 
     <main class="pb7" role="main">
       
-  
-  
-  <article class="flex-l mw8 center ph3 flex-wrap justify-between">
-    <header class="mt4 w-100">
-      <aside class="instapaper_ignoref b helvetica tracked ttu">
-          
-        Posts
-      </aside><div id="sharing" class="mt3 ananke-socials"></div>
-<h1 class="f1 athelas mt3 mb1">TCP Socket Programming trong Java</h1>
-      
-      
-      
-      <time class="f6 mv4 dib tracked" datetime="2025-10-20T09:00:00+07:00">October 20, 2025</time>
-      
-
-      
-      
-    </header>
-    <div class="nested-copy-line-height lh-copy serif f4 nested-links mid-gray pr4-l w-two-thirds-l"><h2 id="giới-thiệu-về-tcp-socket">Giới thiệu về TCP Socket</h2>
+<article class="flex-l mw8 center ph3 flex-wrap justify-between">
+  <header class="mt4 w-100">
+    <aside class="instapaper_ignoref b helvetica tracked ttu">
+      Thành Đạt blog
+    </aside>
+    <div id="sharing" class="mt3 ananke-socials"></div>
+    <h1 class="f1 athelas mt3 mb1">TCP Socket Programming trong Java</h1>
+  </header>
+  <div class="nested-copy-line-height lh-copy serif f4 nested-links mid-gray pr4-l w-two-thirds-l">
+    <h2 id="giới-thiệu-về-tcp-socket">Giới thiệu về TCP Socket</h2>
 <p>TCP (Transmission Control Protocol) là giao thức truyền thông hướng kết nối, đảm bảo dữ liệu được truyền đầy đủ và theo đúng thứ tự. Java cung cấp các class <code>Socket</code> và <code>ServerSocket</code> để lập trình TCP socket.</p>
 <h2 id="đặc-điểm-của-tcp">Đặc điểm của TCP</h2>
 <ul>
@@ -934,73 +454,23 @@ TCP Socket Programming là nền tảng cho hầu hết các ứng dụng mạng
 <li><a href="https://docs.oracle.com/javase/8/docs/api/java/net/ServerSocket.html">Java ServerSocket Documentation</a></li>
 <li><a href="https://tools.ietf.org/html/rfc793">TCP Protocol RFC 793</a></li>
 </ul>
-<ul class="pa0">
-  
-   <li class="list di">
-     <a href="/tags/java/" class="tag-badge">Java</a>
-   </li>
-  
-   <li class="list di">
-     <a href="/tags/tcp/" class="tag-badge">Tcp</a>
-   </li>
-  
-   <li class="list di">
-     <a href="/tags/socket/" class="tag-badge">Socket</a>
-   </li>
-  
-   <li class="list di">
-     <a href="/tags/networking/" class="tag-badge">Networking</a>
-   </li>
-  
-</ul>
-<div class="mt6 instapaper_ignoref">
-      
-      
-      </div>
-    </div>
 
-    <aside class="w-30-l mt6-l">
-
-
-
-
-  <div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links">
-    <p class="f5 b mb3">Related</p>
-    <ul class="pa0 list">
-	   
-	     <li  class="mb2">
-          <a href="/posts/http-request-java/">HTTP Request trong Java</a>
-        </li>
-	    
-	     <li  class="mb2">
-          <a href="/posts/json-programming/">JSON trong lập trình mạng</a>
-        </li>
-	    
-	     <li  class="mb2">
-          <a href="/posts/java-vs-javascript/">So sánh Java và JavaScript</a>
-        </li>
-	    
-	     <li  class="mb2">
-          <a href="/posts/rest-api-spring-boot/">REST API với Spring Boot</a>
-        </li>
-	    
-    </ul>
-</div>
-
-</aside>
-
-  </article>
+  </div>
+  <aside class="w-30-l mt6-l"></aside>
+</article>
 
     </main>
-    <footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
-  <div class="flex justify-between">
-  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="http://example.org/" >
-    &copy;  Thành Đạt blog 2025 
-  </a>
-    <div><div class="ananke-socials"></div>
-</div>
-  </div>
-</footer>
 
+    
+    <footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
+      <div class="flex justify-between">
+        <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="http://example.org/">
+          &copy; Thành Đạt blog 2025
+        </a>
+      </div>
+    </footer>
+    
+
+    <script src="/js/dark-mode.js"></script>
   </body>
 </html>

@@ -1,0 +1,164 @@
+/* Dark Mode Styles */
+:root {
+  --bg-light: #f4f4f4;
+  --bg-dark: #0a0f1c;
+  --text-light: #1a202c;
+  --text-dark: #f1f5f9;
+  --card-bg-light: rgba(255, 255, 255, 0.9);
+  --card-bg-dark: rgba(15, 23, 42, 0.9);
+  --card-border-light: rgba(99, 102, 241, 0.2);
+  --card-border-dark: rgba(99, 102, 241, 0.3);
+  --hero-bg-light: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+  --hero-bg-dark: radial-gradient(ellipse 800px 400px at 50% -5%, rgba(99,102,241,0.15), transparent),
+                  linear-gradient(180deg, #0a0f1c 0%, #050a14 100%);
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  font-size: 1.2rem;
+  padding: 0;
+}
+
+.theme-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: scale(1.1);
+}
+
+.theme-toggle .sun-icon {
+  display: none;
+}
+
+.theme-toggle .moon-icon {
+  display: block;
+}
+
+/* Light Mode */
+body[data-theme="light"] {
+  background: var(--bg-light) !important;
+  color: var(--text-light);
+}
+
+body[data-theme="light"] .blog-landing {
+  background: var(--bg-light);
+}
+
+body[data-theme="light"] .hero {
+  background: var(--hero-bg-light);
+}
+
+body[data-theme="light"] .hero h1,
+body[data-theme="light"] .hero p {
+  color: var(--text-light);
+}
+
+body[data-theme="light"] .card {
+  background: var(--card-bg-light);
+  border-color: var(--card-border-light);
+  color: var(--text-light);
+}
+
+body[data-theme="light"] .card:hover {
+  background: rgba(255, 255, 255, 1);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+body[data-theme="light"] .card-title {
+  color: #4f46e5;
+}
+
+body[data-theme="light"] .card-desc,
+body[data-theme="light"] .card-list li {
+  color: #64748b;
+}
+
+body[data-theme="light"] .card-link {
+  color: #0ea5e9;
+}
+
+body[data-theme="light"] .theme-toggle .sun-icon {
+  display: block;
+}
+
+body[data-theme="light"] .theme-toggle .moon-icon {
+  display: none;
+}
+
+/* Dark Mode */
+body[data-theme="dark"] {
+  background: var(--bg-dark) !important;
+  color: var(--text-dark);
+}
+
+body[data-theme="dark"] .blog-landing {
+  background: var(--bg-dark);
+}
+
+body[data-theme="dark"] .hero {
+  background: var(--hero-bg-dark);
+}
+
+body[data-theme="dark"] .hero h1 {
+  background: linear-gradient(135deg, #f1f5f9 0%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+body[data-theme="dark"] .hero p {
+  color: #94a3b8;
+}
+
+body[data-theme="dark"] .card {
+  background: var(--card-bg-dark);
+  border-color: var(--card-border-dark);
+  color: var(--text-dark);
+}
+
+body[data-theme="dark"] .card:hover {
+  background: rgba(15, 23, 42, 1);
+  border-color: #0ea5e9;
+  box-shadow: 0 12px 40px rgba(99, 102, 241, 0.2);
+}
+
+body[data-theme="dark"] .card-title {
+  color: #818cf8;
+}
+
+body[data-theme="dark"] .card-desc,
+body[data-theme="dark"] .card-list li {
+  color: #94a3b8;
+}
+
+body[data-theme="dark"] .card-link {
+  color: #0ea5e9;
+}
+
+body[data-theme="dark"] .theme-toggle .sun-icon {
+  display: none;
+}
+
+body[data-theme="dark"] .theme-toggle .moon-icon {
+  display: block;
+}
+
+/* Smooth transitions */
+body,
+.blog-landing,
+.hero,
+.card,
+.card-title,
+.card-desc,
+.card-list li,
+.card-link {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
