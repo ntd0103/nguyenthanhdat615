@@ -53,9 +53,8 @@
       const li = document.createElement('li');
       li.className = 'search-item';
       const title = highlight(item.title, q);
-      // Rút ngắn summary chỉ còn 150 ký tự
-      const shortSummary = (item.summary || '').substring(0, 150) + (item.summary && item.summary.length > 150 ? '...' : '');
-      const summary = highlight(shortSummary, q);
+      // Hiển thị summary đầy đủ nhưng KHÔNG highlight (vì không search trong summary)
+      const summary = (item.summary || '').substring(0, 200) + (item.summary && item.summary.length > 200 ? '...' : '');
       const date = item.date || '';
       const tags = (item.tags || []).map(t=>`<span class="tag">#${t}</span>`).join(' ');
       li.innerHTML = `
@@ -106,7 +105,7 @@
         ...p,
         _text: removeDiacritics([
           p.title,
-          p.summary,
+          // Loại bỏ summary khỏi phần tìm kiếm - chỉ tìm trong title, tags, categories
           (p.tags||[]).join(' '),
           (p.categories||[]).join(' ')
         ].join(' ').trim())
