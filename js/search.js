@@ -37,6 +37,7 @@
 
   function render(results, q){
     resultsEl.innerHTML = '';
+    resultsEl.classList.remove('active-search');
     if (!q){
       statsEl.textContent = 'Gõ từ khóa để bắt đầu tìm kiếm.';
       return;
@@ -44,6 +45,7 @@
     statsEl.textContent = `${results.length} kết quả cho "${q}"`;
     if (results.length === 0){
       resultsEl.innerHTML = '<li class="no-results">Không tìm thấy kết quả.</li>';
+      resultsEl.classList.add('active-search');
       return;
     }
     const frag = document.createDocumentFragment();
@@ -67,6 +69,11 @@
       frag.appendChild(li);
     });
     resultsEl.appendChild(frag);
+    resultsEl.classList.add('active-search');
+    // Scroll to results if not visible
+    if (results.length > 0 && resultsEl.scrollIntoView) {
+      setTimeout(()=>resultsEl.scrollIntoView({behavior:'smooth',block:'center'}), 100);
+    }
   }
 
   function search(q){
