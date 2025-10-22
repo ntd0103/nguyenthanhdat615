@@ -120,7 +120,7 @@
       search(input.value.trim());
     })
     .catch(() => {
-      statsEl.textContent = 'Không tải được chỉ mục tìm kiếm.';
+      if (statsEl) statsEl.textContent = 'Không tải được chỉ mục tìm kiếm.';
     });
 
   input && input.addEventListener('input', runSearch);
