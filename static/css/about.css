@@ -1,0 +1,68 @@
+/* About page styling */
+.about-wrapper {
+  max-width: 1200px !important;
+  margin: 2rem auto !important;
+  padding: 0 2rem !important;
+  box-sizing: border-box !important;
+}
+
+.about-hero {
+  display: flex !important;
+  align-items: center !important;
+  gap: 2rem !important;
+  margin-bottom: 2rem !important;
+  flex-wrap: wrap !important;
+}
+
+.about-hero .avatar {
+  flex: 0 0 auto !important;
+  max-width: 300px !important;
+}
+
+.about-hero .avatar img {
+  width: 100% !important;
+  height: auto !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1) !important;
+}
+
+.about-hero .intro {
+  flex: 1 1 400px !important;
+}
+
+.about-card {
+  background: #fff !important;
+  border-radius: 12px !important;
+  padding: 1.5rem 2rem !important;
+  margin-bottom: 1.5rem !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05) !important;
+  border: 1px solid #e0e7ff !important;
+}
+
+.about-card h2 {
+  color: #2d1a6c !important;
+  margin-top: 0 !important;
+  margin-bottom: 1rem !important;
+}
+
+.about-card ul {
+  padding-left: 1.5rem !important;
+}
+
+.about-card li {
+  margin-bottom: 0.5rem !important;
+  line-height: 1.6 !important;
+}
+
+@media (max-width: 900px) {
+  .about-wrapper {
+    padding: 0 1rem !important;
+  }
+  .about-hero {
+    flex-direction: column !important;
+    text-align: center !important;
+  }
+  .about-hero .avatar {
+    max-width: 200px !important;
+  }
+}
