@@ -1,18 +1,20 @@
 {{ define "main" }}
 <article class="post-article">
-  <header class="post-header about-heading-container about-header-bg">
-    <div class="post-category">{{ .Site.Title }}</div>
-    <h1 class="post-title">{{ .Title }}</h1>
-    <div class="post-meta">
-      <span class="post-meta-item">📅 {{ .Date.Format "02/01/2006" }}</span>
-      {{ with .Params.categories }}
-        <span class="post-meta-item">📂 {{ delimit . ", " }}</span>
-      {{ end }}
-      {{ with .Params.tags }}
-        <span class="post-meta-item">🏷️ {{ delimit . ", " }}</span>
-      {{ end }}
-    </div>
-  </header>
+  <div class="about-header-outer">
+    <header class="about-header-inner">
+      <div class="post-category">{{ .Site.Title }}</div>
+      <h1 class="post-title">{{ .Title }}</h1>
+      <div class="post-meta">
+        <span class="post-meta-item">📅 {{ .Date.Format "02/01/2006" }}</span>
+        {{ with .Params.categories }}
+          <span class="post-meta-item">📂 {{ delimit . ", " }}</span>
+        {{ end }}
+        {{ with .Params.tags }}
+          <span class="post-meta-item">🏷️ {{ delimit . ", " }}</span>
+        {{ end }}
+      </div>
+    </header>
+  </div>
   <div class="post-content">
     {{ .Content }}
   </div>
