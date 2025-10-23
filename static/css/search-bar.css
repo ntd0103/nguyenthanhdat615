@@ -14,6 +14,13 @@ header {
   position: relative !important;
   display: block !important;
 }
+/* Ensure main content is visible below navbar */
+main {
+  position: relative !important;
+  z-index: 1 !important;
+  background: #fff !important;
+  min-height: 80vh !important;
+}
 .main-navbar {
   display: flex !important;
   align-items: center !important;
