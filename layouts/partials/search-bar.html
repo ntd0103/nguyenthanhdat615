@@ -1,9 +1,4 @@
-<form class="search-bar-nav" onsubmit="return false;">
-  <input type="text" id="search-input" placeholder="Tìm bài viết, chủ đề..." autocomplete="off" />
-  <button id="search-btn" type="submit" aria-label="Tìm kiếm">
-    <span>🔍</span> <span class="btn-label">Tìm kiếm</span>
-  </button>
-  <div id="search-stats" class="search-stats"></div>
-  <ul id="search-results" class="search-results"></ul>
+<form class="search-bar-form" role="search" style="display:flex;align-items:center;gap:8px;">
+  <input type="text" placeholder="Tìm bài viết, chủ đề..." style="flex:1;padding:8px 12px;border:1px solid #b3b3ff;border-radius:8px;outline:none;" />
+  <button type="submit" style="background:linear-gradient(90deg,#36d1c4,#2196f3);color:#fff;font-weight:600;padding:8px 24px;border:none;border-radius:8px;cursor:pointer;box-shadow:0 2px 8px rgba(33,150,243,0.08);">🔍 Tìm kiếm</button>
 </form>
-<script src="/js/search.js"></script>
